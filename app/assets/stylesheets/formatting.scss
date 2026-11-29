@@ -1,0 +1,159 @@
+.m0em { margin: 0 }
+.m025em { margin: 0.25em }
+.m05em { margin: 0.5em }
+.m075em { margin: 0.75em }
+.m1em { margin: 1em }
+
+.mt0em { margin-top: 0; }
+.mb0em { margin-bottom: 0; }
+.ml0em { margin-left: 0; }
+.mr0em { margin-right: 0; }
+
+.mt025em { margin-top: 0.25em; }
+.mb025em { margin-bottom: 0.25em; }
+.ml025em { margin-left: 0.25em; }
+.mr025em { margin-right: 0.25em; }
+
+.mt05em { margin-top: 0.5em; }
+.mb05em { margin-bottom: 0.5em; }
+.ml05em { margin-left: 0.5em; }
+.mr05em { margin-right: 0.5em; }
+
+.mt075em { margin-top: 0.75em; }
+.mb075em { margin-bottom: 0.75em; }
+.ml075em { margin-left: 0.75em; }
+.mr075em { margin-right: 0.75em; }
+
+.mt1em { margin-top: 1em; }
+.mb1em { margin-bottom: 1em; }
+.ml1em { margin-left: 1em; }
+.mr1em { margin-right: 1em; }
+
+.mt2em { margin-top: 2em; }
+.mb2em { margin-bottom: 2em; }
+.ml2em { margin-left: 2em; }
+.mr2em { margin-right: 2em; }
+
+.p0em { padding: 0 }
+.p025em { padding: 0.25em }
+.p05em { padding: 0.5em }
+.p1em { padding: 1em }
+
+.pt0em { padding-top: 0; }
+.pb0em { padding-bottom: 0; }
+.pl0em { padding-left: 0; }
+.pr0em { padding-right: 0; }
+
+.pt025em { padding-top: 0.25em; }
+.pb025em { padding-bottom: 0.25em; }
+.pl025em { padding-left: 0.25em; }
+.pr025em { padding-right: 0.25em; }
+
+.pt05em { padding-top: 0.5em; }
+.pb05em { padding-bottom: 0.5em; }
+.pl05em { padding-left: 0.5em; }
+.pr05em { padding-right: 0.5em; }
+
+.pt1em { padding-top: 1em; }
+.pb1em { padding-bottom: 1em; }
+.pl1em { padding-left: 1em; }
+.pr1em { padding-right: 1em; }
+
+.align-end {
+  text-align: end;
+}
+
+.valign-bottom {
+  vertical-align: bottom;
+}
+
+.nowrap {
+  white-space: nowrap;
+}
+
+.font11em {
+  font-size: 1.1em;
+}
+
+.flex {
+  display: flex;
+}
+
+.flex-vertical {
+  display: flex;
+  flex-direction: column;
+}
+
+.flex-fill {
+  flex-grow: 1;
+}
+
+.flex-wrap {
+  flex-wrap: wrap;
+}
+
+.flex-align-start {
+  align-items: flex-start;
+}
+
+.corner-round {
+  border-radius: 0.5rem;
+}
+
+.edge-line {
+  border: 2px solid $gray-c;
+}
+
+.edge-line-white {
+  border: 2px solid white;
+}
+
+.edge-line-dark {
+  border: 2px solid $gray-9;
+}
+
+.control-large {
+  font-size: 1.5em;
+}
+
+.monospace {
+  font-family: 'Courier Prime', monospace;
+  position: relative;
+  bottom: -2px;
+}
+
+.inline-monospace {
+  font-family: 'Courier Prime', monospace;
+  position: relative;
+  bottom: 1.5px;
+}
+
+.bold {
+  font-weight: bold;
+}
+
+.unselectable {
+  -webkit-user-select:none;
+  user-select:none;
+}
+
+.float-left {
+  float: left;
+}
+
+.float-right {
+  float: right;
+}
+
+.float-clear {
+  clear: both;
+}
+
+.undisplay {
+  display: none;
+}
+
+.smaller-icon {
+  font-size: 0.7rem;
+  vertical-align: 2px;
+}

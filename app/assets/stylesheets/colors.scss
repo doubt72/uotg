@@ -1,0 +1,64 @@
+// Common element colors
+
+$very-dark-green: #230;
+$dark-green: #450;
+$darkish-green: #670;
+$lightish-green: #9A0;
+$light-green: #CE7;
+$bright-green: #DF9;
+
+$gray-f: #F7F7F7;
+$gray-e: #EEE;
+$gray-d: #DDD;
+$gray-c: #CCC;
+$gray-b: #BBB;
+$gray-a: #AAA;
+$gray-9: #999;
+$gray-8: #888;
+$gray-7: #777;
+$gray-6: #666;
+$gray-5: #555;
+
+$transparent: rgba(0, 0, 0, 0);
+
+$background-green: $light-green;
+$background-gray: $gray-d;
+
+$border-color: $dark-green;
+$border-color-light: $lightish-green;
+$border-color-light-gray: $gray-d;
+$border-color-gray: $gray-b;
+
+$alert-orange: #B80;
+$light-orange: #DB0;
+$unit-yellow: #FF0;
+$unit-red: #E00;
+$unit-dark-red: #C00;
+
+.red {
+  color: $alert-orange;
+}
+
+.green {
+  color: $darkish-green;
+}
+
+.transparent {
+  color: $transparent;
+}
+
+.background-gray {
+  background-color: $gray-d;
+}
+
+.background-light {
+  background-color: $gray-e;
+}
+
+.background-dark {
+  background-color: $gray-a;
+}
+
+.background-darker {
+  background-color: #777;
+}
