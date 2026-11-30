@@ -1,5 +1,14 @@
-// Links
+.inline-game-title {
+  color: $alert;
+  font: small-caps 20px $title-font, monospace;
+}
 
+.inline-game-subtitle {
+  color: $primary;
+  font: small-caps 18px $subtitle-font, monospace;
+}
+
+// Links
 a.regular {
   color: $link;
   text-decoration: none;
@@ -224,17 +233,18 @@ button.custom-button:hover,a.custom-button:hover,div.custom-button:hover {
 .header {
   display: flex;
   width: 100%;
-  padding: 1em 0.5em 0.5em 0.5em;
+  padding: 0.5em 0.5em 0.5em 0.5em;
   border-bottom: 3px solid $primary;
   background-color: $background;
 }
 
 .header-name {
   white-space: nowrap;
-  margin-top: 16px;
-  height: 25px;
-  color: $secondary-dark;
-  font: small-caps 30px $title-font, monospace;
+  margin-top: 5px;
+  height: 38.5px;
+  color: $alert;
+  font-weight: 400;
+  font: small-caps 38.5px $title-font, monospace;
 }
 
 .header-name span {
@@ -245,6 +255,8 @@ button.custom-button:hover,a.custom-button:hover,div.custom-button:hover {
   white-space: nowrap;
   color: $primary;
   height: 12px;
+  padding-left: 0.09em;
+  margin-top: 0.05em;
   font: small-caps 15px $subtitle-font, monospace;
 }
 
@@ -258,7 +270,12 @@ button.custom-button:hover,a.custom-button:hover,div.custom-button:hover {
 }
 
 .header-logo {
-  padding: 0.5em 0.25em 0em 0.25em;
+  height: 56px;
+  padding: 0em 0.25em 0em 0.25em;
+}
+
+.header-logo img {
+  height: 60px;
 }
 
 // Main page layout
@@ -523,6 +540,66 @@ button.custom-button:hover,a.custom-button:hover,div.custom-button:hover {
 .profile-prefs {
   padding: 1em;
   background-color: $background-alternate;
+}
+
+// About page layout
+.about-about {
+  padding: 1em;
+  min-width: 500px;
+  flex-grow: 1;
+  background-color: $background;
+  max-width: 50%;
+}
+
+.about-logo {
+  float: right;
+  margin-left: 1em;
+}
+
+.about-logo img {
+  position: relative;
+  margin-left: 1.25em;
+  top: 8px;
+}
+
+.about-name {
+  white-space: nowrap;
+  // margin-top: 10px;
+  height: 46px;
+  color: $alert;
+  font-weight: 400;
+  font: small-caps 46px $title-font, monospace;
+}
+
+.about-subname {
+  white-space: nowrap;
+  color: $primary;
+  margin-top: 0.1em;
+  padding-left: 0.1em;
+  font: small-caps 18px $subtitle-font, monospace;
+}
+
+.about-announcement {
+  margin: 0 0 1em 1em;
+  border-bottom: 1px solid $primary;
+  padding-bottom: 0;
+}
+
+.about-announcement-header {
+  font-weight: bold;
+  font-variant: small-caps;
+  color: $primary;
+}
+
+.about-around {
+  background-color: $background-alternate;
+}
+
+.about-previous {
+  padding: 1em;
+  flex-grow: 1;
+  background-color: $background;
+  max-width: 1000px;
 }
 
 // Forms

@@ -15,7 +15,7 @@ module Utility
 
     def self.turn_notification(user, game)
       ::Utility::ElasticEmail::Email.send(
-        user, "It's your turn on Unnamed OTG",
+        user, "It's your turn on Hex by Hex",
         email_template(
           user, <<~BODY
             <p>
@@ -41,10 +41,10 @@ module Utility
 
     def self.confirmation_code(user, code)
       ::Utility::ElasticEmail::Email.send(
-        user, "Confirmation code for the Unnamed OTG server",
+        user, "Confirmation code for the Hex by Hex server",
         email_template(
           user, <<~CONTENT
-            <p>Welcome to the Unnamed OTG Community!</p>
+            <p>Welcome to the Hex by Hex Community!</p>
             <p>Your confirmation code for the server is: <strong>#{code}</strong></p>
             #{confirmation_content}
           CONTENT
@@ -54,7 +54,7 @@ module Utility
 
     def self.confirmation_code_resend(user, code)
       ::Utility::ElasticEmail::Email.send(
-        user, "Confirmation code for the Unnamed OTG server",
+        user, "Confirmation code for the Hex by Hex server",
         email_template(
           user, <<~CONTENT
             <p>Your confirmation code for the server is: <strong>#{code}</strong></p>
@@ -66,10 +66,10 @@ module Utility
 
     def self.recovery_code(user, code)
       ::Utility::ElasticEmail::Email.send(
-        user, "Password recovery code for the Unnamed OTG server",
+        user, "Password recovery code for the Hex by Hex server",
         email_template(
           user, <<~CONTENT
-            <p>Your password recovery code for the Unnamed OTG Server is: <strong>#{code}</strong></p>
+            <p>Your password recovery code for the Hex by Hex Server is: <strong>#{code}</strong></p>
             <p>
               You can use this link to navigate to the password reset
               page: <a href="https://ahextoofar.games/reset_password">https://ahextoofar.games/reset_password</a>

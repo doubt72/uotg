@@ -1,6 +1,6 @@
 # README
 
-## Unnamed OTG
+## Hex by Hex
 
 `.tool-versions` has current versions of ruby, nodejs, yarn used.  I use asdf to
 handle the installs.

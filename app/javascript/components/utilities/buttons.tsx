@@ -67,6 +67,13 @@ export const AboutButton = () => {
   return <CustomLink url="/about" text="about"><InfoCircle /></CustomLink>
 }
 
+export const AboutHelpButton = (text?: string) => {
+  return (
+    <Link to={"/help"} className="custom-button custom-button-balance nowrap">
+      <QuestionCircle /> {text}
+    </Link>
+  )
+}
 interface CancelButtonProps {
   type?: string;
   url?: string;
@@ -90,6 +97,14 @@ export const ChangePasswordButton = () => {
 
 export const ChatButton = () => {
   return <CustomSubmitButton text="chat"><ChatText /></CustomSubmitButton>
+}
+
+export const ContactButton = () => {
+  return <CustomLink url="/contact" text="contact us"><EnvelopeFill /></CustomLink>
+}
+
+export const ContactSendButton = () => {
+  return <CustomSubmitButton text="send feedback"><EnvelopeFill /></CustomSubmitButton>
 }
 
 export const CreateGameButton = ({ type }: ButtonTypeProps) => {
