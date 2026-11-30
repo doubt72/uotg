@@ -6,7 +6,7 @@ import {
   QuestionCircle, ShieldExclamation, Trash3, XCircle,
   XSquare
 } from "react-bootstrap-icons"
-import { actionGreen, clearColor } from "../../utilities/graphics";
+import { primaryColor, clearColor } from "../../utilities/graphics";
 
 interface ButtonTypeProps {
   type?: string;
@@ -41,8 +41,51 @@ const CustomLink = ({ children, text, url }: CustomLinkProps) => {
   )
 }
 
+interface CustomCheckboxProps {
+  selected: boolean;
+  onClick: React.MouseEventHandler;
+}
+
+// Radio button / checkbox
+export const CustomCheckbox = ({ selected, onClick}: CustomCheckboxProps) => {
+  if (selected) {
+    return (
+      <button type="button" className="custom-checkbox custom-checkbox-selected"
+              name="check" onClick={onClick}><CircleFill />
+      </button>
+    )
+  } else {
+    return (
+      <button type="button" className="custom-checkbox" name="check"
+              onClick={onClick}><CircleFill />
+      </button>
+    )
+  }
+}
+
 export const AboutButton = () => {
   return <CustomLink url="/about" text="about"><InfoCircle /></CustomLink>
+}
+
+interface CancelButtonProps {
+  type?: string;
+  url?: string;
+}
+
+export const CancelButton = ({ type, url }: CancelButtonProps) => {
+  if (type === "submit") {
+    return (
+      <button type="submit" className="custom-button nowrap" name="cancel">
+        <XCircle />cancel
+      </button>
+    )
+  } else {
+    return <CustomLink url={url ?? "/"} text="cancel"><XCircle /></CustomLink>
+  }
+}
+
+export const ChangePasswordButton = () => {
+  return <CustomSubmitButton text="change password"><ShieldExclamation /></CustomSubmitButton>
 }
 
 export const ChatButton = () => {
@@ -55,6 +98,10 @@ export const CreateGameButton = ({ type }: ButtonTypeProps) => {
   } else {
     return <CustomLink url="/new_game" text="create new game"><Hexagon /></CustomLink>
   }
+}
+
+export const DeleteButton = () => {
+  return <CustomSubmitButton text="delete account"><Trash3 /></CustomSubmitButton>
 }
 
 export const LoginButton = ({ type }: ButtonTypeProps) => {
@@ -73,8 +120,28 @@ export const ProfileButton = () => {
   return <CustomLink url={`/profile/${localStorage.getItem("username")}`} text="profile"><Person /></CustomLink>
 }
 
+export const RecoverAccountButton = ({ type }: ButtonTypeProps) => {
+  if (type === "confirm") {
+    return <CustomSubmitButton text="send code"><ArrowRepeat /></CustomSubmitButton>
+  } else {
+    return <CustomLink url="/recover_account" text="recover account"><ArrowRepeat /></CustomLink>
+  }
+}
+
+export const ResetPasswordButton = () => {
+  return <CustomSubmitButton text="reset password"><ArrowRepeat /></CustomSubmitButton>
+}
+
+export const ReturnButton = () => {
+  return <CustomLink url="/" text="main page"><Hexagon /></CustomLink>
+}
+
 export const ScenariosButton = () => {
   return <CustomLink url="/new_game" text="scenarios"><Hexagon /></CustomLink>
+}
+
+export const SendNewCodeButton = () => {
+  return <CustomSubmitButton text="send new code"><ArrowRepeat /></CustomSubmitButton>
 }
 
 export const SignupButton = ({ type }: ButtonTypeProps) => {
@@ -85,12 +152,20 @@ export const SignupButton = ({ type }: ButtonTypeProps) => {
   }
 }
 
+export const UpdateInfoButton = () => {
+  return <CustomSubmitButton text="update account"><Person /></CustomSubmitButton>
+}
+
+export const VerifyButton = () => {
+  return <CustomSubmitButton text="verify"><Check2Square /></CustomSubmitButton>
+}
+
 export const NavUp = (fill: boolean) => {
   return (
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="1em" height="1em">
       <path d="M 1 23 L 12 9 L 23 23 Z" style={{
-        strokeWidth: 2, stroke: actionGreen(),
-        fill: fill ? actionGreen() : clearColor
+        strokeWidth: 2, stroke: primaryColor(),
+        fill: fill ? primaryColor() : clearColor
       }} />
     </svg>
   )
@@ -100,8 +175,8 @@ export const NavDown = (fill: boolean) => {
   return (
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="1em" height="1em">
       <path d="M 1 1 L 12 15 L 23 1 Z" style={{
-        strokeWidth: 2, stroke: actionGreen(),
-        fill: fill ? actionGreen() : clearColor
+        strokeWidth: 2, stroke: primaryColor(),
+        fill: fill ? primaryColor() : clearColor
       }} />
     </svg>
   )

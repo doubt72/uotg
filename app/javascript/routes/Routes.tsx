@@ -4,14 +4,14 @@ import { ProtectedRoute } from "./ProtectedRoute";
 import MainPage from "../components/MainPage";
 // import About from "../components/About";
 
-// import Profile from "../components/user/Profile";
-// import Login from '../components/user/Login';
-// import Logout from '../components/user/Logout';
-// import Signup from '../components/user/Signup';
-// import VerifyAccount from "../components/user/VerifyAccount";
-// import RecoverAccount from "../components/user/RecoverAccount";
-// import ResetPassword from "../components/user/ResetPassword";
-// import DeleteAccount from '../components/user/DeleteAccount';
+import Profile from "../components/user/Profile";
+import Login from '../components/user/Login';
+import Logout from '../components/user/Logout';
+import Signup from '../components/user/Signup';
+import VerifyAccount from "../components/user/VerifyAccount";
+import RecoverAccount from "../components/user/RecoverAccount";
+import ResetPassword from "../components/user/ResetPassword";
+import DeleteAccount from '../components/user/DeleteAccount';
 // import NewGame from "../components/game/NewGame";
 // import DebugUnits from "../debug/DebugUnits";
 // import DebugMap from "../debug/DebugMap";
@@ -24,7 +24,7 @@ import MainPage from "../components/MainPage";
 // import DebugScenarioStats from "../debug/DebugScenarioStats";
 // import HelpDisplay from "../components/game/HelpDisplay";
 // import Contact from "../components/Contact";
-// import Verify from "../components/user/Verify";
+import Verify from "../components/user/Verify";
 // import AdminIndex from "../admin/AdminIndex";
 // import AdminGameStats from "../admin/AdminGameStats";
 // import AdminUsers from "../admin/AdminUsers";
@@ -39,11 +39,11 @@ export default function Routes() {
     // { path: "/about", element: <About /> },
     // { path: "/about/:id", element: <About /> },
     // { path: "/announcements", element: <Announcements /> },
-    // { path: "/login", element: <Login /> },
-    // { path: "/signup", element: <Signup /> },
-    // { path: "/verify", element: <Verify /> },
-    // { path: "/recover_account", element: <RecoverAccount /> },
-    // { path: "/reset_password", element: <ResetPassword /> },
+    { path: "/login", element: <Login /> },
+    { path: "/signup", element: <Signup /> },
+    { path: "/verify", element: <Verify /> },
+    { path: "/recover_account", element: <RecoverAccount /> },
+    { path: "/reset_password", element: <ResetPassword /> },
     // { path: "/new_game", element: <NewGame /> },
     // { path: "/new_game/:id", element: <NewGame /> },
     // { path: "/game/:id", element: <GameDisplayPage /> },
@@ -59,10 +59,10 @@ export default function Routes() {
       element: <ProtectedRoute />,
       children: [
         { path: "/", element: <MainPage />},
-        // { path: "/verify_account", element: <VerifyAccount /> },
-        // { path: "/delete_account", element: <DeleteAccount /> },
-        // { path: "/logout", element: <Logout /> },
-        // { path: "/profile/:username", element: <Profile /> },
+        { path: "/verify_account", element: <VerifyAccount /> },
+        { path: "/delete_account", element: <DeleteAccount /> },
+        { path: "/logout", element: <Logout /> },
+        { path: "/profile/:username", element: <Profile /> },
 
         // { path: "/contact", element: <Contact /> },
 

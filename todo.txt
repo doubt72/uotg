@@ -1,3 +1,6 @@
 Things To Do
+  - Fix vite
+  - Git lens not showing status in tabs
+  - Fix errors in SCSS
   - Fix scenarios_controller_spec when there are actual scenarios
-  - Fix coverage when there are actual scenarios
+  - Fix coverage threshold when there are actual scenarios

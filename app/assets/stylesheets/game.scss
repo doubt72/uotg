@@ -1,3 +1,225 @@
+// Links
+
+a.regular {
+  color: $link;
+  text-decoration: none;
+}
+
+a.regular:hover {
+  color: $link-hover;
+}
+
+// Button Layout
+button.custom-button,a.custom-button,div.custom-button,button.custom-button-red,div.custom-button-disable {
+  text-decoration: none;
+  white-space: nowrap;
+  font-size: 1.1em;
+  margin: 0.25em 0.25em 0 0.25em;
+  border: none;
+  outline: none;
+  -webkit-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+}
+
+button.custom-button,a.custom-button,div.custom-button,div.custom-button-disable {
+  color: $button-text;
+  background-color: $button-background;
+}
+
+// div.custom-button-disable {
+//   opacity: 0.5;
+// }
+
+button.custom-button-red {
+  color: $red-button-text;
+  background-color: $red-button-background;
+  padding: 0.075em 0.75em 0.225em 0.75em;
+}
+
+// div.button-left {
+//   margin-right: 0;
+// }
+
+// div.button-middle {
+//   margin-right: 0;
+//   margin-left: 0;
+// }
+
+// div.button-right {
+//   margin-left: 0;
+// }
+
+button.custom-button svg {
+  vertical-align: -3.5px;
+  margin-right: 5px;
+}
+
+button.custom-button-red svg {
+  vertical-align: -3.5px;
+  margin-right: 5px;
+}
+
+a.custom-button svg {
+  vertical-align: -2px;
+  margin-right: 5px;
+}
+
+// button.custom-button-balance svg {
+//   margin: 0;
+// }
+
+// a.custom-button-balance svg {
+//   margin: 0;
+// }
+
+// div.summary-button svg {
+//   vertical-align: -4px;
+// }
+
+a.custom-button {
+  padding: 0.33em 0.75em;
+  vertical-align: -2px;
+}
+
+// div.normal-button {
+//   padding: 0.125em 0.75em 0.275em;
+// }
+
+// div.summary-button {
+//   padding: 0.05em 0.75em 0.2em;
+//   margin: 0.5em 0.5em 0 0;
+// }
+
+// div.sort-button {
+//   padding: 0.125em 0.75em 0.2em;
+//   margin-top: 0;
+// }
+
+// div.collapse-button {
+//   padding: 0em 0.5em 0.2em;
+//   margin: 0.5em 0 0 0.5em;
+// }
+
+// div.collapse-button-right {
+//   padding: 0em 0.5em 0.2em;
+//   margin: 0.5em 0.5em 0 0;
+// }
+
+// div.expand-button {
+//   padding: 0em 0.5em 0.2em;
+//   margin: 0.5em 0 0.5em 0.5em;
+// }
+
+// div.expand-button-right {
+//   padding: 0em 0.5em 0.2em;
+//   margin: 0.5em 0.5em 0.5em 0;
+// }
+
+div.custom-button span {
+  padding-top: 0.2em;
+}
+
+// div.custom-button-disable span {
+//   padding-top: 0.2em;
+// }
+
+button.custom-button {
+  padding: 0.075em 0.75em 0.225em 0.75em;
+}
+
+button.custom-button:hover,a.custom-button:hover,div.custom-button:hover {
+  color: $button-text-light;
+  background-color: $button-background-dark;
+}
+
+// button.custom-button-red:hover {
+//   color: white;
+//   background-color: $light-primary-lighter;
+// }
+
+// div.custom-button-ghost,div.custom-button-ghost:hover {
+//   color: $dark-primary-darkish;
+// }
+
+// div.custom-button-select {
+//   color: white;
+//   background-color: $light-primary-lightish;
+// }
+
+// div.custom-button-select:hover {
+//   color: white;
+//   background-color: $dark-primary-darkish;
+// }
+
+// span.slim-button {
+//   text-decoration: none;
+//   white-space: nowrap;
+//   font-size: 1.1em;
+//   color: $light-primary;
+//   background-color: $dark-primary;
+//   margin: 0 0.5em 0 0;
+//   padding: 0 0.75em 0 0.75em;
+//   border: none;
+//   outline: none;
+//   -webkit-user-select: none;
+//   -ms-user-select: none;
+//   user-select: none;
+// }
+
+// span.slim-button:hover {
+//   color: white;
+//   background-color: $dark-primary-darkish;
+// }
+
+// span.slim-button-disable {
+//   text-decoration: none;
+//   white-space: nowrap;
+//   font-size: 1.1em;
+//   color: $light-primary;
+//   background-color: $dark-primary;
+//   margin: 0 0.5em 0 0;
+//   padding: 0 0.75em 0 0.75em;
+//   border: none;
+//   outline: none;
+//   -webkit-user-select: none;
+//   -ms-user-select: none;
+//   user-select: none;
+//   opacity: 0.5;
+// }
+
+// span.button-hotkey {
+//   color: $light-primary-lightish;
+//   font-size: 0.8em;
+// }
+
+.custom-checkbox {
+  height: 20px;
+  width: 20px;
+  vertical-align: 3px;
+  margin: 8px 8px 0 0;
+  font-size: 5px;
+  color: $checkbox;
+  background-color: $checkbox;
+  border: none;
+  border-radius: 50%;
+}
+
+.custom-checkbox-selected {
+  background-color: $checkbox-selected;
+  color: $checkbox-selected-highlight;
+}
+
+.custom-checkbox:hover {
+  color: $checkbox-hover;
+  background-color: $checkbox-hover;
+}
+
+.custom-checkbox-selected:hover {
+  background-color: $checkbox-hover-selected;
+  color: $checkbox-selected-highlight;
+}
+
 // Header Layout
 .header {
   display: flex;
@@ -39,189 +261,363 @@
   padding: 0.5em 0.25em 0em 0.25em;
 }
 
-// Button Layout
-button.custom-button,a.custom-button,div.custom-button,button.custom-button-red,div.custom-button-disable {
-  text-decoration: none;
-  white-space: nowrap;
-  font-size: 1.1em;
-  margin: 0.25em 0.25em 0 0.25em;
-  border: none;
-  outline: none;
-  -webkit-user-select: none;
-  -ms-user-select: none;
-  user-select: none;
+// Main page layout
+.home-page {
+  min-width: 1280px;
 }
 
-button.custom-button,a.custom-button,div.custom-button,div.custom-button-disable {
-  color: $button-text;
-  background-color: $button-background;
+.main-page-welcome {
+  display: flex;
+  margin: 0.5em;
+  padding: 1em 1em 0 1em;
+  background-color: $background;
+  min-height: calc(86px + 2em);
 }
 
-div.custom-button-disable {
-  opacity: 0.5;
+.main-page-announcements {
+  padding: 1em;
+  margin-left: 0.5em;
+  width: 480px;
+  min-width: 480px;
+  background-color: $background;
+  min-height: 256px;
 }
 
-button.custom-button-red {
-  color: white;
-  background-color: $alert-primary;
-  padding: 0.075em 0.75em 0.225em 0.75em;
-}
-
-div.button-left {
-  margin-right: 0;
-}
-
-div.button-middle {
-  margin-right: 0;
-  margin-left: 0;
-}
-
-div.button-right {
-  margin-left: 0;
-}
-
-button.custom-button svg {
-  vertical-align: -3.5px;
-  margin-right: 5px;
-}
-
-button.custom-button-red svg {
-  vertical-align: -3.5px;
-  margin-right: 5px;
-}
-
-a.custom-button svg {
-  vertical-align: -2px;
-  margin-right: 5px;
-}
-
-button.custom-button-balance svg {
-  margin: 0;
-}
-
-a.custom-button-balance svg {
-  margin: 0;
-}
-
-div.summary-button svg {
-  vertical-align: -4px;
-}
-
-a.custom-button {
-  padding: 0.33em 0.75em;
-}
-
-div.normal-button {
-  padding: 0.125em 0.75em 0.275em;
-}
-
-div.summary-button {
-  padding: 0.05em 0.75em 0.2em;
-  margin: 0.5em 0.5em 0 0;
-}
-
-div.sort-button {
-  padding: 0.125em 0.75em 0.2em;
-  margin-top: 0;
-}
-
-div.collapse-button {
-  padding: 0em 0.5em 0.2em;
+.main-page-start-game {
+  padding: 1em;
   margin: 0.5em 0 0 0.5em;
+  width: 480px;
+  min-width: 480px;
+  border: 2px solid $border;
+  text-align: end;
 }
 
-div.collapse-button-right {
-  padding: 0em 0.5em 0.2em;
-  margin: 0.5em 0.5em 0 0;
+// Scenario list
+.main-page-list-container {
+  margin: 0 0.5em;
 }
 
-div.expand-button {
-  padding: 0em 0.5em 0.2em;
-  margin: 0.5em 0 0.5em 0.5em;
+.main-page-list-tabs {
+  display: flex;
 }
 
-div.expand-button-right {
-  padding: 0em 0.5em 0.2em;
-  margin: 0.5em 0.5em 0.5em 0;
+.main-page-list-tab {
+  font-variant: small-caps;
+  border-top-left-radius: 1em;
+  border-top-right-radius: 1em;
+  padding: 0.4em 1em 0.2em;
 }
 
-div.custom-button span {
-  padding-top: 0.2em;
+.main-page-list-tab-selected {
+  background-color: $background;
+  border-top: 2px solid $background;
+  border-left: 2px solid $background;
+  border-right: 2px solid $background;
 }
 
-div.custom-button-disable span {
-  padding-top: 0.2em;
+.main-page-list-tab-unselected {
+  border-top: 2px solid $background;
+  border-left: 2px solid $background;
+  border-right: 2px solid $background;
 }
 
-button.custom-button {
-  padding: 0.075em 0.75em 0.225em 0.75em;
+.main-page-list-contents {
+  padding: 0.5em 1em 1em;
+  margin-bottom: 0.5em;
+  background-color: $background;
 }
 
-button.custom-button:hover,a.custom-button:hover,div.custom-button:hover {
-  color: $button-text-light;
-  background-color: $button-background-dark;
+.main-page-list-row {
+  cursor: pointer;
+  display: flex;
+  background-color: $background-alternate;
+  padding: 0.2em 1em 0.2em 0.75em;
+  margin-top: 1px;
+  border: 2px solid $border-alternate;
 }
 
-button.custom-button-red:hover {
-  color: white;
-  background-color: $light-primary-lighter;
+.main-page-list-row-status {
+  min-width: 225px;
 }
 
-div.custom-button-ghost,div.custom-button-ghost:hover {
-  color: $dark-primary-darkish;
+.main-page-list-row-status svg {
+  vertical-align: -2.5px;
 }
 
-div.custom-button-select {
-  color: white;
-  background-color: $light-primary-lightish;
+.main-page-list-row-names {
+  min-width: 300px;
 }
 
-div.custom-button-select:hover {
-  color: white;
-  background-color: $dark-primary-darkish;
+.main-page-list-nav {
+  height: 24px;
+  line-height: 8px;
 }
 
-span.slim-button {
-  text-decoration: none;
-  white-space: nowrap;
-  font-size: 1.1em;
-  color: $light-primary;
-  background-color: $dark-primary;
-  margin: 0 0.5em 0 0;
-  padding: 0 0.75em 0 0.75em;
-  border: none;
+.main-page-list-scroll {
+  padding: 0 0.4375em;
+  margin: 0.2em 0;
+  border-top: 2px solid $primary;
+  border-bottom: 2px solid $primary;
+}
+
+.main-page-list-scroll-filler {
+  width: 24px;
+}
+
+.main-page-list-not-scroll-inside {
+  height: 100%;
+  width: 0.125em;
+  opacity: 0.33;
+  background-image: url("/assets/stripe.png");
+  background-size: 33px;
+}
+
+
+// Chat details
+.chat-section {
+  padding: 0.5em;
+  flex-grow: 1;
+  background-color: $background;
+}
+
+.main-page-chat-section {
+  padding: 0.5em;
+  flex-grow: 1;
+  background-color: $background;
+}
+
+.main-page-chat-section-logged-out {
+  padding-bottom: 13px;
+}
+
+.chat-output {
+  background-color: $background-alternate;
+  padding: 0.5em;
+  overflow-y: scroll;
+
+  display: flex;
+  flex-direction: column-reverse;
+}
+
+.main-chat-output {
+  height: 260px;
+}
+
+.main-chat-output-lo {
+  height: 305px;
+}
+
+.chat-output-record {
+  flex-direction: row;
+  display: flex;
+}
+
+.chat-output-date {
+  font-family: 'Courier New', monospace;
+  position: relative;
+  bottom: -2px;
+  color: $secondary;
+  padding-right: 0.5em;
+}
+
+.chat-output-date-invisible {
+  font-family: 'Courier New', monospace;
+  color: $background-alternate;
+  padding-right: 1.5em;
+}
+
+.chat-output-message {
+  flex-grow: 1;
+}
+
+.chat-output-username {
+  color: $primary;
+  font-weight: bold;
+  padding-right: 0.5em;
+}
+
+.chat-output-username-invisible {
+  display: none;
+}
+
+.chat-entry {
+  margin: 0 1em;
+  padding-top: 0.5em;
+  display: flex;
+}
+
+.chat-entry-logged-out {
+  padding: 0.5em 0 0 1em;
+  color: $secondary;
+}
+
+.chat-input {
+  width: 100%;
+  padding: 0.33em 0.5em;
+  margin: 0.25em 0.25em 0 0;
+  background-color: white;
+  border: 2px solid $border-alternate;
+}
+
+.chat-input:focus {
   outline: none;
-  -webkit-user-select: none;
-  -ms-user-select: none;
-  user-select: none;
+  border: 2px solid $border-focus;
 }
 
-span.slim-button:hover {
-  color: white;
-  background-color: $dark-primary-darkish;
-}
-
-span.slim-button-disable {
+.user-link {
+  font-weight: bold;
   text-decoration: none;
-  white-space: nowrap;
+  color: $primary;
+}
+
+.user-link:hover {
+  color: $secondary;
+}
+
+.faux-user-link {
+  font-weight: bold;
+  text-decoration: none;
+  color: $primary;
+}
+
+
+// Profile page layout
+.profile-main {
+  padding: 1em;
+  flex-grow: 1;
+  background-color: $background;
+}
+
+.profile-main table {
+  margin-bottom: 1em;
+}
+
+.profile-main table th {
+  min-width: 80px;
+  color: $primary;
+  background-color: $background-alternate;
+  border: 2px solid $border-alternate;
+  padding: 0 8px;
+  font-variant: small-caps;
+}
+
+.profile-main table td {
+  background-color: $background-alternate;
+  border: 2px solid $border-alternate;
+  padding: 0 8px;
+}
+
+.profile-form {
+  width: 500px;
+  padding: 1em;
+  border: 2px solid $border;
+}
+
+.profile-form-wide {
+  width: 800px;
+  min-width: 600px;
+  padding: 1em;
+  border: 2px solid $border;
+}
+
+.profile-prefs {
+  padding: 1em;
+  background-color: $background-alternate;
+}
+
+// Forms
+.form-container {
+  width: 500px;
+  padding: 1em;
+  margin: 0.5em;
+  border: 2px solid $border;
+}
+
+.form-label {
+  display: block;
+  position: relative;
+  width: fit-content;
   font-size: 1.1em;
-  color: $light-primary;
-  background-color: $dark-primary;
-  margin: 0 0.5em 0 0;
-  padding: 0 0.75em 0 0.75em;
-  border: none;
+  padding: 0 0.25em;
+  transform: translate(0.8em, 1.1em);
+  color: $primary;
+  background: linear-gradient(to top, $transparent 0 calc(50% - 0.25em), white calc(50% - 0.25em));
+}
+
+.form-input {
+  width: 100%;
+  padding: 0.33em 0.5em;
+  margin: 0;
+  border: 2px solid $border;
+  background-color: white;
+}
+
+.form-input:focus {
   outline: none;
-  -webkit-user-select: none;
-  -ms-user-select: none;
-  user-select: none;
-  opacity: 0.5;
+  background-color: $background-focus;
+  border: 2px solid $border-focus;
 }
 
-span.button-hotkey {
-  color: $light-primary-lightish;
-  font-size: 0.8em;
+.form-input-text {
+  width: 100%;
+  height: 10em;
+  padding: 0.33em 0.5em;
+  margin: 0;
+  border: 2px solid $border;
+  background-color: white;
 }
 
-.custom-button span.help-button-deleteme {
-  color: $dark-primary-darkish;
+.form-input-text:focus {
+  outline: none;
+  background-color: $background-focus;
+  border: 2px solid $border-focus;
+}
+
+.form-label-gray {
+  display: block;
+  position: relative;
+  width: fit-content;
+  font-size: 1.1em;
+  padding: 0 0.25em;
+  margin-bottom: 0.5rem;
+  transform: translate(0.8em, 1.1em);
+  color: $primary;
+  background: linear-gradient(to top, $transparent 0 calc(50% - 0.25em), $background-focus calc(50% - 0.25em));
+}
+
+.form-input-gray {
+  width: 100%;
+  padding: 0.33em 0.5em;
+  margin: 0;
+  border: 2px solid $border;
+  background-color: white;
+}
+
+.form-input-gray:focus {
+  outline: none;
+  background-color: $background-focus;
+  border: 2px solid $border-focus;
+}
+
+.form-error-message {
+  color: $alert;
+  margin-bottom: 1em;
+}
+
+.standard-tooltip {
+  color: $alert;
+  // vertical-align: -1px;
+  margin-left: 3px;
+}
+
+.standard-body {
+  display: flex;
+  width: 100%;
+  padding: 0.5em;
+}
+
+.standard-section {
+  padding: 0.5em;
+  flex-grow: 1;
+  background-color: $background;
 }
