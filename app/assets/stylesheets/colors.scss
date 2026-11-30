@@ -1,64 +1,93 @@
 // Common element colors
 
-$very-dark-green: #230;
-$dark-green: #450;
-$darkish-green: #670;
-$lightish-green: #9A0;
-$light-green: #CE7;
-$bright-green: #DF9;
+$dark-primary: #F00;
+$light-primary: #F00;
+$alert-primary: #F00;
+$alert-secondary: #F00;
 
-$gray-f: #F7F7F7;
-$gray-e: #EEE;
-$gray-d: #DDD;
-$gray-c: #CCC;
-$gray-b: #BBB;
-$gray-a: #AAA;
-$gray-9: #999;
-$gray-8: #888;
-$gray-7: #777;
-$gray-6: #666;
-$gray-5: #555;
+$dark-primary-darker: #F00;
+$dark-primary-darkish: #F00;
+$light-primary-lighter: #F00;
+$light-primary-lightish: #F00;
 
-$transparent: rgba(0, 0, 0, 0);
+$light-primary-background: $light-primary-lighter;
 
-$background-green: $light-green;
-$background-gray: $gray-d;
+$primary: #40476D;
+$secondary: #D5C7BC;
+$alert: #BA3B46;
+$highlight: #1EA896;
 
-$border-color: $dark-green;
-$border-color-light: $lightish-green;
-$border-color-light-gray: $gray-d;
-$border-color-gray: $gray-b;
+$primary-dark: #303551;
+$primary-darker: #202337;
+$secondary-light: #E3D9D2;
+$secondary-lighter: #EAE3DD;
+$secondary-dark: #6A635E;
+$secondary-darker: #47423E;
 
-$alert-orange: #B80;
-$light-orange: #DB0;
-$unit-yellow: #FF0;
-$unit-red: #E00;
-$unit-dark-red: #C00;
+$background: $secondary-lighter;
+$button-text: $secondary;
+$button-background: $primary;
+$button-text-light: $secondary-lighter;
+$button-background-dark: $primary-darker;
 
-.red {
-  color: $alert-orange;
-}
+// $very-dark-green: #230;
+// $darkish-green: #670;
+// $lightish-green: #9A0;
+// $light-green: #CE7;
+// $bright-green: #DF9;
 
-.green {
-  color: $darkish-green;
-}
+// $gray-f: #F7F7F7;
+// $gray-e: #EEE;
+// $gray-d: #DDD;
+// $gray-c: #CCC;
+// $gray-b: #BBB;
+// $gray-a: #AAA;
+// $gray-9: #999;
+// $gray-8: #888;
+// $gray-7: #777;
+// $gray-6: #666;
+// $gray-5: #555;
 
-.transparent {
-  color: $transparent;
-}
+// $transparent: rgba(0, 0, 0, 0);
 
-.background-gray {
-  background-color: $gray-d;
-}
+// $background-green: $light-green;
+// $background-gray: $gray-d;
 
-.background-light {
-  background-color: $gray-e;
-}
+// $border-color: $dark-primary;
+// $border-color-light: $lightish-green;
+// $border-color-light-gray: $gray-d;
+// $border-color-gray: $gray-b;
 
-.background-dark {
-  background-color: $gray-a;
-}
+// $alert-orange: #B80;
+// $light-orange: #DB0;
+// $unit-yellow: #FF0;
+// $unit-red: #E00;
+// $unit-dark-red: #C00;
 
-.background-darker {
-  background-color: #777;
-}
+// .red {
+//   color: $alert-orange;
+// }
+
+// .green {
+//   color: $darkish-green;
+// }
+
+// .transparent {
+//   color: $transparent;
+// }
+
+// .background-gray {
+//   background-color: $gray-d;
+// }
+
+// .background-light {
+//   background-color: $gray-e;
+// }
+
+// .background-dark {
+//   background-color: $gray-a;
+// }
+
+// .background-darker {
+//   background-color: #777;
+// }

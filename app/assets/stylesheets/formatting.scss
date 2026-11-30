@@ -1,3 +1,6 @@
+$title-font: 'Special Elite';
+$subtitle-font: 'Courier Prime';
+
 .m0em { margin: 0 }
 .m025em { margin: 0.25em }
 .m05em { margin: 0.5em }
@@ -71,9 +74,9 @@
   white-space: nowrap;
 }
 
-.font11em {
-  font-size: 1.1em;
-}
+// .font11em {
+//   font-size: 1.1em;
+// }
 
 .flex {
   display: flex;
@@ -96,25 +99,21 @@
   align-items: flex-start;
 }
 
-.corner-round {
-  border-radius: 0.5rem;
-}
+// .edge-line {
+//   border: 2px solid $gray-c;
+// }
 
-.edge-line {
-  border: 2px solid $gray-c;
-}
+// .edge-line-white {
+//   border: 2px solid white;
+// }
 
-.edge-line-white {
-  border: 2px solid white;
-}
+// .edge-line-dark {
+//   border: 2px solid $gray-9;
+// }
 
-.edge-line-dark {
-  border: 2px solid $gray-9;
-}
-
-.control-large {
-  font-size: 1.5em;
-}
+// .control-large {
+//   font-size: 1.5em;
+// }
 
 .monospace {
   font-family: 'Courier Prime', monospace;
@@ -122,11 +121,11 @@
   bottom: -2px;
 }
 
-.inline-monospace {
-  font-family: 'Courier Prime', monospace;
-  position: relative;
-  bottom: 1.5px;
-}
+// .inline-monospace {
+//   font-family: 'Courier Prime', monospace;
+//   position: relative;
+//   bottom: 1.5px;
+// }
 
 .bold {
   font-weight: bold;
@@ -153,7 +152,7 @@
   display: none;
 }
 
-.smaller-icon {
-  font-size: 0.7rem;
-  vertical-align: 2px;
-}
+// .smaller-icon {
+//   font-size: 0.7rem;
+//   vertical-align: 2px;
+// }
