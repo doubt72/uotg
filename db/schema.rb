@@ -40,7 +40,7 @@ ActiveRecord::Schema[7.0].define(version: 2026_11_28_172610) do
     t.string "name", null: false
     t.string "scenario", null: false
     t.string "scenario_version", null: false
-    t.integer "state", default: 0, null: false
+    t.integer "status", default: 0, null: false
     t.jsonb "metadata"
     t.boolean "needs_turn_notification", default: false, null: false
     t.datetime "created_at", null: false
@@ -53,7 +53,7 @@ ActiveRecord::Schema[7.0].define(version: 2026_11_28_172610) do
     t.index ["player_one_id"], name: "index_games_on_player_one_id"
     t.index ["player_two_id"], name: "index_games_on_player_two_id"
     t.index ["scenario"], name: "index_games_on_scenario"
-    t.index ["state", "needs_turn_notification"], name: "index_games_on_state_and_needs_turn_notification"
+    t.index ["status", "needs_turn_notification"], name: "index_games_on_status_and_needs_turn_notification"
     t.index ["updated_at"], name: "index_games_on_updated_at"
     t.index ["winner_id"], name: "index_games_on_winner_id"
   end

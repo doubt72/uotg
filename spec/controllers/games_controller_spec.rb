@@ -8,13 +8,13 @@ RSpec.describe Api::V1::GamesController do
   let!(:game1) do
     create(
       :game, owner: user1, player_one: user1, player_two: user2,
-             current_player: user2, name: "game 1", state: :in_progress
+             current_player: user2, name: "game 1", status: :in_progress
     )
   end
   let!(:game2) do
     create(
       :game, owner: user1, player_one: user1, player_two: nil,
-             current_player: nil, name: "game 2", state: :needs_player
+             current_player: nil, name: "game 2", status: :needs_player
     )
   end
 
@@ -22,13 +22,13 @@ RSpec.describe Api::V1::GamesController do
     let!(:game3) do
       create(
         :game, owner: user1, player_one: user1, player_two: user2,
-               current_player: user2, name: "game 3", state: :ready
+               current_player: user2, name: "game 3", status: :ready
       )
     end
     let!(:game4) do
       create(
         :game, owner: user1, player_one: user1, player_two: user2,
-               current_player: user2, name: "game 4", state: :complete
+               current_player: user2, name: "game 4", status: :complete
       )
     end
 
@@ -42,7 +42,7 @@ RSpec.describe Api::V1::GamesController do
       expect(json[0]["id"]).to be == game4.id
       expect(json[1]["id"]).to be == game3.id
       expect(json[2]["id"]).to be == game1.id
-      expect(json[2]["state"]).to be == "in_progress"
+      expect(json[2]["status"]).to be == "in_progress"
     end
 
     it "can find all games" do
@@ -65,7 +65,7 @@ RSpec.describe Api::V1::GamesController do
     it "exclude solo games" do
       create(
         :game, owner: user1, player_one: user1, player_two: user1,
-               current_player: user1, name: "game 5", state: :in_progress
+               current_player: user1, name: "game 5", status: :in_progress
       )
 
       get :index
@@ -80,7 +80,7 @@ RSpec.describe Api::V1::GamesController do
 
       create(
         :game, owner: user1, player_one: user1, player_two: user1,
-               current_player: user1, name: "game 5", state: :in_progress
+               current_player: user1, name: "game 5", status: :in_progress
       )
 
       get :index
@@ -97,7 +97,7 @@ RSpec.describe Api::V1::GamesController do
 
       create(
         :game, owner: user2, player_one: user2, player_two: user2,
-               current_player: user2, name: "game 5", state: :in_progress
+               current_player: user2, name: "game 5", status: :in_progress
       )
 
       get :index
@@ -116,8 +116,8 @@ RSpec.describe Api::V1::GamesController do
       expect(json.length).to be == 2
       expect(json[0]["id"]).to be == game3.id
       expect(json[1]["id"]).to be == game2.id
-      expect(json[0]["state"]).to be == "ready"
-      expect(json[1]["state"]).to be == "needs_player"
+      expect(json[0]["status"]).to be == "ready"
+      expect(json[1]["status"]).to be == "needs_player"
     end
 
     it "can find active games" do
@@ -128,7 +128,7 @@ RSpec.describe Api::V1::GamesController do
       json = JSON.parse(response.body)["data"]
       expect(json.length).to be == 1
       expect(json[0]["id"]).to be == game1.id
-      expect(json[0]["state"]).to be == "in_progress"
+      expect(json[0]["status"]).to be == "in_progress"
     end
 
     it "can find complete games" do
@@ -139,7 +139,7 @@ RSpec.describe Api::V1::GamesController do
       json = JSON.parse(response.body)["data"]
       expect(json.length).to be == 1
       expect(json[0]["id"]).to be == game4.id
-      expect(json[0]["state"]).to be == "complete"
+      expect(json[0]["status"]).to be == "complete"
     end
 
     it "can find needs_player_start games" do
@@ -152,7 +152,7 @@ RSpec.describe Api::V1::GamesController do
       json = JSON.parse(response.body)["data"]
       expect(json.length).to be == 1
       expect(json[0]["id"]).to be == game3.id
-      expect(json[0]["state"]).to be == "ready"
+      expect(json[0]["status"]).to be == "ready"
     end
 
     it "can find needs_action games" do
@@ -165,7 +165,7 @@ RSpec.describe Api::V1::GamesController do
       json = JSON.parse(response.body)["data"]
       expect(json.length).to be == 1
       expect(json[0]["id"]).to be == game1.id
-      expect(json[0]["state"]).to be == "in_progress"
+      expect(json[0]["status"]).to be == "in_progress"
     end
 
     context "with pagination" do
@@ -173,7 +173,7 @@ RSpec.describe Api::V1::GamesController do
         10.times do
           create(
             :game, owner: user1, player_one: user1, player_two: nil,
-                   current_player: nil, name: "game 2", state: :needs_player
+                   current_player: nil, name: "game 2", status: :needs_player
           )
         end
 
@@ -208,7 +208,7 @@ RSpec.describe Api::V1::GamesController do
 
       json = JSON.parse(response.body)
       expect(json["id"]).to be == game1.id
-      expect(json["state"]).to be == "in_progress"
+      expect(json["status"]).to be == "in_progress"
       expect(JSON.parse(json["metadata"])["turn"]).to be == 1
     end
 
@@ -418,7 +418,7 @@ RSpec.describe Api::V1::GamesController do
       end.to change { game2.reload.player_two }
 
       expect(response.status).to be == 200
-      expect(game2.state).to be == "ready"
+      expect(game2.status).to be == "ready"
       expect(game2.player_two).to be == user2
     end
 
@@ -462,7 +462,7 @@ RSpec.describe Api::V1::GamesController do
       end.to change { game1.reload.player_two }
 
       expect(response.status).to be == 200
-      expect(game2.state).to be == "needs_player"
+      expect(game2.status).to be == "needs_player"
       expect(game2.player_two).to be_nil
     end
 
@@ -506,7 +506,7 @@ RSpec.describe Api::V1::GamesController do
       end.to change { game1.reload.player_two }
 
       expect(response.status).to be == 200
-      expect(game2.state).to be == "needs_player"
+      expect(game2.status).to be == "needs_player"
       expect(game2.player_two).to be_nil
     end
 
@@ -545,7 +545,7 @@ RSpec.describe Api::V1::GamesController do
     let!(:game3) do
       create(
         :game, owner: user1, player_one: user1, player_two: user2,
-               current_player: nil, name: "game 3", state: :ready
+               current_player: nil, name: "game 3", status: :ready
       )
     end
 
@@ -554,10 +554,10 @@ RSpec.describe Api::V1::GamesController do
 
       expect do
         post :start, params: { id: game3.id }
-      end.to change { game3.reload.state }
+      end.to change { game3.reload.status }
 
       expect(response.status).to be == 200
-      expect(game3.state).to be == "in_progress"
+      expect(game3.status).to be == "in_progress"
     end
 
     it "advances to first phase" do
@@ -576,7 +576,7 @@ RSpec.describe Api::V1::GamesController do
 
       expect do
         post :start, params: { id: game1.id }
-      end.not_to change { game1.reload.state }
+      end.not_to change { game1.reload.status }
 
       expect(response.status).to be == 403
     end
@@ -586,7 +586,7 @@ RSpec.describe Api::V1::GamesController do
 
       expect do
         post :start, params: { id: game2.id }
-      end.not_to change { game2.reload.state }
+      end.not_to change { game2.reload.status }
 
       expect(response.status).to be == 403
     end
@@ -596,7 +596,7 @@ RSpec.describe Api::V1::GamesController do
 
       expect do
         post :start, params: { id: game3.id }
-      end.not_to change { game3.reload.state }
+      end.not_to change { game3.reload.status }
 
       expect(response.status).to be == 403
     end

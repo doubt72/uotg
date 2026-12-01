@@ -8,7 +8,7 @@ RSpec.describe Api::V1::MessagesController do
   let(:game) do
     create(
       :game, owner: user1, player_one: user1, player_two: user2,
-             current_player: user2, name: "game", state: :in_progress
+             current_player: user2, name: "game", status: :in_progress
     )
   end
   let!(:game_message1) { create(:message, user: user1, game:) }

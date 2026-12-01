@@ -21,17 +21,18 @@ import Contact from "../components/Contact";
 // import GameDisplayPage from "../components/game/GameDisplayPage";
 // import DebugMarkers from "../debug/DebugMarkers";
 // import DebugUnitsByYear from "../debug/DebugUnitsByYear";
-// import DebugIndex from "../debug/DebugIndex";
 // import DebugUnitsByType from "../debug/DebugUnitsByType";
 // import DebugUnitStats from "../debug/DebugUnitStats";
 // import DebugScenarioStats from "../debug/DebugScenarioStats";
 // import HelpDisplay from "../components/game/HelpDisplay";
-// import AdminIndex from "../admin/AdminIndex";
-// import AdminGameStats from "../admin/AdminGameStats";
-// import AdminUsers from "../admin/AdminUsers";
 // import ScenarioDesigner from "../designer/ScenarioDesigner";
 // import DebugUnitsPromo from "../debug/DebugUnitsPromo";
 // import GameReplayDisplay from "../components/game/GameReplayDisplay";
+import DebugIndex from "../debug/DebugIndex";
+
+import AdminIndex from "../admin/AdminIndex";
+import AdminGameStats from "../admin/AdminGameStats";
+import AdminUsers from "../admin/AdminUsers";
 
 export default function Routes() {
   const publicRoutes = [
@@ -68,7 +69,7 @@ export default function Routes() {
 
         // { path: "/designer", element: <ScenarioDesigner /> },
 
-        // { path: "/debug/", element: <DebugIndex /> },
+        { path: "/debug/", element: <DebugIndex /> },
         // { path: "/debug/markers", element: <DebugMarkers /> },
         // { path: "/debug/markers/:nation", element: <DebugUnits /> },
         // { path: "/debug/units/", element: <DebugUnits /> },
@@ -89,9 +90,9 @@ export default function Routes() {
         // { path: "/debug/stats/scenarios/:nation", element: <DebugScenarioStats proto={false} /> },
         // { path: "/debug/stats/scenarios-p/:nation", element: <DebugScenarioStats proto={true}/> },
 
-        // { path: "/admin/", element: <AdminIndex /> },
-        // { path: "/admin/users", element: <AdminUsers /> },
-        // { path: "/admin/stats/games", element: <AdminGameStats /> },
+        { path: "/admin/", element: <AdminIndex /> },
+        { path: "/admin/users", element: <AdminUsers /> },
+        { path: "/admin/stats/games", element: <AdminGameStats /> },
       ],
     },
   ]

@@ -15,7 +15,7 @@ class Game < ApplicationRecord # rubocop:disable Metrics/ClassLength
   validates :name, presence: true
   validates :scenario, presence: true
   validates :scenario_version, presence: true
-  validates :state, presence: true
+  validates :status, presence: true
 
   validate :valid_players
 
@@ -29,7 +29,7 @@ class Game < ApplicationRecord # rubocop:disable Metrics/ClassLength
   # in_progress:    game currently being played
   #                 -> changes to needs_player if player deletes account (otherwise no quitting)
   # complete:       game over
-  enum state: { needs_player: 0, ready: 1, in_progress: 2, complete: 3 }
+  enum status: { needs_player: 0, ready: 1, in_progress: 2, complete: 3 }
 
   # Owner should always be player one or two; players can only change if user deleted
   scope :for_user, ->(user) { where("player_one_id = ? OR player_two_id = ?", user.id, user.id) }
@@ -37,12 +37,12 @@ class Game < ApplicationRecord # rubocop:disable Metrics/ClassLength
   # Rails enums are broken, referencing the column in a scope IN ANY WAY causes
   # errors, so we have to implement scopes ourselves.  WTAF Rails.
   def self.not_started
-    where(state: [0, 1])
+    where(status: [0, 1])
   end
 
   def self.needs_player_start(user)
     where(
-      "state = ? AND owner_id = ? OR state = ? AND owner_id != ?", 1, user.id, 0, user.id
+      "status = ? AND owner_id = ? OR status = ? AND owner_id != ?", 1, user.id, 0, user.id
     )
   end
 
@@ -59,7 +59,7 @@ class Game < ApplicationRecord # rubocop:disable Metrics/ClassLength
   end
 
   def self.needs_action(user)
-    where("current_player_id = ? AND state = ?", user.id, 2)
+    where("current_player_id = ? AND status = ?", user.id, 2)
   end
 
   def self.create_game(params) # rubocop:disable Metrics/MethodLength
@@ -80,7 +80,7 @@ class Game < ApplicationRecord # rubocop:disable Metrics/ClassLength
 
   def body
     {
-      id:, name:, scenario:, scenario_version:, state:,
+      id:, name:, scenario:, scenario_version:, status:,
       owner: owner.username,
       player_one: player_one&.username,
       player_two: player_two&.username,

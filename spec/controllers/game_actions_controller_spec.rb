@@ -9,7 +9,7 @@ RSpec.describe Api::V1::GameActionsController do
   let(:game) do
     create(
       :game, owner: user1, player_one: user1, player_two: user2,
-             current_player: user2, name: "game", state: :in_progress
+             current_player: user2, name: "game", status: :in_progress
     )
   end
   let!(:action1) { create(:game_action, sequence: 1, user: user1, game:) }

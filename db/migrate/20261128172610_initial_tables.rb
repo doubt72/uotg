@@ -29,7 +29,7 @@ class InitialTables < ActiveRecord::Migration[7.0]
       t.string :name, null: false
       t.string :scenario, null: false
       t.string :scenario_version, null: false
-      t.integer :state, null: false, default: 0
+      t.integer :status, null: false, default: 0
       t.jsonb :metadata
       t.boolean :needs_turn_notification, null: false, default: false
 
@@ -80,7 +80,7 @@ class InitialTables < ActiveRecord::Migration[7.0]
     add_index :games, :id
     add_index :games, :scenario
     add_index :games, :last_action_id
-    add_index :games, %i[state needs_turn_notification]
+    add_index :games, %i[status needs_turn_notification]
     add_index :games, :created_at
     add_index :games, :updated_at
 

@@ -1,4 +1,4 @@
 # 0.1
 
-- Initial page setup
+- Initial framework
 - Initial server config, etc.

@@ -4,8 +4,8 @@ module Scenarios
   class Scenario000 < Base
     ID = "000"
     NAME = "Tutorial"
-    PLAYER_ONE = ["ussr"].freeze
-    PLAYER_TWO = ["ger"].freeze
+    PLAYER_ONE = "us"
+    PLAYER_TWO = "ussr"
     STATUS = ""
     VERSION = "1.0"
 

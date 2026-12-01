@@ -5,11 +5,11 @@ require "rails_helper"
 RSpec.describe Game do
   let(:user1) { create(:user) }
   let(:user2) { create(:user) }
-  let(:state) { :in_progress }
+  let(:status) { :in_progress }
   let(:game) do
     create(
       :game, owner: user1, player_one: user1, player_two: user2,
-             current_player: user2, name: "game", state:
+             current_player: user2, name: "game", status:
     )
   end
 
@@ -27,7 +27,7 @@ RSpec.describe Game do
       name: game.name,
       scenario: game.scenario,
       scenario_version: "1.0",
-      state: game.state,
+      status: game.status,
       owner: user1.username,
       player_one: user1.username,
       player_two: user2.username,
@@ -96,7 +96,7 @@ RSpec.describe Game do
     let(:user2) { create(:user) }
     let!(:game) do
       create(:game, owner: user, player_one: user, player_two: user2,
-                    current_player: user2, name: "game", state: :in_progress,
+                    current_player: user2, name: "game", status: :in_progress,
                     needs_turn_notification: true)
     end
 
@@ -135,7 +135,7 @@ RSpec.describe Game do
     end
 
     it "doesn't notify unless in progress" do
-      game.update(state: :complete)
+      game.update(status: :complete)
 
       expect(Utility::NotificationEmails).not_to receive(:turn_notification)
 

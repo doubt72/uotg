@@ -7,7 +7,7 @@ RSpec.describe User do
   let(:user2) { create(:user) }
   let!(:game) do
     create(:game, owner: user, player_one: user, player_two: user2,
-                  current_player: user2, name: "game", state: :in_progress)
+                  current_player: user2, name: "game", status: :in_progress)
   end
   let!(:action1) { create(:game_action, sequence: 1, user:, game:) }
   let!(:action2) { create(:game_action, sequence: 2, user: user2, game:) }
@@ -50,7 +50,7 @@ RSpec.describe User do
     let(:game) do
       create(
         :game, owner: user, player_one: user2, player_two: user,
-               current_player: user, name: "game", state: :in_progress
+               current_player: user, name: "game", status: :in_progress
       )
     end
 
@@ -69,7 +69,7 @@ RSpec.describe User do
     let(:game) do
       create(
         :game, owner: user, player_one: user, player_two: nil,
-               current_player: user, name: "game", state: :needs_player
+               current_player: user, name: "game", status: :needs_player
       )
     end
 
@@ -86,15 +86,15 @@ RSpec.describe User do
   context "game stats" do
     before :each do
       create(:game, owner: user, player_one: user, player_two: user2,
-                    current_player: user, name: "game", state: :in_progress)
+                    current_player: user, name: "game", status: :in_progress)
       create(:game, owner: user, player_one: user, player_two: user2,
-                    current_player: user, name: "game", state: :in_progress, updated_at: 8.days.ago)
+                    current_player: user, name: "game", status: :in_progress, updated_at: 8.days.ago)
       create(:game, owner: user, player_one: user, player_two: user2, winner: user,
-                    current_player: user2, name: "game", state: :complete)
+                    current_player: user2, name: "game", status: :complete)
       create(:game, owner: user, player_one: user, player_two: user2, winner: user2,
-                    current_player: user, name: "game", state: :complete)
+                    current_player: user, name: "game", status: :complete)
       create(:game, owner: user, player_one: user, player_two: user, winner: user,
-                    current_player: user, name: "game", state: :complete)
+                    current_player: user, name: "game", status: :complete)
     end
 
     it "produces good output" do

@@ -233,18 +233,23 @@ button.custom-button:hover,a.custom-button:hover,div.custom-button:hover {
 .header {
   display: flex;
   width: 100%;
-  padding: 0.5em 0.5em 0.5em 0.5em;
+  padding: 0.75em 0.5em 0.1em 0.5em;
   border-bottom: 3px solid $primary;
   background-color: $background;
 }
 
+.header-name-container {
+  position: relative;
+  top: -5px;
+}
+
 .header-name {
   white-space: nowrap;
-  margin-top: 5px;
-  height: 38.5px;
+  margin-top: 0;
+  height: 46px;
   color: $alert;
   font-weight: 400;
-  font: small-caps 38.5px $title-font, monospace;
+  font: small-caps 46px $title-font, monospace;
 }
 
 .header-name span {
@@ -254,10 +259,10 @@ button.custom-button:hover,a.custom-button:hover,div.custom-button:hover {
 .header-subname {
   white-space: nowrap;
   color: $primary;
-  height: 12px;
+  height: 14.5px;
   padding-left: 0.09em;
   margin-top: 0.05em;
-  font: small-caps 15px $subtitle-font, monospace;
+  font: small-caps 18px $subtitle-font, monospace;
 }
 
 .header-section {
@@ -270,12 +275,14 @@ button.custom-button:hover,a.custom-button:hover,div.custom-button:hover {
 }
 
 .header-logo {
-  height: 56px;
+  height: 40px;
   padding: 0em 0.25em 0em 0.25em;
 }
 
 .header-logo img {
-  height: 60px;
+  position: relative;
+  top: 4px;
+  height: 54px;
 }
 
 // Main page layout
