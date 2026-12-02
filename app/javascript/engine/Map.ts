@@ -80,19 +80,25 @@ export default class Map {
 
   get baseTerrain(): BaseTerrainType { return this._baseTerrain }
 
+  get hexes(): Hex[][] { return this._hexes }
+
   get rotated(): boolean { return this._rotated }
+  rotate(): void { this._rotated = !this._rotated }
 
   get showCoords(): boolean { return this._showCoords }
+  toggleShowCoords(): void { this._showCoords = !this._showCoords }
 
   get showAllCounters(): boolean { return this._showAllCounters }
+  toggleShowAllCounters(): void { this._showAllCounters = !this._showAllCounters }
 
   get hideCounters(): boolean { return this._hideCounters }
+  toggHideCounters(): void { this._hideCounters = !this._hideCounters }
 
   get yStatusSize(): number { return this._preview ? 0 : yMapOffset }
 
   get xStatusSize(): number { return this._preview ? 0 : 200 }
 
-  get narrow(): number { return 80 }
+  get narrow(): number { return 85 }
 
   get radius(): number { return this.narrow / 2 / Math.sin(1/3 * Math.PI) }
 
@@ -106,33 +112,22 @@ export default class Map {
 
   get ySize(): number { return 1.5 * this.radius * (this._y + 0.3333) }
 
-  victoryFactionAt(loc: Coordinate): string | false {
-    if (!this._game) { return false }
-    const player = this.victoryAt(loc)
-    if (player === false) { return false }
-    if (player === 1) {
-      return this._game.playerOneFaction
-    } else {
-      return this._game.playerTwoFaction
-    }
-  }
-
-  victoryAt(loc: Coordinate): Player | false {
+  // victoryAt(loc: Coordinate): Player | false {
     // for (const v of this.victoryHexes) {
     //   if (v.x === loc.x && v.y === loc.y) {
     //     return v.player
     //   }
     // }
-    return false
-  }
+    // return false
+  // }
 
-  toggleVP(loc: Coordinate) {
+  // toggleVP(loc: Coordinate) {
     // for (const v of this.victoryHexes) {
     //   if (v.x === loc.x && v.y === loc.y) {
     //     v.player = otherPlayer(v.player)
     //   }
     // }
-  }
+  // }
 
   hexAt(loc: Coordinate): Hex | undefined {
     if (loc.x < 0 || loc.y < 0 || loc.x >= this._x || loc.y >= this._y) {

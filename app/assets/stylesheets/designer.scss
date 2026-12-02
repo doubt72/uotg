@@ -1,0 +1,87 @@
+.designer-radio {
+  padding: 0.5em 0.5em 0 0.5em;
+  display: flex;
+  border-top: 1px solid black;
+}
+
+.designer-radio-all {
+  padding: 0.5em;
+  display: flex;
+  border-top: 1px solid black;
+}
+
+.designer-details {
+  padding: 0 0.5em 1em 0.5em;
+  display: flex;
+}
+
+.designer-selected {
+  background-color: $background-alternate;
+}
+
+.designer-label {
+  display: block;
+  position: relative;
+  width: fit-content;
+  font-size: 0.625em;
+  padding: 0 0.25em;
+  transform: translate(0.8em, 1.1em);
+  color: $primary;
+  background: linear-gradient(to top, $transparent 0 calc(50% - 0.25em), white calc(50% - 0.25em));
+}
+
+.designer-input {
+  width: 100%;
+  padding: 0.1em 0.5em;
+  margin: 0;
+  border: 2px solid $border;
+  border-radius: 0.33em;
+  background-color: white;
+}
+
+.designer-input:focus {
+  outline: none;
+  background-color: $background-focus;
+  border: 2px solid $border-focus;
+}
+
+.designer-section {
+  padding: 1em 0.5em 0.5em 0.5em;
+  width: 500px;
+  min-width: 500px;
+  background-color: $background;
+  border-radius: 0 0.5em 0.5em 0.5em;
+}
+
+div.design-button {
+  text-decoration: none;
+  white-space: nowrap;
+  color: $button-text;
+  background-color: $button-background;
+  padding: 0 0.25em 0.1em 0.25em;
+  border-radius: 0.33em;
+  border: none;
+  outline: none;
+  -webkit-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+}
+
+div.design-button:hover {
+  color: $button-text-light;
+  background-color: $button-background-dark;
+}
+
+div.design-button-disable {
+  text-decoration: none;
+  white-space: nowrap;
+  color: $button-text-disabled;
+  background-color: $button-background-disabled;
+  padding: 0 0.25em 0.1em 0.25em;
+  border-radius: 0.33em;
+  border: none;
+  outline: none;
+  -webkit-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+}

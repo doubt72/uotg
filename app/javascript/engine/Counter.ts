@@ -31,6 +31,12 @@ export default class Counter {
   showAllCounters = false;
   showDisabled = false;
 
+  get hex(): Coordinate | undefined { return this._hex }
+
+  get map(): Map | undefined { return this._map }
+
+  get onMap(): boolean { return this._onMap }
+
   get hasUnit(): boolean { return this._target.isUnit }
 
   get hasMarker(): boolean { return this._target.isMarker }
@@ -40,6 +46,8 @@ export default class Counter {
   get marker(): Marker { return this._target as Marker }
 
   get stackingIndex(): number { return this._stackingIndex }
+
+  get hideShadow(): boolean { return this._hideShadow }
 
   setStackingIndex(index: number) { this._stackingIndex = index }
 

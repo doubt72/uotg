@@ -129,11 +129,9 @@ export default class Game {
   get initiative(): number { return this._initiative }
 
   get phase(): GamePhase { return this._phase }
-
   setPhase(phase: GamePhase) { this._phase = phase }
 
   get status(): string | undefined { return this._status }
-
   setStatus(status: string) { this._status = status }
 
   get actions(): BaseAction[] { return this._actions }
@@ -155,13 +153,10 @@ export default class Game {
   }
 
   get openOverlay(): Hex | undefined { return this._openOverlay }
-
   setOpenOverlay(hex: Hex) { this._openOverlay = hex }
-
   clearOpenOverlay() { this._openOverlay = undefined }
 
   get closeOverlay(): boolean { return this._closeOverlay }
-
   setCloseOverlay(set: boolean) { this._closeOverlay = set }
 
   loadAllActions() {
@@ -300,7 +295,6 @@ export default class Game {
   clearDelete() { this._deleteLevel = 0 }
 
   addMessage(message: string) { this._messageQueue.push(message) }
-
   getMessage() { return this._messageQueue.pop() }
 
   addActionAnimations(data: {loc: Coordinate, type: string}[]) {
@@ -335,9 +329,7 @@ export default class Game {
   }
 
   get currentPlayer(): Player { return this._currentPlayer }
-
   get opponentPlayer(): Player { return otherPlayer(this._currentPlayer) }
-
   get initiativePlayer(): Player { return this._initiativePlayer }
 
   resetCurrentPlayer(): void {
@@ -380,7 +372,6 @@ export default class Game {
   }
 
   get turn(): number { return this._turn }
-
   setTurn(turn: number) {
     if (turn !== this._turn) {
       this._turn = turn

@@ -11,7 +11,7 @@ export default class Terrain {
     this._hex = hex
   }
 
-  get type(): TerrainType { return this._hex.terrainType }
+  get type(): TerrainType { return this._hex._baseTerrain }
 
   // los = BLOCKS los
   get baseAttr(): TerrainAttributes {
@@ -32,7 +32,7 @@ export default class Terrain {
       "Offmap": { move: 0, hardMove: 0, shock: 0, defensible: 0 },
       "Offmap 1": { move: 0, hardMove: 0, shock: 0, defensible: 0 },
       "Offmap 2": { move: 0, hardMove: 0, shock: 0, defensible: 0 },
-    }[this._hex.terrainType]
+    }[this._hex._baseTerrain]
   }
 
   get borderAttr(): BorderAttributes {

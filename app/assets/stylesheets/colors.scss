@@ -32,6 +32,8 @@ $button-text: $secondary-light;
 $button-background: $primary;
 $button-text-light: $secondary-lighter;
 $button-background-dark: $primary-darker;
+$button-text-disabled: $secondary-lighter;
+$button-background-disabled: $secondary;
 
 $red-button-text: $secondary;
 $red-button-background: $alert;
@@ -53,7 +55,7 @@ $transparent: rgba(0, 0, 0, 0);
 }
 
 .secondary-color {
-  color: $secondary;
+  color: $secondary-dark;
 }
 
 .alert-color {

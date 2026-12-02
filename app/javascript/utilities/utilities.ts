@@ -1,8 +1,37 @@
 import { Coordinate, MapDirection, Player } from "./commonTypes"
 
 export const titleName = "Hex by Hex"
-export const subtitleName = "Operational Combat System"
+export const subtitleName = "Light Operational Battle System"
 export const serverVersion = "0.1"
+
+export function codeToName(code: string): string {
+  const lookup = [
+    { name: "Soviet", code: "ussr" },
+    { name: "American", code: "usa" },
+    { name: "British", code: "uk" },
+    { name: "French", code: "fra" },
+    { name: "Chinese", code: "chi" },
+    { name: "Polish", code: "pol" },
+    { name: "United Nations", code: "un" },
+    { name: "South Korean", code: "sk" },
+    { name: "Indian", code: "doi" },
+    { name: "Israeli", code: "isr" },
+    { name: "NATO", code: "nato" },
+    { name: "German", code: "ger" },
+    { name: "Italian", code: "ita" },
+    { name: "Japanese", code: "jap" },
+    { name: "Finnish", code: "fin" },
+    { name: "Warsaw Pact", code: "wp" },
+  ]
+
+  for (const rec of lookup) {
+    if (rec.code === code) {
+      return rec.name
+    }
+  }
+
+  return "Unknown"
+}
 
 export function otherPlayer(p: Player) { return p === 1 ? 2 : 1 }
 

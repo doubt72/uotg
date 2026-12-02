@@ -25,7 +25,6 @@ import Contact from "../components/Contact";
 // import DebugUnitStats from "../debug/DebugUnitStats";
 // import DebugScenarioStats from "../debug/DebugScenarioStats";
 // import HelpDisplay from "../components/game/HelpDisplay";
-// import ScenarioDesigner from "../designer/ScenarioDesigner";
 // import DebugUnitsPromo from "../debug/DebugUnitsPromo";
 // import GameReplayDisplay from "../components/game/GameReplayDisplay";
 import DebugIndex from "../debug/DebugIndex";
@@ -33,6 +32,8 @@ import DebugIndex from "../debug/DebugIndex";
 import AdminIndex from "../admin/AdminIndex";
 import AdminGameStats from "../admin/AdminGameStats";
 import AdminUsers from "../admin/AdminUsers";
+
+import DesignerMain from "../designer/DesignerMain";
 
 export default function Routes() {
   const publicRoutes = [
@@ -67,7 +68,7 @@ export default function Routes() {
 
         { path: "/contact", element: <Contact /> },
 
-        // { path: "/designer", element: <ScenarioDesigner /> },
+        { path: "/designer", element: <DesignerMain /> },
 
         { path: "/debug/", element: <DebugIndex /> },
         // { path: "/debug/markers", element: <DebugMarkers /> },

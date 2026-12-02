@@ -51,7 +51,7 @@ export default function About() {
       <div className="standard-body">
         <div className="about-about">
           <div className="about-logo">
-            <img src="/assets/logo-160.png" alt="Logo" />
+            <img src="/assets/logo.png" alt="Logo" />
             <div>
               <div className="about-name">{titleName}</div>
               <div className="about-subname">{subtitleName}</div>

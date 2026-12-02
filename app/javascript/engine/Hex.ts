@@ -33,9 +33,9 @@ export type HexData = {
 export default class Hex {
   _map: Map;
   _mapCoord: Coordinate;
-  _elevation: Elevation;
   _baseTerrain: TerrainType;
   _terrain: Terrain;
+  _elevation: Elevation;
 
   _road?: RoadType;
   _roadDirections?: MapDirection[];
@@ -86,15 +86,26 @@ export default class Hex {
 
   get map(): Map { return this._map }
 
-  get terrainType(): TerrainType { return this._baseTerrain }
+  get terrain(): Terrain { return this._terrain }
+
+  get elevation(): Elevation { return this._elevation }
 
   get road(): RoadType | undefined { return this._road }
+  get roadDirs(): MapDirection[] { return this._roadDirections ?? [] }
 
   get railroad(): boolean { return this._railroad }
+  get railroadDirs(): MapDirection[] { return this._railroadDirections ?? [] }
 
   get border(): BorderType | undefined { return this._border }
+  get borderEdges(): MapDirection[] { return this._borderEdges ?? [] }
 
   get urban(): UrbanType | undefined { return this._urban }
+  get urbanEdges(): MapDirection[] { return this._urbanEdges ?? [] }
+
+  get vp(): Player | false { return this._victoryPoint ?? false }
+  get vpValue(): number { return this._victoryPointValue ?? 0 }
+
+  get mapCoord(): Coordinate { return this._mapCoord }
 
   // Base hex side, measuring flat side, and other common measurements
   get narrow(): number { return this._map.narrow }
@@ -140,6 +151,23 @@ export default class Hex {
     const xC = (x1 + x2 + x3)/3
     const yC = (y1 + y2 + y3)/3
     return [`M ${x1} ${y1} L ${x2} ${y2} L ${x3}, ${y3} Z`, [xC, yC]]
+  }
+  // When calculating connected vs. open hexes, offboard counts as any elevation or terrain
+  get elevationEdges(): "all" | "none" | boolean[] {
+    let all = true
+    let none = true
+    const edges = this.map.hexNeighbors(this._mapCoord).map((h, i) => {
+      if (!h) { return true } // doesn't affect all or none -- but include edges if partial
+      const check = (this.border !== undefined &&
+                     this._borderEdges?.includes(i+1 as MapDirection)) ||
+                    (h.elevation >= this._elevation && h.elevation > 0) ||
+                    (h.elevation <= this._elevation && h.elevation < 0)
+      if (check) { none = false } else { all = false }
+      return check
+    })
+    if (all) { return "all" }
+    if (none) { return "none" }
+    return edges
   }
 
   get terrainEdges(): "all" | "none" | boolean[] {

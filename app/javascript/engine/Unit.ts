@@ -145,9 +145,7 @@ export default class Unit {
   get supplyRange(): number { return this._supplyRange }
 
   get spareSupply(): number { return this._spareSupply }
-
   addSpareSupply(supply: number) { this._spareSupply += supply }
-
   useSpareSupply() {
     if (this._fatigue > this._spareSupply) {
       this._fatigue -= this._spareSupply
@@ -159,53 +157,37 @@ export default class Unit {
   }
 
   get commandBonus(): number { return this._commandBonus }
-
   addCommandBonus(command: number) { this._commandBonus += command }
-
   clearCommandBonus(command: number) { this._commandBonus = 0 }
 
   get fatigue(): number { return this._fatigue }
-
   addFatigue(amount: number) {
     this._fatigue += amount
     if (this._fatigue < 0) { this._fatigue = 0 }
   }
 
   resetDisruption(): void { this._disrupted = false }
-
   disrupt(): void { this._disrupted = true }
 
   get isDisrupted(): boolean { return this._disrupted }
 
   get selected(): boolean { return this._selected }
-
-  get selectedTarget(): boolean { return this._targetSelected }
-
-  get selectedSupport(): boolean { return this._supportSelected }
-
-  get selectedLast(): boolean { return this._lastSelected }
-
   select() { this._selected = true }
-
-  selectTarget() { this._targetSelected = true }
-
-  selectSupport() { this._supportSelected = true }
-
-  selectLast() { this._lastSelected = true }
-
   unselect() { this._selected = false }
-
-  unselectTarget() { this._targetSelected = false }
-
-  unselectSupport() { this._supportSelected = false }
-
-  unselectLast() { this._lastSelected = false }
-
   toggleSelect() { this._selected = !this._selected }
 
+  get selectedTarget(): boolean { return this._targetSelected }
+  selectTarget() { this._targetSelected = true }
+  unselectTarget() { this._targetSelected = false }
   toggleSelectTarget() { this._targetSelected = !this._targetSelected }
 
+  get selectedSupport(): boolean { return this._supportSelected }
+  selectSupport() { this._supportSelected = true }
+  unselectSupport() { this._supportSelected = false }
   toggleSelectSupport() { this._supportSelected = !this._supportSelected }
 
+  get selectedLast(): boolean { return this._lastSelected }
+  selectLast() { this._lastSelected = true }
+  unselectLast() { this._lastSelected = false }
   toggleSelectLast() { this._lastSelected = !this._lastSelected }
 }

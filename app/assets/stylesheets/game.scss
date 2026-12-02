@@ -566,16 +566,16 @@ button.custom-button:hover,a.custom-button:hover,div.custom-button:hover {
 .about-logo img {
   position: relative;
   margin-left: 1.25em;
+  height: 210px;
   top: 8px;
 }
 
 .about-name {
   white-space: nowrap;
-  // margin-top: 10px;
-  height: 46px;
+  height: 54px;
   color: $alert;
   font-weight: 400;
-  font: small-caps 46px $title-font, monospace;
+  font: small-caps 54px $title-font, monospace;
 }
 
 .about-subname {
