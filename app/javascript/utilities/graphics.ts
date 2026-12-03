@@ -23,6 +23,11 @@ export type CircleLayout = {
   style: SVGStyle;
 }
 
+export type TextLayout = {
+  value: number | string, size: number, x: number, y: number, style: SVGStyle,
+  anchor?: "start" | "middle" | "end",
+}
+
 export type HelpLayout = {
   path: string, style: SVGStyle, size: number, opacity: number;
   texts: { x: number, y: number, value: string }[]; tStyle: SVGStyle;

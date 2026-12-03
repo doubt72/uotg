@@ -1,12 +1,11 @@
 import React from "react";
 import Hex from "../../../engine/Hex";
-import { Coordinate } from "../../../utilities/commonTypes";
 import {
-  cityPath, cityStyle, railroadOutlineStyle, railroadPath, railroadtieStyle, railroadTrackStyle,
-  roadEdgeStyle, roadOutlineStyle, roadPath, roadStyle, townLayout, victoryLayout
+  bridgePath, cityPath, cityStyle, noBridgePath, noBridgeStyle, railroadOutlineStyle, railroadPath,
+  railroadtieStyle, railroadTrackStyle, roadEdgeStyle, roadOutlineStyle, roadPath, roadStyle,
+  secondRoadEdgeStyle, secondRoadOutlineStyle, secondRoadPath, secondRoadStyle, townLayout,
+  victoryLayout
 } from "../../../engine/support/hexLayout";
-import { hexHelpLayout } from "../../../engine/support/help";
-import { HelpOverlay } from "./HelpOverlay";
 import { clearColor } from "../../../utilities/graphics";
 
 export function urbanHexDetail(hex: Hex) {
@@ -30,18 +29,9 @@ export function urbanHexDetail(hex: Hex) {
 
 interface MapHexTopDetailProps {
   hex: Hex;
-  maxX: number;
-  maxY: number;
-  selectCallback: (loc: Coordinate) => void,
-  showTerrain: boolean;
-  terrainCallback: (a: React.JSX.Element | undefined) => void;
-  svgRef: React.MutableRefObject<HTMLElement>;
-  scale: number;
 }
 
-export default function MapHexTopDetail({
-  hex, maxX, maxY, selectCallback, showTerrain, terrainCallback, svgRef, scale,
-}: MapHexTopDetailProps) {
+export default function MapHexTopDetail({ hex }: MapHexTopDetailProps) {
   const road = () => {
     if (!hex.road) { return "" }
     const path = roadPath(hex)
@@ -52,6 +42,30 @@ export default function MapHexTopDetail({
         <path d={path} style={roadStyle(hex) as object} />
       </g>
     )
+  }
+
+  const secondRoad = () => {
+    if (!hex.secondRoad) { return "" }
+    const path = secondRoadPath(hex)
+    return (
+      <g className={"tracking-mhd-srd"}>
+        <path d={path} style={secondRoadOutlineStyle(hex) as object} />
+        <path d={path} style={secondRoadEdgeStyle(hex) as object} />
+        <path d={path} style={secondRoadStyle(hex) as object} />
+      </g>
+    )
+  }
+    
+  const bridge = () => {
+    return hex.bridge.map(b => {
+      const path = bridgePath(hex, b.dir)
+      const noPath = noBridgePath(hex, b.dir)
+      return path ? (
+        <g className={"tracking-mhd-br2"} >
+          { noPath ? <path d={noPath} style={noBridgeStyle(hex, b.dir) as Object} /> : "" }
+        </g>
+      ) : ""
+    })
   }
 
   const railroad = () => {
@@ -78,38 +92,15 @@ export default function MapHexTopDetail({
              style={{ strokeWidth: 1, stroke: "rgba(0,0,0,0.16)", fill: clearColor }} />
   )
 
-  const updateTerrainInfo = (e: React.MouseEvent) => {
-    if (showTerrain) {
-      if (svgRef.current) {
-        const x = (e.clientX - svgRef.current.getBoundingClientRect().x + 10) / scale
-        const y = (e.clientY - svgRef.current.getBoundingClientRect().y + 10) / scale
-        const layout = hexHelpLayout(hex, new Coordinate(x, y), new Coordinate(maxX, maxY), scale)
-        terrainCallback(HelpOverlay(layout))
-      }
-    } else {
-      terrainCallback(undefined)
-    }
-  }
-
-  const interactionOverly = (
-    <polygon points={hex.hexCoords} style={{ fill: clearColor }}
-             onClick={() => selectCallback(hex.mapCoord)}
-             onContextMenu={e => {
-              e.preventDefault()
-              selectCallback(hex.mapCoord)
-             }}
-             onMouseLeave={() => terrainCallback(undefined)}
-             onMouseMove={e => updateTerrainInfo(e)} />
-  )
-
   return (
     <g className={"tracking-mhd-cp"}>
       {railroad()}
+      {secondRoad()}
       {road()}
       {hex.urban === "Town" ? urbanHexDetail(hex) : 0}
+      {bridge()}
       {outline}
       {victory()}
-      {interactionOverly}
     </g>
   )
 }

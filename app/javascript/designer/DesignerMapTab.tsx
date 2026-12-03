@@ -1,18 +1,19 @@
 import React, { Dispatch, SetStateAction } from "react";
-import { countDesignVP, DesignStack, SelectionType } from "./DesignerMain";
-import { BorderType, Coordinate, Elevation, MapDirection, RoadType, TerrainType, UrbanType } from "../utilities/commonTypes";
-import { codeToName } from "../utilities/utilities";
-import { CaretLeftFill, CaretRightFill } from "react-bootstrap-icons";
+import { countDesignVP, DesignStack, SelectionType, showHex } from "./DesignerMain";
+import { BorderType, BridgeType, Coordinate, Elevation, MapDirection, NameAnchor, NameColor, NameSize, RoadType, TerrainType, UrbanType } from "../utilities/commonTypes";
+import { codeToName, normalDir } from "../utilities/utilities";
+import { CaretDownFill, CaretLeftFill, CaretRightFill, CaretUpFill } from "react-bootstrap-icons";
 
 interface DesignerMapTabProps {
   designStack: DesignStack;
   resizeMapCallback: (loc: Coordinate) => void;
+  shiftMapCallback: (dir: string) => void;
   selectionType: SelectionType;
   setSelectionType: Dispatch<SetStateAction<SelectionType>>;
 }
 
 export default function DesignerMapTab({
-  designStack, resizeMapCallback, selectionType, setSelectionType
+  designStack, resizeMapCallback, shiftMapCallback, selectionType, setSelectionType
 }: DesignerMapTabProps) {
   const data = designStack.data[designStack.index]
   const metadata = data.metadata
@@ -82,6 +83,21 @@ export default function DesignerMapTab({
         </div>
       </div>
       <div className={`designer-radio-all${ selectionType.set === "vp" ? " designer-selected" : ""}`} >
+        <div className="flex-fill">shift map</div>
+        <div className="unselectable control-medium">
+          <CaretLeftFill onClick={() => shiftMapCallback("left") }/>
+        </div>
+        <div className="unselectable control-medium">
+          <CaretUpFill onClick={() => shiftMapCallback("up") }/>
+        </div>
+        <div className="unselectable control-medium">
+          <CaretDownFill onClick={() => shiftMapCallback("down") }/>
+        </div>
+        <div className="unselectable control-medium">
+          <CaretRightFill onClick={() => shiftMapCallback("right") }/>
+        </div>
+      </div>
+      <div className={`designer-radio-all${ selectionType.set === "vp" ? " designer-selected" : ""}`} >
         <input type="radio" className="mr05em"
                name="select"
                value="vp"
@@ -90,17 +106,17 @@ export default function DesignerMapTab({
                  { return { ...s, set: "vp" }}
                )} />
         <label className="design-label flex-fill">vps</label>
-        <div className="unselectable">
+        <div className="unselectable control-medium">
           <CaretLeftFill onClick={
-            () => setSelectionType(s => { return { ...s, vpValue: s.vpValue + 1 }})
+            () => setSelectionType(s => { return { ...s, vpValue: s.vpValue > 1 ? s.vpValue - 1 : 1 }})
           }/>
         </div>
-        <div className="unselectable">
+        <div className="unselectable control-medium">
           { selectionType.vpValue }
         </div>
-        <div className="mr1em unselectable">
+        <div className="mr1em unselectable control-medium">
           <CaretRightFill onClick={
-            () => setSelectionType(s => { return { ...s, vpValue: s.vpValue > 1 ? s.vpValue - 1 : 1 }})
+            () => setSelectionType(s => { return { ...s, vpValue: s.vpValue + 1 }})
           }/>
         </div>
         <div className="mr1em">
@@ -141,7 +157,7 @@ export default function DesignerMapTab({
             <option key={"t"} value={"Tundra"}>tundra</option>
             <option key={"g"} value={"Glacier"}>glacier</option>
             <option key={"p"} value={"Polder"}>polder</option>
-            <option key={"w"} value={"Ocean"}>Ocean</option>
+            <option key={"w"} value={"Ocean"}>ocean</option>
             <option key={"l"} value={"Lake"}>lake</option>
             <option key={"om"} value={"Offmap"}>offmap</option>
             <option key={"om1"} value={"Offmap 1"}>offmap 1</option>
@@ -274,6 +290,107 @@ export default function DesignerMapTab({
           })
         }
       </div>
+      <div className={`designer-radio${ selectionType.set === "secondary" ? " designer-selected" : ""}`} >
+        <input type="radio" className="mr05em"
+               name="select"
+               value="secondary"
+               checked={ selectionType.set === "secondary" }
+               onChange={() => setSelectionType(s =>
+                 { return { ...s, set: "secondary" }}
+               )} />
+        <label className="design-label flex-fill">secondary roads:</label>
+      </div>
+      <div className={`designer-details${ selectionType.set === "secondary" ? " designer-selected" : ""}`} >
+        <div style={{width: "150px"}}>
+          <label className="design-label">type</label>
+          <select name="secondary" value={selectionType.secondRoad} className="form-input"
+                  onChange={({ target }) => {
+                    setSelectionType(s => {
+                      return { ...s, secondRoad: target.value as RoadType }
+                    })
+                  }} >
+            <option key={"r1"} value={"Primary"}>primary</option>
+            <option key={"r2"} value={"Secondary"}>secondary</option>
+            <option key={"r3"} value={"Tertiary"}>tertiary</option>
+            <option key={"t"} value={"Track"}>track</option>
+          </select>
+        </div>
+        {
+          [1, 2, 3, 4, 5, 6].map(n => {
+            return (
+              <div key={`d${n}`} className="ml1em" style={{width: "20px"}}>
+                <label className="design-label">{n}</label>
+                <input type="checkbox" className="mr1em"
+                       name={`r${n}`}
+                       checked={selectionType.secondRoadDirs.includes(n as MapDirection)}
+                       onChange={() => setSelectionType(s => {
+                         let edges = s.secondRoadDirs
+                         if (edges.includes(n as MapDirection)) {
+                           edges = edges.filter(i => i !== n)
+                         } else {
+                           edges.push(n as MapDirection)
+                           edges.sort()
+                         }
+                         return { ...s, secondRoadDirs: edges }
+                       })} />
+              </div>
+            )
+          })
+        }
+      </div>
+      <div className={`designer-radio${ selectionType.set === "bridge" ? " designer-selected" : ""}`} >
+        <input type="radio" className="mr05em"
+               name="select"
+               value="bridge"
+               checked={ selectionType.set === "bridge" }
+               onChange={() => setSelectionType(s =>
+                 { return { ...s, set: "bridge" }}
+               )} />
+        <label className="design-label flex-fill">bridges:</label>
+      </div>
+      <div className={`designer-details${ selectionType.set === "bridge" ? " designer-selected" : ""}`} >
+        <div style={{width: "150px"}}>
+          <label className="design-label">type</label>
+          <select name="secondary" value={selectionType.bridge} className="form-input"
+                  onChange={({ target }) => {
+                    setSelectionType(s => {
+                      return { ...s, bridge: target.value as BridgeType }
+                    })
+                  }} >
+            <option key={"b"} value={"Bridge"}>bridge</option>
+            <option key={"bb"} value={"Blown"}>blown</option>
+            <option key={"p"} value={"Pontoon"}>pontoon</option>
+            <option key={"r1"} value={"Repair 1"}>repair 1</option>
+            <option key={"r2"} value={"Repair 2"}>repair 2</option>
+            <option key={"r3"} value={"Repair 3"}>repair 3</option>
+            <option key={"b1"} value={"Build 1"}>build 1</option>
+            <option key={"b2"} value={"Build 2"}>build 2</option>
+            <option key={"b3"} value={"Build 3"}>build 3</option>
+          </select>
+        </div>
+        {
+          [1, 2, 3, 4, 5, 6].map(n => {
+            return (
+              <div key={`d${n}`} className="ml1em" style={{width: "20px"}}>
+                <label className="design-label">{n}</label>
+                <input type="checkbox" className="mr1em"
+                       name={`r${n}`}
+                       checked={selectionType.bridgeDirs.includes(n as MapDirection)}
+                       onChange={() => setSelectionType(s => {
+                         let edges = s.bridgeDirs
+                         if (edges.includes(n as MapDirection)) {
+                           edges = edges.filter(i => i !== n)
+                         } else {
+                           edges.push(n as MapDirection)
+                           edges.sort()
+                         }
+                         return { ...s, bridgeDirs: edges }
+                       })} />
+              </div>
+            )
+          })
+        }
+      </div>
       <div className={`designer-radio${ selectionType.set === "railroad" ? " designer-selected" : ""}`} >
         <input type="radio" className="mr05em"
                name="select"
@@ -355,6 +472,97 @@ export default function DesignerMapTab({
             )
           })
         }
+      </div>
+      <div className={`designer-radio${ selectionType.set === "label" ? " designer-selected" : ""}`} >
+        <input type="radio" className="mr05em"
+               name="select"
+               value="label"
+               checked={ selectionType.set === "label" }
+               onChange={() => setSelectionType(s =>
+                 { return { ...s, set: "label" }}
+               )} />
+        <label className="design-label flex-fill">label:</label>
+      </div>
+      <div className={`designer-details${ selectionType.set === "label" ? " designer-selected" : ""}`} >
+        <div style={{width: "200px"}}>
+          <label className="design-label">text</label>
+          <input type="text" className="form-input"
+            name="label"
+            value={selectionType.name}
+            onChange={({ target }) => {
+              setSelectionType(s => {
+                return { ...s, name: target.value }
+              })
+            }} />
+        </div>
+        <div className="ml1em" style={{width: "100px"}}>
+          <label className="design-label">size</label>
+          <select name="namesize" value={selectionType.nameSize} className="form-input"
+                  onChange={({ target }) => {
+                    setSelectionType(s => {
+                      return { ...s, nameSize: target.value as NameSize }
+                    })
+                  }} >
+            <option key={"l"} value={"Large"}>large</option>
+            <option key={"m"} value={"Medium"}>medium</option>
+            <option key={"s"} value={"Small"}>small</option>
+          </select>
+        </div>
+        <div className="ml1em" style={{width: "100px"}}>
+          <label className="design-label">color</label>
+          <select name="namecolor" value={selectionType.nameColor} className="form-input"
+                  onChange={({ target }) => {
+                    setSelectionType(s => {
+                      return { ...s, nameColor: target.value as NameColor }
+                    })
+                  }} >
+            <option key={"bk"} value={"Black"}>black</option>
+            <option key={"w"} value={"White"}>white</option>
+            <option key={"r"} value={"Red"}>red</option>
+            <option key={"g"} value={"Green"}>green</option>
+            <option key={"bl"} value={"Blue"}>blue</option>
+          </select>
+        </div>
+      </div>
+      <div className={`designer-details${ selectionType.set === "label" ? " designer-selected" : ""}`} >
+        <div style={{width: "100px"}}>
+          <label className="design-label">anchor</label>
+          <select name="nameanchor" value={selectionType.nameAnchor} className="form-input"
+                  onChange={({ target }) => {
+                    setSelectionType(s => {
+                      return { ...s, nameAnchor: target.value as NameAnchor }
+                    })
+                  }} >
+            <option key={"s"} value={"start"}>start</option>
+            <option key={"m"} value={"middle"}>middle</option>
+            <option key={"e"} value={"end"}>end</option>
+          </select>
+        </div>
+        <div className="ml1em unselectable" style={{width: "70px"}}>
+          <label className="design-label">dir</label>
+          <br />
+          { showHex(selectionType.nameDirection, () => {
+            setSelectionType(s => {
+              return { ...s, nameDirection: normalDir(selectionType.nameDirection + 0.5) }
+            })
+          }) }
+          : { selectionType.nameDirection }
+        </div>
+        <div className="mt1em unselectable control-medium">
+          <CaretLeftFill onClick={
+            () => setSelectionType(s => {
+              return { ...s, nameDistance: s.nameDistance > 0 ? s.nameDistance - 1 : 1 }
+            })
+          }/>
+        </div>
+        <div className="mt1em unselectable control-medium" style={{width: "40px", textAlign: "right"}}>
+          {  (Math.round(selectionType.nameDistance * 5) / 100).toFixed(2) }
+        </div>
+        <div className="mt1em unselectable control-medium">
+          <CaretRightFill onClick={
+            () => setSelectionType(s => { return { ...s, nameDistance: s.nameDistance + 1 }})
+          }/>
+        </div>
       </div>
     </form>
   )

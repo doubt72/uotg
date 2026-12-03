@@ -1,11 +1,12 @@
-import { BorderType, MapDirection, TerrainType } from "../../utilities/commonTypes"
+import { BorderType, BridgeType, MapDirection, TerrainType } from "../../utilities/commonTypes"
 import {
-  CircleLayout, clearColor, factionColorLookup, PathLayout, SVGPathArray, SVGStyle
+  CircleLayout, clearColor, factionColorLookup, PathLayout, SVGPathArray, SVGStyle,
+  TextLayout
 } from "../../utilities/graphics"
 import { normalDir } from "../../utilities/utilities"
 import Hex from "../Hex"
 
-const water = "#59C"
+const water = "#47B"
 const lightWater = water
 const glacier = "#FFF"
 const offmap = "#777"
@@ -196,7 +197,7 @@ const borderStyles: { [index: string]: SVGStyle } = {
   "River": { stroke: lightWater, strokeWidth: 4, strokeLinecap: "round", fill: clearColor },
   "Major River": { stroke: water, strokeWidth: 8, strokeLinecap: "round", fill: clearColor },
   "Shore": { stroke: "#DDA", strokeWidth: 8, strokeLinecap: "round", fill: clearColor },
-  "Steep": { stroke: "#320", strokeWidth: 6, strokeDasharray: [1, 5], fill: clearColor },
+  "Steep": { stroke: "#320", strokeWidth: 6, strokeDasharray: [2, 6], fill: clearColor },
   "Escarpment": { stroke: "#320", strokeWidth: 4, strokeLinecap: "round", fill: clearColor },
   "Impassible": { stroke: "#F00", strokeWidth: 4, strokeLinecap: "miter", fill: clearColor },
 }
@@ -225,7 +226,31 @@ export function roadEdgeStyle(hex: Hex): SVGStyle | false {
 }
 
 export function roadOutlineStyle(hex: Hex): SVGStyle {
-  const width = hex.road === "Track" ? 10 : 12
+  let width = hex.road === "Track" ? 10 : 12
+  if (hex.urban && hex.urban !== "Town") { width = 10 }
+  return {
+    fill: clearColor, strokeWidth: width, strokeLinejoin: "round",
+    stroke: elevationStyles(hex)[hex.elevation || 0]["fill"],
+  }
+}
+
+export function secondRoadPath(hex: Hex): string {
+  return path(hex, hex.secondRoadDirs)
+}
+
+export function secondRoadStyle(hex: Hex): SVGStyle | false {
+  if (!hex.secondRoad) { return false }
+  return roadStyles[hex.secondRoad]
+}
+
+export function secondRoadEdgeStyle(hex: Hex): SVGStyle | false {
+  if (!hex.secondRoad) { return false }
+  return roadEdgeStyles[hex.secondRoad]
+}
+
+export function secondRoadOutlineStyle(hex: Hex): SVGStyle {
+  let width = hex.secondRoad === "Track" ? 10 : 12
+  if (hex.urban && hex.urban !== "Town") { width = 10 }
   return {
     fill: clearColor, strokeWidth: width, strokeLinejoin: "round",
     stroke: elevationStyles(hex)[hex.elevation || 0]["fill"],
@@ -249,6 +274,77 @@ const roadEdgeStyles: { [index: string]: SVGStyle } = {
     stroke: "#B85", strokeWidth: 6, strokeLinecap: "butt",
     strokeDasharray: [8, 3, 14, 3], fill: clearColor },
   "Track": { stroke: clearColor, fill: clearColor },
+}
+
+export function bridgePath(hex: Hex, dir: MapDirection): string | false {
+  const bridge = hex.bridge.filter(b => b.dir === dir)[0]
+  if (!bridge) { return false}
+  return [
+    "M", hex.xEdge(dir, 16), hex.yEdge(dir, 16),
+    "L", hex.xEdge(dir, -16), hex.yEdge(dir, -16),
+  ].join(" ")
+}
+
+export function bridgeStyle(hex: Hex, dir: MapDirection): SVGStyle {
+  const bridge = hex.bridge.filter(b => b.dir === dir)[0]
+  return bridgeStyles[bridge.type]
+}
+
+export function bridgeCenterStyle(hex: Hex, dir: MapDirection): SVGStyle {
+  const bridge = hex.bridge.filter(b => b.dir === dir)[0]
+  return {
+    stroke: elevationStyles(hex)[hex.elevation || 0]["fill"], strokeWidth: 12,
+    strokeLinecap: "butt", fill: clearColor
+  }
+}
+
+export function noBridgePath(hex: Hex, dir: MapDirection): string | false {
+  const bridge = hex.bridge.filter(b => b.dir === dir)[0]
+  const bridges: BridgeType[] = ["Bridge", "Pontoon"]
+  if (!bridge || bridges.includes(bridge.type)) { return false}
+  return [
+    "M", hex.xCornerOffset(dir, hex.map.narrow * 0.166, -1, 0),
+    hex.yCornerOffset(dir, hex.map.narrow * 0.166, -1, 0),
+    "L", hex.xCornerOffset(normalDir(dir - 1), hex.map.narrow * 0.166, 1, 0),
+    hex.yCornerOffset(normalDir(dir - 1), hex.map.narrow * 0.166, 1, 0),
+  ].join(" ")
+}
+
+export function noBridgeStyle(hex: Hex, dir: MapDirection): SVGStyle {
+  return { fill: clearColor, strokeWidth: hex.border === "River" ? 4 : 8, stroke: water }
+}
+
+export function bridgeOutlineStyle(hex: Hex) {
+  return {
+    fill: clearColor, strokeWidth: 20, strokeLinejoin: "round",
+    stroke: elevationStyles(hex)[hex.elevation || 0]["fill"],
+  }
+}
+
+const bridgeStyles: { [index: string]: SVGStyle } = {
+  "Bridge": { stroke: "#000", strokeWidth: 18, strokeLinecap: "butt", fill: clearColor },
+  "Blown": {
+    stroke: "#F00", strokeWidth: 18, strokeDasharray: [3, 3], strokeLinecap: "butt", fill: clearColor
+  },
+  "Pontoon": { stroke: "#975", strokeWidth: 18, strokeLinecap: "butt", fill: clearColor },
+  "Repair 1": {
+    stroke: "#000", strokeWidth: 18, strokeDasharray: [3, 3], strokeLinecap: "butt", fill: clearColor
+  },
+  "Repair 2": {
+    stroke: "#000", strokeWidth: 18, strokeDasharray: [3, 3], strokeLinecap: "butt", fill: clearColor
+  },
+  "Repair 3": {
+    stroke: "#000", strokeWidth: 18, strokeDasharray: [3, 3], strokeLinecap: "butt", fill: clearColor
+  },
+  "Build 1": {
+    stroke: "#975", strokeWidth: 18, strokeDasharray: [3, 3], strokeLinecap: "butt", fill: clearColor
+  },
+  "Build 2": {
+    stroke: "#975", strokeWidth: 18, strokeDasharray: [3, 3], strokeLinecap: "butt", fill: clearColor
+  },
+  "Build 3": {
+    stroke: "#975", strokeWidth: 18, strokeDasharray: [3, 3], strokeLinecap: "butt", fill: clearColor
+  },
 }
 
 export function railroadPath(hex: Hex): string {
@@ -276,8 +372,9 @@ export function railroadTrackStyle(): SVGStyle {
 }
 
 export function railroadOutlineStyle(hex: Hex): SVGStyle {
+  const width = hex.urban && hex.urban !== "Town" ? 10 : 12
   return {
-    fill: clearColor, strokeWidth: 12, strokeLinejoin: "round",
+    fill: clearColor, strokeWidth: width, strokeLinejoin: "round",
     stroke: elevationStyles(hex)[hex.elevation || 0]["fill"],
   }
 }
@@ -353,6 +450,40 @@ export function victoryLayout(hex: Hex): CircleLayout | false {
       })`, strokeWidth: 1, stroke: "#000"
     },
   }
+}
+
+export function nameLayout(hex: Hex): TextLayout | false {
+  if (hex.name === "") { return false }
+  const x = hex.xOffset + hex.map.narrow * hex.nameDistance *
+    Math.cos((hex.nameDirection + 2) / 3 * Math.PI)
+  const y = hex.yOffset + hex.map.narrow * hex.nameDistance *
+    Math.sin((hex.nameDirection + 2) / 3 * Math.PI)
+  return {
+    value: hex.name, size: nameSize[hex.nameSize], style: {
+      fill: nameColor[hex.nameColor],
+    }, anchor: hex.nameAnchor, x, y,
+  }
+}
+
+export function nameOutlineStyle(hex: Hex): SVGStyle {
+  return {
+    fill: "none", stroke: elevationStyles(hex)[hex.elevation || 0]["fill"],
+    strokeWidth: 4, strokeLinecap: "butt", strokeLinejoin: "miter",
+  }
+}
+
+const nameSize: { [index: string]: number } = {
+  "Large": 48,
+  "Medium": 36,
+  "Small": 24,
+}
+
+const nameColor: { [index: string]: string } = {
+  "Black": "#000",
+  "White": "#FFF",
+  "Red": "#D00",
+  "Green": "#070",
+  "Blue": "#00D",
 }
 
 // Used for "isolated" terrain hexes (e.g., summits)

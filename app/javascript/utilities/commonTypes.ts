@@ -13,40 +13,6 @@ export class Coordinate {
     this.x = x
     this.y = y
   }
-
-  // onSegment(p: Coordinate, q: Coordinate): boolean
-  // { 
-  //   const delta = 0.0000001 // deal with floating point precision issues
-  //   if (this.x <= Math.max(p.x, q.x) + delta && this.x >= Math.min(p.x, q.x) - delta &&
-  //       this.y <= Math.max(p.y, q.y) + delta && this.y >= Math.min(p.y, q.y) - delta) {
-  //     return true
-  //   }
-  //   return false 
-  // }
-
-  // get tuple(): [number, number] {
-  //   return [this.x, this.y]
-  // }
-
-  // xDelta(xv: number): Coordinate {
-  //   return new Coordinate(this.x + xv, this.y)
-  // }
-
-  // yDelta(yv: number): Coordinate {
-  //   return new Coordinate(this.x, this.y + yv)
-  // }
-
-  // delta(xv: number, yv: number): Coordinate {
-  //   return new Coordinate(this.x + xv, this.y + yv)
-  // }
-
-  // xShift(xv: number) {
-  //   this.x = this.x + xv
-  // }
-
-  // yShift(yv: number) {
-  //   this.y = this.y + yv
-  // }
 }
 
 export type HexOpenType = number | true | false | "Red" | "Yellow" | "Green" | "All" | "Enemy"
@@ -66,19 +32,31 @@ export type TerrainType = "Open" | "Forest" | "Light Woods" | "Dense Forest" | "
 
 export type RoadType = "Primary" | "Secondary" | "Tertiary" | "Track"
 
+export type BridgeType = "Bridge" | "Blown" | "Repair 1" | "Repair 2" | "Repair 3" | "Pontoon" |
+  "Build 1" | "Build 2" | "Build 3"
+
 export type BorderType = "River" | "Major River" | "Shore" | "Steep" | "Escarpment" | "Impassible"
 
 export type UrbanType = "Town" | "City" | "Major City"
 
+export type NameColor = "Black" | "White" | "Red" | "Blue" | "Green"
+
+export type NameSize = "Large" | "Medium" | "Small"
+
+export type NameAnchor = "start" | "middle" | "end"
+
 export type TerrainAttributes = {
   move: number,
   hardMove: number,
+  supplyMove: number,
   shock: number,
   defensible: number,
 }
 
 export type BorderAttributes = {
   move: number,
+  hardMove: number,
+  supplyMove: number,
   shock: number,
   attack: number,
   bridge: number,

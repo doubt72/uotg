@@ -1,5 +1,5 @@
 import {
-  BorderType, Coordinate, Elevation, ExtendedDirection, MapDirection, Player,
+  BorderType, BridgeType, Coordinate, Elevation, ExtendedDirection, MapDirection, NameAnchor, NameColor, NameSize, Player,
   RoadType, TerrainType, UrbanType
 } from "../utilities/commonTypes"
 import Map from "./Map"
@@ -13,23 +13,39 @@ export type HexData = {
   h?: Elevation,            // elevation
   r?: {                     // road
     t?: RoadType,           //   type
-    d: MapDirection[],         //   direction/endpoints
+    d: MapDirection[],      //   direction/endpoints
   },
+  sr?: {                    // secondary road
+    t?: RoadType,           //   type
+    d: MapDirection[],      //   direction/endpoints
+  },
+  br?: { t: BridgeType, d: MapDirection }[],
   rr?: {                    // railroad
-    d: MapDirection[],         //   directions/endpoints
+    d: MapDirection[],      //   directions/endpoints
   },
   b?: {                     // border
     t?: BorderType,         //   type
-    e?: MapDirection[],        //   edges
+    e?: MapDirection[],     //   edges
   },
   u?: {                     // urban areas/towns
     t?: UrbanType,          //   type
-    e?: MapDirection[],        //   edges
+    e?: MapDirection[],     //   edges
   },
   vp?: [ Player, number ],  // victory hexes initial value
+  n?: {                     // name
+    t: string,              //   text of name
+    s: NameSize             //   size
+    c: NameColor,           //   color
+    d: ExtendedDirection,   //   direction
+    x: number,              //   distance (1.0 = one side)
+    a: NameAnchor           //   SVG text anchor
+  } 
   offmap?: boolean,         // true if used for offmap displays
 }
 
+export type Bridge = {
+  type: BridgeType, dir: MapDirection,
+}
 export default class Hex {
   _map: Map;
   _mapCoord: Coordinate;
@@ -39,6 +55,9 @@ export default class Hex {
 
   _road?: RoadType;
   _roadDirections?: MapDirection[];
+  _secondRoad?: RoadType;
+  _secondRoadDirections?: MapDirection[];
+  _bridge: Bridge[];
 
   _railroad: boolean;
   _railroadDirections?: MapDirection[];
@@ -52,6 +71,13 @@ export default class Hex {
   _victoryPoint?: Player;
   _victoryPointValue?: number;
 
+  _name?: string;
+  _nameSize?: NameSize;
+  _nameColor?: NameColor;
+  _nameDirection?: ExtendedDirection;
+  _nameDistance?: number;
+  _nameAnchor?: NameAnchor;
+
   _offmap: boolean;
 
   constructor(coord: Coordinate, data: HexData, map: Map) {
@@ -63,6 +89,14 @@ export default class Hex {
     if (!!data.r) {
       this._road = data.r.t
       this._roadDirections = data.r?.d
+    }
+    if (!!data.sr) {
+      this._secondRoad = data.sr.t
+      this._secondRoadDirections = data.sr?.d
+    }
+    this._bridge = []
+    if (!!data.br) {
+      this._bridge = data.br.map(br => { return { type: br.t, dir: br.d } })
     }
     this._railroad = !!data.rr
     if (this._railroad) {
@@ -80,6 +114,14 @@ export default class Hex {
       this._victoryPoint = data.vp[0]
       this._victoryPointValue = data.vp[1]
     }
+    if (!!data.n) {
+      this._name = data.n.t
+      this._nameSize = data.n.s
+      this._nameColor = data.n.c
+      this._nameDirection = data.n.d
+      this._nameDistance = data.n.x
+      this._nameAnchor = data.n.a
+    }
 
     this._offmap = data.offmap ?? false
   }
@@ -92,6 +134,9 @@ export default class Hex {
 
   get road(): RoadType | undefined { return this._road }
   get roadDirs(): MapDirection[] { return this._roadDirections ?? [] }
+  get secondRoad(): RoadType | undefined { return this._secondRoad }
+  get secondRoadDirs(): MapDirection[] { return this._secondRoadDirections ?? [] }
+  get bridge(): Bridge[] { return this._bridge }
 
   get railroad(): boolean { return this._railroad }
   get railroadDirs(): MapDirection[] { return this._railroadDirections ?? [] }
@@ -104,6 +149,13 @@ export default class Hex {
 
   get vp(): Player | false { return this._victoryPoint ?? false }
   get vpValue(): number { return this._victoryPointValue ?? 0 }
+
+  get name(): string { return this._name ?? "" }
+  get nameSize(): NameSize { return this._nameSize ?? "Small" }
+  get nameColor(): NameColor { return this._nameColor ?? "Black" }
+  get nameDirection(): ExtendedDirection { return this._nameDirection ?? 1 }
+  get nameDistance(): number { return this._nameDistance ?? 0 }
+  get nameAnchor(): NameAnchor { return this._nameAnchor ?? "start" }
 
   get mapCoord(): Coordinate { return this._mapCoord }
 

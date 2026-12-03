@@ -111,6 +111,10 @@ $subtitle-font: 'Courier Prime';
 //   border: 2px solid $gray-9;
 // }
 
+.control-medium {
+  font-size: 1.2em;
+}
+
 // .control-large {
 //   font-size: 1.5em;
 // }
@@ -120,12 +124,6 @@ $subtitle-font: 'Courier Prime';
   position: relative;
   bottom: -2px;
 }
-
-// .inline-monospace {
-//   font-family: 'Courier Prime', monospace;
-//   position: relative;
-//   bottom: 1.5px;
-// }
 
 .bold {
   font-weight: bold;
