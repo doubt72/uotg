@@ -1,11 +1,14 @@
-import { Coordinate, MapDirection } from "../../utilities/commonTypes"
+import { BorderType, MapDirection, TerrainType } from "../../utilities/commonTypes"
 import {
-  ActionButtonLayout, CircleLayout, clearColor, iconSymbols,
-  PathLayout, roundedRectangle, SVGPathArray, SVGStyle
+  CircleLayout, clearColor, factionColorLookup, PathLayout, SVGPathArray, SVGStyle
 } from "../../utilities/graphics"
 import { normalDir } from "../../utilities/utilities"
 import Hex from "../Hex"
-import Map from "../Map"
+
+const water = "#59C"
+const lightWater = water
+const glacier = "#FFF"
+const offmap = "#777"
   
 export function hexBackground(hex: Hex): SVGStyle {
   if (hex.elevationEdges === "all") {
@@ -19,11 +22,11 @@ export function hexBackground(hex: Hex): SVGStyle {
   }
 }
 
-export function hexTerrainCircle(hex: Hex): CircleLayout | false {
+export function hexTerrain(hex: Hex): PathLayout | false {
   if (hex.terrainEdges !== "none" || hex.terrain.type === "Open") { return false }
   return {
-    x: hex.xOffset, y: hex.yOffset, r: hex.narrow/2 - 5,
-    style: patternStyles(hex)[hex.terrain.type] || { fill: "rgba(0,0,0,0" }
+    path: hexRoundCoordsInset(hex, 5),
+    style: patternStyles(hex)[hex.terrain.type] || { fill: "rgba(0,0,0,0)" }
   }
 }
 
@@ -31,8 +34,8 @@ export function hexTerrainContinuous(hex: Hex): PathLayout | false {
   const edges = hex.terrainEdges
   if (edges == "none" || edges === "all") { return false }
   return {
-    path: generatePaths(hex, edges, 4),
-    style: patternStyles(hex)[hex.terrain.type] || { fill: "rgba(0,0,0,0" }
+    path: generatePaths(hex, edges, 2),
+    style: patternStyles(hex)[hex.terrain.type] || { fill: "rgba(0,0,0,0)" }
   }
 }
 
@@ -41,12 +44,26 @@ export function hexTerrainPattern(hex: Hex): SVGStyle | false {
   return patternStyles(hex)[hex.terrain.type]
 }
 
-// export function hexEdgeCoords(hex: Hex, dir: MapDirection): string {
-//   return [
-//     "M", hex.xCorner(normalDir(dir-1)), hex.yCorner(normalDir(dir-1)),
-//     "L", hex.xCorner(dir), hex.yCorner(dir),
-//   ].join(" ")
-// }
+function patternStyles(hex: Hex): { [index: string]: SVGStyle } {
+  return {
+    "Forest": { fill: "url(#forest-pattern)" },
+    "Light Woods": { fill: "url(#light-forest-pattern)" },
+    "Dense Forest": { fill: "url(#dense-forest-pattern)" },
+    "Marsh": { fill: "url(#marsh-pattern)" },
+    "Sand": { fill: "url(#sand-pattern)" },
+    "Jungle": { fill: "url(#jungle-pattern)" },
+    "Bocage": { fill: "url(#bocage-pattern)" },
+    "Rough": { fill: "url(#rough-pattern)" },
+    "Tundra": { fill: "url(#tundra-pattern)" },
+    "Polder": { fill: "url(#polder-pattern)" },
+    "Ocean": { fill: water },
+    "Lake": { fill: lightWater },
+    "Glacier": { fill: glacier },
+    "Offmap": { fill: offmap },
+    "Offmap 1": { fill: factionColorLookup(hex.map.scenario.playerOne) },
+    "Offmap 2": { fill: factionColorLookup(hex.map.scenario.playerTwo) },
+  }
+}
 
 export function hexElevation(hex: Hex): PathLayout | false {
   if (hex.elevationEdges !== "none" || hex.elevation < 1) { return false }
@@ -75,86 +92,94 @@ export function elevationStyles(hex: Hex): { [index: number]: SVGStyle } {
   }
 }
 
-export function roadPath(hex: Hex): string {
-  return path(hex, hex.roadDirs)
-}
-
-export function roadStyle(hex: Hex): SVGStyle {
-  let stroke = hex.road === "Primary" ? "#DDD" : "#B85"
-  let width = 12
-  return {
-    fill: clearColor,
-    strokeWidth: width,
-    stroke,
-    strokeDasharray: hex.road === "Tertiary" ? [5, 5] : undefined,
-    strokeLinejoin: "round",
+function sameBorder(first: Hex, second: Hex): boolean {
+  if (!first.border || !second.border) { return false }
+  const river: BorderType[] = ["River", "Major River"]
+  if (river.includes(first.border) && river.includes(second.border)) {
+    return true
   }
-}
-
-export function roadEdgeStyle(hex: Hex): SVGStyle {
-  const stroke = (hex.road === "Primary") ?
-    "#AAA" : "#FD7"
-  const width = hex.road === "Tertiary" ? 0 : 16
-  return {
-    fill: clearColor,
-    strokeWidth: width,
-    stroke: stroke,
-    strokeLinejoin: "round",
-  }
-}
-
-export function roadOutlineStyle(hex: Hex): SVGStyle {
-  const width = hex.road === "Tertiary" ? 10 : 28
-  return {
-    fill: clearColor,
-    strokeWidth: (["j", "f", "b"].includes(hex.terrain.type)) ? width : 0,
-    stroke: elevationStyles(hex)[hex.elevation || 0]["fill"],
-    strokeLinejoin: "round",
-  }
-}
-
-export function railroadPath(hex: Hex): string {
-  if (!hex.railroad) { return "" }
-  return path(hex, hex.railroadDirs)
-}
-
-export function railroadtieStyle(): SVGStyle {
-  return {
-    fill: clearColor,
-    strokeWidth: 16,
-    stroke: "#777",
-    strokeDasharray: [3, 20],
-    strokeLinejoin: "round",
-  }
-}
-
-export function railroadTrackStyle(): SVGStyle {
-  return {
-    fill: clearColor,
-    strokeWidth: 6,
-    stroke: "#777",
-    strokeLinejoin: "round",
-  }
-}
-
-export function railroadOutlineStyle(hex: Hex): SVGStyle {
-  const width = hex.road === "Tertiary" ? 10 : 28
-  return {
-    fill: clearColor,
-    strokeWidth: (["j", "f", "b"].includes(hex.terrain.type)) ? width : 0,
-    stroke: elevationStyles(hex)[hex.elevation || 0]["fill"],
-    strokeLinejoin: "round",
-  }
+  return first.border === second.border
 }
 
 export function hexEdgePath(hex: Hex): string | false {
-  if (!hex.border || !hex.borderEdges) { return false }
-  return hex.borderEdges.map(d => {
-    return [
-      "M", hex.xCorner(normalDir(d-1)), hex.yCorner(normalDir(d-1)),
-      "L", hex.xCorner(d), hex.yCorner(d)
-    ].join(" ")
-  }).join(" ")
+  if (!hex.border || hex.borderEdges.length < 1) { return false }
+  const sharp: BorderType[] = ["Impassible"]
+  const tight: BorderType[] = ["River"]
+  const river: BorderType[] = ["River", "Major River"]
+  const water: TerrainType[] = ["Ocean", "Lake"]
+  if (sharp.includes(hex.border)) {
+    return hex.borderEdges.map(d => {
+      return [
+        "M", hex.xCorner(normalDir(d-1)), hex.yCorner(normalDir(d-1)),
+        "L", hex.xCorner(d), hex.yCorner(d),
+      ].join(" ")
+    }).join(" ")
+  } else {
+    return hex.borderEdges.map(d => {
+      let rc: (number | string)[] = []
+      const x1 = hex.xCorner(normalDir(d-1))
+      const y1 = hex.yCorner(normalDir(d-1))
+      const x2 = hex.xCorner(d)
+      const y2 = hex.yCorner(d)
+      const nDir = normalDir(d + 1)
+      const nHex = hex.map.neighborAt(hex.mapCoord, nDir)
+      const lDir = normalDir(d - 1)
+      const lHex = hex.map.neighborAt(hex.mapCoord, lDir)
+      const factor = tight.includes(hex.border as BorderType) ? 5 : 3
+      const xDist = (x1 - x2) / 2
+      const yDist = (y1 - y2) / 2
+      if (nHex && water.includes(nHex.terrain.type) && river.includes(hex.border as BorderType)) {
+        rc = rc.concat([
+          "M", x1*(factor-1)/factor + x2/factor, y1*(factor-1)/factor + y2/factor,
+          "L", x2 - xDist, y2 - yDist,
+        ])
+      }
+      if (lHex && water.includes(lHex.terrain.type) && river.includes(hex.border as BorderType)) {
+        rc = rc.concat([
+          "M", x1 + xDist, y1 + yDist,
+          "L", x2*(factor-1)/factor + x1/factor, y2*(factor-1)/factor + y1/factor,
+        ])
+      }
+      rc = rc.concat([
+        "M", lHex ? x1*(factor-1)/factor + x2/factor : x1,
+        lHex ? y1*(factor-1)/factor + y2/factor : y1,
+        "L", nHex ? x2*(factor-1)/factor + x1/factor : x2,
+        nHex ? y2*(factor-1)/factor + y1/factor : y2,
+      ])
+      if (hex.borderEdges.includes(nDir) ||
+          (nHex && sameBorder(nHex, hex) && nHex.borderEdges.includes(normalDir(nDir + 3)))) {
+        const x3 = hex.xCorner(nDir)
+        const y3 = hex.yCorner(nDir)
+        const radius = hex.map.narrow / factor
+        rc = rc.concat([
+          "A", radius, radius, d * 60, 0, 1,
+          (x3/factor + x2*(factor-1)/factor), (y3/factor + y2*(factor-1)/factor),
+        ])
+      }
+      const dHex = hex.map.neighborAt(hex.mapCoord, d)
+      const l2Dir = normalDir(d - 2)
+      if (dHex && sameBorder(dHex, hex) && dHex.borderEdges.includes(l2Dir)) {
+        const x3 = dHex.xCorner(l2Dir)
+        const y3 = dHex.yCorner(l2Dir)
+        const radius = hex.map.narrow / factor
+        rc = rc.concat([
+          "M", x1*(factor-1)/factor + x2/factor, y1*(factor-1)/factor + y2/factor,
+          "A", radius, radius, d * 60, 0, 1,
+          x3/factor + x1*(factor-1)/factor, y3/factor + y1*(factor-1)/factor,
+        ])
+      } else if (lHex && sameBorder(lHex, hex) && lHex.borderEdges.includes(nDir)) {
+        const x3 = lHex.xCorner(d)
+        const y3 = lHex.yCorner(d)
+        const radius = hex.map.narrow / factor
+        rc = rc.concat([
+          "M", x1*(factor-1)/factor + x2/factor, y1*(factor-1)/factor + y2/factor,
+          "A", radius, radius, d * 60, 0, 1,
+          x3/factor + x1*(factor-1)/factor, y3/factor + y1*(factor-1)/factor,
+        ])
+      }
+      return rc.join(" ")
+    }).join(" ")
+  }
 }
 
 export function hexEdgeCoreStyle(hex: Hex): SVGStyle | false {
@@ -168,17 +193,153 @@ export function hexEdgeDecorationStyle(hex: Hex): SVGStyle | false {
 }
 
 const borderStyles: { [index: string]: SVGStyle } = {
-  f: { stroke: "#963", strokeWidth: 3 },
-  w: { stroke: "#BBB", strokeWidth: 8, strokeLinecap: "round" },
-  b: { stroke: "#070", strokeWidth: 8, strokeLinecap: "round" },
-  c: { stroke: "#320", strokeWidth: 8, strokeLinecap: "round" },
+  "River": { stroke: lightWater, strokeWidth: 4, strokeLinecap: "round", fill: clearColor },
+  "Major River": { stroke: water, strokeWidth: 8, strokeLinecap: "round", fill: clearColor },
+  "Shore": { stroke: "#DDA", strokeWidth: 8, strokeLinecap: "round", fill: clearColor },
+  "Steep": { stroke: "#320", strokeWidth: 6, strokeDasharray: [1, 5], fill: clearColor },
+  "Escarpment": { stroke: "#320", strokeWidth: 4, strokeLinecap: "round", fill: clearColor },
+  "Impassible": { stroke: "#F00", strokeWidth: 4, strokeLinecap: "miter", fill: clearColor },
 }
 
 const borderDecorationStyles: { [index: string]: SVGStyle } = {
-  f: { stroke: "#963", strokeWidth: 8, strokeDasharray: [2, 11.1] },
-  w: { stroke: "#888", strokeWidth: 8, strokeDasharray: [2, 2] },
-  b: { stroke: clearColor },
-  c: { stroke: clearColor },
+  "River": { stroke: clearColor, fill: clearColor },
+  "Major River": { stroke: clearColor, fill: clearColor },
+  "Shore": { stroke: "#975", strokeWidth: 4, strokeDasharray: [1, 4], fill: clearColor },
+  "Steep": { stroke: clearColor, fill: clearColor },
+  "Escarpment": { stroke: "#320", strokeWidth: 6, strokeDasharray: [3, 3], fill: clearColor },
+  "Impassible": { stroke: clearColor, fill: clearColor },
+}
+
+export function roadPath(hex: Hex): string {
+  return path(hex, hex.roadDirs)
+}
+
+export function roadStyle(hex: Hex): SVGStyle | false {
+  if (!hex.road) { return false }
+  return roadStyles[hex.road]
+}
+
+export function roadEdgeStyle(hex: Hex): SVGStyle | false {
+  if (!hex.road) { return false }
+  return roadEdgeStyles[hex.road]
+}
+
+export function roadOutlineStyle(hex: Hex): SVGStyle {
+  const width = hex.road === "Track" ? 10 : 12
+  return {
+    fill: clearColor, strokeWidth: width, strokeLinejoin: "round",
+    stroke: elevationStyles(hex)[hex.elevation || 0]["fill"],
+  }
+}
+
+const roadStyles: { [index: string]: SVGStyle } = {
+  "Primary": { stroke: "#F00", strokeWidth: 4, strokeLinecap: "butt", fill: clearColor },
+  "Secondary": { stroke: "#DDD", strokeWidth: 4, strokeLinecap: "butt", fill: clearColor },
+  "Tertiary": { stroke: "#DDD", strokeWidth: 4, strokeLinecap: "butt", fill: clearColor },
+  "Track": {
+    stroke: "rgba(0,0,0,0.33)", strokeWidth: 4, strokeLinecap: "butt",
+    strokeDasharray: [2, 4], fill: clearColor
+  },
+}
+
+const roadEdgeStyles: { [index: string]: SVGStyle } = {
+  "Primary": { stroke: "#000", strokeWidth: 6, strokeLinecap: "butt", fill: clearColor },
+  "Secondary": { stroke: "#B85", strokeWidth: 6, strokeLinecap: "butt", fill: clearColor },
+  "Tertiary": {
+    stroke: "#B85", strokeWidth: 6, strokeLinecap: "butt",
+    strokeDasharray: [8, 3, 14, 3], fill: clearColor },
+  "Track": { stroke: clearColor, fill: clearColor },
+}
+
+export function railroadPath(hex: Hex): string {
+  if (!hex.railroad) { return "" }
+  return path(hex, hex.railroadDirs)
+}
+
+export function railroadtieStyle(): SVGStyle {
+  return {
+    fill: clearColor,
+    strokeWidth: 8,
+    stroke: "#444",
+    strokeDasharray: [2, 10.1],
+    strokeLinejoin: "round",
+  }
+}
+
+export function railroadTrackStyle(): SVGStyle {
+  return {
+    fill: clearColor,
+    strokeWidth: 3,
+    stroke: "#444",
+    strokeLinejoin: "round",
+  }
+}
+
+export function railroadOutlineStyle(hex: Hex): SVGStyle {
+  return {
+    fill: clearColor, strokeWidth: 12, strokeLinejoin: "round",
+    stroke: elevationStyles(hex)[hex.elevation || 0]["fill"],
+  }
+}
+
+export function townLayout(hex: Hex): CircleLayout {
+  return {
+    x: hex.xOffset, y: hex.yOffset, r: hex.map.narrow / 8,
+    style: {
+      fill: "#DDD", stroke: "#000", strokeWidth: 2,
+    }
+  }
+}
+
+export function cityPath(hex: Hex): string {
+  let rc: (string | number)[] = ["M"]
+  const inset = hex.map.narrow * (hex.urban === "City" ? 0.35 : 0.24)
+  const inset2 = hex.map.narrow * (hex.urban === "City" ? 0.15 : 0.075)
+  const offset = hex.map.narrow * (hex.urban === "City" ? 0.1 : 0.08)
+  if (hex.urban === "City") {
+    rc.push(hex.xCorner(6, inset))
+    rc.push(hex.yCorner(6, inset))
+    for (let d = 1; d <= 6; d++) {
+      const edge = hex.urbanEdges.includes(d as MapDirection)
+      const offset2 = hex.map.narrow * 0.175
+      rc = rc.concat([
+        "L", hex.xCornerOffset(normalDir(d - 1), edge ? offset2 : offset, 1, edge ? 0 : inset2),
+        hex.yCornerOffset(normalDir(d - 1), edge ? offset2 : offset, 1, edge ? 0 : inset2),
+        "L", hex.xCornerOffset(d as MapDirection, edge ? offset2 : offset, -1, edge ? 0 : inset2),
+        hex.yCornerOffset(d as MapDirection, edge ? offset2 : offset, -1, edge ? 0 : inset2),
+        "L", hex.xCorner(d as MapDirection, inset),
+        hex.yCorner(d as MapDirection, inset),
+      ])
+    }
+  } else {
+    const first = hex.urbanEdges.includes(6) || hex.urbanEdges.includes(1)
+    rc.push(hex.xCorner(6, first ? 0 : inset))
+    rc.push(hex.yCorner(6, first ? 0 : inset))
+    for (let d = 1; d <= 6; d++) {
+      if (hex.urbanEdges.includes(d as MapDirection)) {
+        rc = rc.concat([
+          "L", hex.xCorner(d as MapDirection, 0), hex.yCorner(d as MapDirection, 0),
+        ])
+      } else {
+        rc = rc.concat([
+          "L", hex.xCornerOffset(normalDir(d - 1), offset, 1, inset2),
+          hex.yCornerOffset(normalDir(d - 1), offset, 1, inset2),
+          "L", hex.xCornerOffset(d as MapDirection, offset, -1, inset2),
+          hex.yCornerOffset(d as MapDirection, offset, -1, inset2),
+          "L", hex.xCorner(d as MapDirection, hex.urbanEdges.includes(normalDir(d+1)) ? 0 : inset),
+          hex.yCorner(d as MapDirection, hex.urbanEdges.includes(normalDir(d+1)) ? 0 : inset),
+        ])
+      }
+    }
+  }
+  return rc.join(" ")
+}
+
+export function cityStyle(hex: Hex): SVGStyle {
+  return {
+    stroke: "#000", strokeWidth: 2,
+    fill: `url(#${ hex.urban === "City" ? "city" : "major-city" }-pattern)`
+  }
 }
 
 export function victoryLayout(hex: Hex): CircleLayout | false {
@@ -187,29 +348,10 @@ export function victoryLayout(hex: Hex): CircleLayout | false {
   const y = hex.map.rotated ? hex.yCorner(6, 20) : hex.yCorner(5, 20)
   return {
     x: x, y: y, r: 12, style: {
-      fill: `url(#nation-${hex.map.game?.factionForPlayer(hex.vp)})`,
-      strokeWidth: 1, stroke: "#000"
+      fill: `url(#nation-${
+        hex.vp === 1 ? hex.map.scenario.playerOne : hex.map.scenario.playerTwo
+      })`, strokeWidth: 1, stroke: "#000"
     },
-  }
-}
-
-const lightWater = "#59C"
-const darkWater = "#46A"
-
-function patternStyles(hex: Hex): { [index: string]: SVGStyle } {
-  return {
-    f: { fill: "url(#forest-pattern)" },
-    b: { fill: "url(#brush-pattern)" },
-    j: { fill: "url(#jungle-pattern)" },
-    p: { fill: "url(#palm-pattern)" },
-    s: { fill: "url(#sand-pattern)" },
-    r: { fill: "url(#rough-pattern)" },
-    m: { fill: "url(#marsh-pattern)" },
-    g: { fill: "url(#grain-pattern)" },
-    t: { fill: "url(#soft-pattern)" },
-    x: { fill: "url(#debris-pattern)" },
-    w: { fill: darkWater },
-    y: { fill: lightWater },
   }
 }
 
@@ -305,7 +447,13 @@ function generatePaths(hex: Hex, edges: boolean[], edgeOffset: number): string {
 
 function path(hex: Hex, directions?: MapDirection[]): string {
   if (!directions) { return "" }
-  if (directions.length === 2) {
+  if (directions.length === 2 && hex.urban !== undefined) {
+    return [
+        "M", hex.xEdge(directions[0]), hex.yEdge(directions[0]),
+        "L", hex.xOffset, hex.yOffset,
+        "L", hex.xEdge(directions[1]), hex.yEdge(directions[1]),
+    ].join(" ")
+  } else if (directions.length === 2) {
     const d1 = directions[0]
     const d2 = directions[1]
     const x1 = hex.xEdge(d1)
@@ -321,24 +469,27 @@ function path(hex: Hex, directions?: MapDirection[]): string {
     path = path.concat(["C", `${c1x},${c1y}`, `${c2x},${c2y}`, `${x2},${y2}`])
     return path.join(" ")
   } else {
-    let centerOff = 0
-    const x1 = hex.xOffset + centerOff
+    const x1 = hex.xOffset
     const y1 = hex.yOffset
     let path: SVGPathArray = []
-    for (let i = 0; i < directions.length - 1; i++) {
+    for (let i = 0; i < directions.length; i++) {
       const d1 = directions[i]
-      const d2 = directions[i+1]
       const x2 = hex.xEdge(d1)
       const y2 = hex.yEdge(d1)
-      const x3 = hex.xEdge(d2)
-      const y3 = hex.yEdge(d2)
       path = path.concat([
-        "M", x2, y2, "L", x1, y1, "L", x3, y3
+        "M", x2, y2, "L", x1, y1,
       ])
     }
     return path.join(" ")
   }
 }
+
+// export function hexEdgeCoords(hex: Hex, dir: MapDirection): string {
+//   return [
+//     "M", hex.xCorner(normalDir(dir-1)), hex.yCorner(normalDir(dir-1)),
+//     "L", hex.xCorner(dir), hex.yCorner(dir),
+//   ].join(" ")
+// }
 
 // export function mapActionButtons(map: Map, x: number, y: number, loc: Coordinate): ActionButtonLayout[] {
 //   if (!map.game) { return [] }

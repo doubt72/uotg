@@ -6,19 +6,18 @@ import DesignerMapTab from "./DesignerMapTab";
 import DesignerOrderOfBattleTab from "./DesignerOrderOfBattleTab";
 import DesignerFileTab from "./DesignerFileTab";
 import MapHex from "../components/game/map/MapHex";
-import MapHexDetail from "../components/game/map/MapHexDetail";
+import MapHexEdgeDetail from "../components/game/map/MapHexEdgeDetail";
+import MapHexTopDetail from "../components/game/map/MapHexTopDetail";
 import MapHexPatterns from "../components/game/map/MapHexPatterns";
 import MapHexOverlay from "../components/game/map/MapHexOverlay";
 import MapCounter from "../components/game/map/MapCounter";
 import Scenario, { ScenarioData } from "../engine/Scenario";
-import { UnitData } from "../engine/Unit";
 import { HexData } from "../engine/Hex";
-import { getAPI } from "../utilities/network";
-import { hexPath, roundedRectangle } from "../utilities/graphics";
 import {
-  BorderType, Coordinate, Elevation, ExtendedDirection, MapDirection, Player, RoadType, TerrainType, UrbanType
+  BorderType, Coordinate, Elevation, MapDirection, Player, RoadType, TerrainType, UrbanType
 } from "../utilities/commonTypes";
 import { MapData } from "../engine/Map";
+import { roundedRectangle } from "../utilities/graphics";
 
 export function defaultScenario(): ScenarioData {
   return structuredClone({
@@ -99,7 +98,7 @@ export default function DesignerMain() {
 
   const [selectionType, setSelectionType] = useState<SelectionType>({
     set: "terrain", terrain: "Open", elevation: 0, road: "Primary", roadDirs: [], railroadDirs: [],
-    border: "River", borderEdges: [], urban: "Town", urbanDirs: [], vpValue: 5, xSize: 19, ySize: 14,
+    border: "River", borderEdges: [], urban: "Town", urbanDirs: [], vpValue: 1, xSize: 19, ySize: 14,
   })
   const [selectionHex, setSelectionHex] = useState<{ loc: Coordinate, n: number }>({
     loc: new Coordinate(0, 0), n: -1
@@ -108,12 +107,13 @@ export default function DesignerMain() {
   const [tab, setTab] = useState<number>(1)
 
   const [hexDisplay, setHexDisplay] = useState<React.JSX.Element[]>([])
-  const [hexDisplayDetail, setHexDisplayDetail] = useState<React.JSX.Element[]>([])
-  const [victoryDisplay, setVictoryDisplay] = useState<React.JSX.Element[]>([])
+  const [hexDisplayEdgeDetail, setHexDisplayEdgeDetail] = useState<React.JSX.Element[]>([])
+  const [hexDisplayTopDetail, setHexDisplayTopDetail] = useState<React.JSX.Element[]>([])
   const [unitDisplay, setUnitDisplay] = useState<React.JSX.Element[]>([])
   const [overlayDisplay, setOverlayDisplay] = useState<React.JSX.Element[]>([])
 
-  const [scale, setScale] = useState<number>(0.45)
+  // const [scale, setScale] = useState<number>(0.45)
+  const [scale, setScale] = useState<number>(1)
   const [width, setWidth] = useState<number>(1)
   const [height, setHeight] = useState<number>(1)
 
@@ -171,7 +171,6 @@ export default function DesignerMain() {
     if (tab === 2) {
       const hexes = structuredClone(metadata.map_data.hexes)
       const hex = hexes[selectionHex.loc.y][selectionHex.loc.x]
-      // set: "terrain" | "elevation" | "road" | "railroad" | "border" | "urban" | "vp",
       if (selectionType.set === "terrain") {
         delete hex.u
         hex.t = selectionType.terrain
@@ -192,7 +191,7 @@ export default function DesignerMain() {
           setDesignStack
         )
       } else if (selectionType.set === "road") {
-        if (selectionType.roadDirs.length > 1) {
+        if (selectionType.roadDirs.length > 0) {
           hex.r = { t: selectionType.road, d: [...selectionType.roadDirs] }
         } else {
           delete hex.r
@@ -202,7 +201,7 @@ export default function DesignerMain() {
           setDesignStack
         )
       } else if (selectionType.set === "railroad") {
-        if (selectionType.railroadDirs.length > 1) {
+        if (selectionType.railroadDirs.length > 0) {
           hex.rr = { d: [...selectionType.railroadDirs] }
         } else {
           delete hex.rr
@@ -212,7 +211,7 @@ export default function DesignerMain() {
           setDesignStack
         )
       } else if (selectionType.set === "border") {
-        if (selectionType.borderEdges.length > 1) {
+        if (selectionType.borderEdges.length > 0) {
           hex.b = { t: selectionType.border, e: [...selectionType.borderEdges] }
         } else {
           delete hex.b
@@ -223,6 +222,7 @@ export default function DesignerMain() {
         )
       } else if (selectionType.set === "urban") {
         if (selectionType.urban !== "None") {
+          hex.t = "Open"
           hex.u = { t: selectionType.urban, e: [...selectionType.urbanDirs] }
         } else {
           delete hex.u
@@ -232,6 +232,17 @@ export default function DesignerMain() {
           setDesignStack
         )
       } else if (selectionType.set === "vp") {
+        if (!hex.vp) {
+          hex.vp = [1, selectionType.vpValue]
+        } else if (hex.vp && hex.vp[0] === 1) {
+          hex.vp = [2, selectionType.vpValue]
+        } else {
+          delete hex.vp
+        }
+        pushDesignStack(
+          { ...data, metadata: { ...metadata, map_data: { ...metadata.map_data, hexes }}},
+          setDesignStack
+        )
       }
     } else if (tab === 3) {
       // TODO: units
@@ -252,27 +263,28 @@ export default function DesignerMain() {
 
   useEffect(() => {
     if (!scenario) { return }
-    const data = designStack.data[designStack.index]
     const hexLoader: React.JSX.Element[] = []
-    const detailLoader: React.JSX.Element[] = []
-    const victoryLoader: React.JSX.Element[] = []
+    const edgeDetailLoader: React.JSX.Element[] = []
+    const topDetailLoader: React.JSX.Element[] = []
     const overlayLoader: React.JSX.Element[] = []
     const map = scenario.map
     if (map.showCoords) { map.toggleShowCoords() }
     map.hexes.forEach((row, y) => {
       row.forEach((hex, x) => {
         hexLoader.push(<MapHex key={`${x}-${y}`} hex={hex} />)
-        detailLoader.push(<MapHexDetail key={`${x}-${y}-d`} hex={hex} maxX={width / scale} maxY={height / scale}
-                                        selectCallback={selectHex} showTerrain={false} terrainCallback={() => {}}
-                                        svgRef={svgRef as React.MutableRefObject<HTMLElement>}
-                                        scale={scale} />)
+        edgeDetailLoader.push(<MapHexEdgeDetail key={`${x}-${y}-e`} hex={hex} />)
+        topDetailLoader.push(<MapHexTopDetail key={`${x}-${y}-t`} hex={hex} scale={scale}
+                                                  maxX={width / scale} maxY={height / scale}
+                                                  selectCallback={() => {}} showTerrain={false}
+                                                  terrainCallback={() => {}}
+                                                  svgRef={svgRef as React.MutableRefObject<HTMLElement>} />)
         overlayLoader.push(<MapHexOverlay key={`${x}-${y}-o`} hex={hex} selectCallback={selectHex}
                                           hexOpen={true} />)
       })
     })
     setHexDisplay(hexLoader)
-    setHexDisplayDetail(detailLoader)
-    setVictoryDisplay(victoryLoader)
+    setHexDisplayEdgeDetail(edgeDetailLoader)
+    setHexDisplayTopDetail(topDetailLoader)
     setUnitDisplay(map.counters.map((counter, i) => {
       return <MapCounter key={i} counter={counter} ovCallback={() => {}} />
     }))
@@ -289,9 +301,10 @@ export default function DesignerMain() {
               style={{fill: "#BBB"}} />
         <MapHexPatterns map={scenario.map} />
         {hexDisplay}
-        {hexDisplayDetail}
-        {victoryDisplay}
+        {hexDisplayEdgeDetail}
+        {hexDisplayTopDetail}
         {unitDisplay}
+        {overlayDisplay}
       </svg>
     )
   }

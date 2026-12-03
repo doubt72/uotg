@@ -20,7 +20,6 @@ export default function DesignerFileTab({
   const proto = localStorage.getItem("proto") === "true"
   
   useEffect(() => {
-    setScale(0.45)
     const url = `/api/v1/scenarios?page=0&page_size=999&status=${ proto ? "p*" : "*"}`
     getAPI(url, {
       ok: response => {
@@ -41,6 +40,7 @@ export default function DesignerFileTab({
     getAPI(url, {
       ok: response => {
         response.json().then(json => {
+          setScale(0.45)
           setDesignStack({ data: [json], index: 0 })
           resetCacheCallback()
         })
@@ -64,6 +64,7 @@ export default function DesignerFileTab({
   }
 
   const clearScenario = () => {
+    setScale(0.45)
     setDesignStack({ data: [defaultScenario()], index: 0 })
   }
 

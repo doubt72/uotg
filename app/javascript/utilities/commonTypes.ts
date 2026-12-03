@@ -61,14 +61,14 @@ export type BaseTerrainType = "Grass" | "Arid" | "Desert" | "Snow" | "Mud"
 export type Elevation = 0 | 1 | 2 | 3 | 4 | 5
 
 export type TerrainType = "Open" | "Forest" | "Light Woods" | "Dense Forest" | "Marsh" | "Sand" |
-  "Water" | "Jungle" | "Bocage" | "Rough" | "Tundra" | "Glacier" | "Polder" |
+  "Ocean" | "Jungle" | "Bocage" | "Rough" | "Tundra" | "Glacier" | "Polder" | "Lake" |
   "Offmap" | "Offmap 1" | "Offmap 2"
 
 export type RoadType = "Primary" | "Secondary" | "Tertiary" | "Track"
 
 export type BorderType = "River" | "Major River" | "Shore" | "Steep" | "Escarpment" | "Impassible"
 
-export type UrbanType = "Town" | "City"
+export type UrbanType = "Town" | "City" | "Major City"
 
 export type TerrainAttributes = {
   move: number,

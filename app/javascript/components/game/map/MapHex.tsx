@@ -1,7 +1,7 @@
 import React from "react";
 import Hex from "../../../engine/Hex";
 import {
-  hexElevationContinuous, hexElevation, hexBackground, hexTerrainPattern, hexTerrainCircle,
+  hexElevationContinuous, hexElevation, hexBackground, hexTerrainPattern, hexTerrain,
   hexTerrainContinuous,
 } from "../../../engine/support/hexLayout";
 
@@ -31,9 +31,9 @@ export default function MapHex({ hex }: MapHexProps) {
       if (hex.backgroundTerrain) {
         return <polygon points={hex.hexCoords} style={terrainStyle as object} />
       }
-      const circle = hexTerrainCircle(hex)
+      const circle = hexTerrain(hex)
       if (circle) {
-        return <circle cx={circle.x} cy={circle.y} r={circle.r} style={terrainStyle as object} />
+        return <path d={circle.path} style={terrainStyle as object} />
       }
       const path = hexTerrainContinuous(hex)
       if (path) {

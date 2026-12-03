@@ -12,7 +12,7 @@ export function hexHelpLayout(
 
 function hexHelpText(hex: Hex): string[] {
   const text = [`${coordinateToLabel(hex.mapCoord)}: ${hex.terrain.type}`]
-  // if (hex.terrain.name === "water" && hex.map.baseTerrain === baseTerrainType.Snow) {
+  // if (hex.terrain.name === "ocean" && hex.map.baseTerrain === baseTerrainType.Snow) {
   //   text.push("frozen")
   //   text.push("movement cost 2")
   //   text.push("- vehicles cannot enter")

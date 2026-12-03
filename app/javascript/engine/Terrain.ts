@@ -22,7 +22,8 @@ export default class Terrain {
       "Dense Forest": { move: 3, hardMove: 0, shock: 0, defensible: 2 },
       "Marsh": { move: 3, hardMove: 0, shock: 0, defensible: 0 },
       "Sand": { move: 2, hardMove: 2, shock: 1, defensible: 0 },
-      "Water": { move: 0, hardMove: 0, shock: 0, defensible: 0 },
+      "Ocean": { move: 0, hardMove: 0, shock: 0, defensible: 0 },
+      "Lake": { move: 0, hardMove: 0, shock: 0, defensible: 0 },
       "Jungle": { move: 3, hardMove: 0, shock: 0, defensible: 2 },
       "Bocage": { move: 3, hardMove: 3, shock: 0, defensible: 2 },
       "Rough": { move: 2, hardMove: 3, shock: 0.5, defensible: 1 },
@@ -93,8 +94,10 @@ export default class Terrain {
     let rc = this.baseAttr.defensible
     if (this._hex.urban === "Town") {
       rc += 1
-    } else if (this._hex.urban) {
+    } else if (this._hex.urban === "City") {
       rc += 2
+    } else if (this._hex.urban) {
+      rc += 4
     }
     return rc
   }

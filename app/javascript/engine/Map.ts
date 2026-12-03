@@ -1,5 +1,5 @@
 import Game from "./Game";
-import { BaseTerrainType, Coordinate, MapDirection, Player } from "../utilities/commonTypes";
+import { BaseTerrainType, Coordinate, MapDirection } from "../utilities/commonTypes";
 import Hex, { HexData } from "./Hex";
 import Counter from "./Counter";
 import { yMapOffset } from "../utilities/graphics";
@@ -8,6 +8,7 @@ import Unit from "./Unit";
 import Marker from "./Marker";
 import { countersFromUnits } from "../utilities/mapUtilities";
 import BaseAction from "./actions/BaseAction";
+import Scenario from "./Scenario";
 
 type MapLayout = [ number, number ];
 
@@ -27,6 +28,7 @@ export default class Map {
   _x: number = 0;
   _y: number = 0;
 
+  _scenario: Scenario;
   _game?: Game;
   _hexes: Hex[][] = [];
   _units: Unit[][][];
@@ -45,9 +47,10 @@ export default class Map {
   _selection: Counter | undefined
   _targetSelection: Counter | undefined
 
-  constructor (data: MapData, game?: Game) {
+  constructor (data: MapData, scenario: Scenario, game?: Game) {
     this.loadConfig(data.layout)
 
+    this._scenario = scenario
     this._game = game
 
     this.loadMap(data.hexes)
@@ -75,6 +78,8 @@ export default class Map {
       return row.map((hex: HexData, x: number) => new Hex(new Coordinate(x, y), hex, this))
     })
   }
+
+  get scenario(): Scenario { return this._scenario }
 
   get game(): Game | undefined { return this._game }
 

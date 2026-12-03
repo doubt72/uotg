@@ -9,11 +9,10 @@ interface MapHexOverlayProps {
   hex: Hex;
   selectCallback: (loc: Coordinate) => void,
   hexOpen: HexOpenType;
-  firingSmoke?: boolean;
 }
 
 export default function MapHexOverlay({
-  hex, selectCallback, hexOpen: hexOpen, firingSmoke,
+  hex, selectCallback, hexOpen: hexOpen,
 }: MapHexOverlayProps) {
   const shadedStyle = { fill: shadedHexColor }
   const greenStyle = { fill: greenHexColor }
@@ -32,7 +31,7 @@ export default function MapHexOverlay({
     const xoffset = Math.max(hex.map.countersAt(hex.mapCoord).length * 5 - 5, 0)
     let yoffset = Math.max(hex.map.countersAt(hex.mapCoord).length * 5 - 5, 0)
     if (hex.map.rotated) { yoffset = -Math.max(hex.map.countersAt(hex.mapCoord).length * 5 - 5, 0) }
-    const open = hexOpen === false || hexOpen === "Enemy"
+    const open = hexOpen !== false && hexOpen !== "Enemy"
     let circle: React.JSX.Element | string = ""
     if (typeof hexOpen === "number" || hexOpen === "All" || hexOpen === "Enemy") {
       let decoration = hexOpen === "All" ? "A" : hexOpen
@@ -50,7 +49,7 @@ export default function MapHexOverlay({
       )
     }
     return (
-      <g className={firingSmoke ? "tracking-mho-sc smoke-cursor" : "tracking-mho-sc"} >
+      <g className={"tracking-mho-sc"} >
         { circle }
         <polygon points={hex.hexCoords} style={style}
                  onClick={() => open ? selectCallback(hex.mapCoord) : {}}

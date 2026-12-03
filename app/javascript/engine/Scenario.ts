@@ -72,7 +72,7 @@ export default class Scenario {
       game._initiative = 0
     }
 
-    this.map = new Map(data.metadata.map_data, game)
+    this.map = new Map(data.metadata.map_data, this, game)
   }
 
   setUnits({ metadata }: ScenarioData, game?: Game) {

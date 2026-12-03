@@ -1,7 +1,8 @@
 import React, { Dispatch, SetStateAction } from "react";
 import { countDesignVP, DesignStack, SelectionType } from "./DesignerMain";
-import { BorderType, Coordinate, Elevation, MapDirection, RoadType, TerrainType } from "../utilities/commonTypes";
+import { BorderType, Coordinate, Elevation, MapDirection, RoadType, TerrainType, UrbanType } from "../utilities/commonTypes";
 import { codeToName } from "../utilities/utilities";
+import { CaretLeftFill, CaretRightFill } from "react-bootstrap-icons";
 
 interface DesignerMapTabProps {
   designStack: DesignStack;
@@ -89,6 +90,19 @@ export default function DesignerMapTab({
                  { return { ...s, set: "vp" }}
                )} />
         <label className="design-label flex-fill">vps</label>
+        <div className="unselectable">
+          <CaretLeftFill onClick={
+            () => setSelectionType(s => { return { ...s, vpValue: s.vpValue + 1 }})
+          }/>
+        </div>
+        <div className="unselectable">
+          { selectionType.vpValue }
+        </div>
+        <div className="mr1em unselectable">
+          <CaretRightFill onClick={
+            () => setSelectionType(s => { return { ...s, vpValue: s.vpValue > 1 ? s.vpValue - 1 : 1 }})
+          }/>
+        </div>
         <div className="mr1em">
           { codeToName(data.player_one) }: { countDesignVP(metadata.map_data, 1) }
         </div>
@@ -121,13 +135,14 @@ export default function DesignerMapTab({
             <option key={"df"} value={"Dense Forest"}>dense forest</option>
             <option key={"m"} value={"Marsh"}>marsh</option>
             <option key={"s"} value={"Sand"}>sand</option>
-            <option key={"w"} value={"Water"}>water</option>
             <option key={"j"} value={"Jungle"}>jungle</option>
             <option key={"b"} value={"Bocage"}>bocage</option>
             <option key={"r"} value={"Rough"}>rough</option>
             <option key={"t"} value={"Tundra"}>tundra</option>
             <option key={"g"} value={"Glacier"}>glacier</option>
             <option key={"p"} value={"Polder"}>polder</option>
+            <option key={"w"} value={"Ocean"}>Ocean</option>
+            <option key={"l"} value={"Lake"}>lake</option>
             <option key={"om"} value={"Offmap"}>offmap</option>
             <option key={"om1"} value={"Offmap 1"}>offmap 1</option>
             <option key={"om2"} value={"Offmap 2"}>offmap 2</option>
@@ -154,7 +169,7 @@ export default function DesignerMapTab({
                     })
                   }} >
             {
-              [-1, 0, 1, 2, 3, 4, 5].map(n => {
+              [0, 1, 2, 3, 4, 5].map(n => {
                 return <option key={`e${n+1}`} value={n}>height {n}</option>
               })
             }
@@ -253,6 +268,88 @@ export default function DesignerMapTab({
                            edges.sort()
                          }
                          return { ...s, roadDirs: edges }
+                       })} />
+              </div>
+            )
+          })
+        }
+      </div>
+      <div className={`designer-radio${ selectionType.set === "railroad" ? " designer-selected" : ""}`} >
+        <input type="radio" className="mr05em"
+               name="select"
+               value="railroad"
+               checked={ selectionType.set === "railroad" }
+               onChange={() => setSelectionType(s =>
+                 { return { ...s, set: "railroad" }}
+               )} />
+        <label className="design-label flex-fill">railroads:</label>
+      </div>
+      <div className={`designer-details${ selectionType.set === "railroad" ? " designer-selected" : ""}`} >
+        {
+          [1, 2, 3, 4, 5, 6].map(n => {
+            return (
+              <div key={`d${n}`} className="ml1em" style={{width: "20px"}}>
+                <label className="design-label">{n}</label>
+                <input type="checkbox" className="mr1em"
+                       name={`r${n}`}
+                       checked={selectionType.railroadDirs.includes(n as MapDirection)}
+                       onChange={() => setSelectionType(s => {
+                         let edges = s.railroadDirs
+                         if (edges.includes(n as MapDirection)) {
+                           edges = edges.filter(i => i !== n)
+                         } else {
+                           edges.push(n as MapDirection)
+                           edges.sort()
+                         }
+                         return { ...s, railroadDirs: edges }
+                       })} />
+              </div>
+            )
+          })
+        }
+      </div>
+      <div className={`designer-radio${ selectionType.set === "urban" ? " designer-selected" : ""}`} >
+        <input type="radio" className="mr05em"
+               name="select"
+               value="urban"
+               checked={ selectionType.set === "urban" }
+               onChange={() => setSelectionType(s =>
+                 { return { ...s, set: "urban" }}
+               )} />
+        <label className="design-label flex-fill">cities and towns:</label>
+      </div>
+      <div className={`designer-details${ selectionType.set === "urban" ? " designer-selected" : ""}`} >
+        <div style={{width: "150px"}}>
+          <label className="design-label">type</label>
+          <select name="urban" value={selectionType.urban} className="form-input"
+                  onChange={({ target }) => {
+                    setSelectionType(s => {
+                      return { ...s, urban: target.value as UrbanType }
+                    })
+                  }} >
+            <option key={"t"} value={"Town"}>town</option>
+            <option key={"c"} value={"City"}>city</option>
+            <option key={"mc"} value={"Major City"}>major city</option>
+            <option key={"n"} value={"None"}>none</option>
+          </select>
+        </div>
+        {
+          [1, 2, 3, 4, 5, 6].map(n => {
+            return (
+              <div key={`d${n}`} className="ml1em" style={{width: "20px"}}>
+                <label className="design-label">{n}</label>
+                <input type="checkbox" className="mr1em"
+                       name={`r${n}`}
+                       checked={selectionType.urbanDirs.includes(n as MapDirection)}
+                       onChange={() => setSelectionType(s => {
+                         let edges = s.urbanDirs
+                         if (edges.includes(n as MapDirection)) {
+                           edges = edges.filter(i => i !== n)
+                         } else {
+                           edges.push(n as MapDirection)
+                           edges.sort()
+                         }
+                         return { ...s, urbanDirs: edges }
                        })} />
               </div>
             )

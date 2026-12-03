@@ -2,15 +2,33 @@ import React from "react";
 import Hex from "../../../engine/Hex";
 import { Coordinate } from "../../../utilities/commonTypes";
 import {
-  hexEdgeCoreStyle, hexEdgeDecorationStyle, hexEdgePath, railroadOutlineStyle, railroadPath,
-  railroadtieStyle, railroadTrackStyle, roadEdgeStyle, roadOutlineStyle, roadPath,
-  roadStyle, victoryLayout
+  cityPath, cityStyle, railroadOutlineStyle, railroadPath, railroadtieStyle, railroadTrackStyle,
+  roadEdgeStyle, roadOutlineStyle, roadPath, roadStyle, townLayout, victoryLayout
 } from "../../../engine/support/hexLayout";
 import { hexHelpLayout } from "../../../engine/support/help";
 import { HelpOverlay } from "./HelpOverlay";
 import { clearColor } from "../../../utilities/graphics";
 
-interface MapHexDetailProps {
+export function urbanHexDetail(hex: Hex) {
+  if (!hex.urban) { return "" }
+  if (hex.urban === "Town") {
+    const layout = townLayout(hex)
+    return (
+      <g className={"tracking-mhd-ut"} >
+        <circle cx={layout.x} cy={layout.y} r={layout.r} style={layout.style as object} />
+      </g>
+    )
+  } else {
+    const path = cityPath(hex)
+    return (
+      <g className={"tracking-mhd-city"} >
+        <path d={path} style={cityStyle(hex) as object} />
+      </g>
+    )
+  }
+}
+
+interface MapHexTopDetailProps {
   hex: Hex;
   maxX: number;
   maxY: number;
@@ -19,14 +37,11 @@ interface MapHexDetailProps {
   terrainCallback: (a: React.JSX.Element | undefined) => void;
   svgRef: React.MutableRefObject<HTMLElement>;
   scale: number;
-  alliedFactions?: string[];
-  axisFactions?: string[];
 }
 
-export default function MapHexDetail({
+export default function MapHexTopDetail({
   hex, maxX, maxY, selectCallback, showTerrain, terrainCallback, svgRef, scale,
-  alliedFactions, axisFactions,
-}: MapHexDetailProps) {
+}: MapHexTopDetailProps) {
   const road = () => {
     if (!hex.road) { return "" }
     const path = roadPath(hex)
@@ -47,28 +62,6 @@ export default function MapHexDetail({
         <path d={path} style={railroadOutlineStyle(hex) as object} />
         <path d={path} style={railroadTrackStyle() as object} />
         <path d={path} style={railroadtieStyle() as object} />
-      </g>
-    )
-  }
-
-  const border = () => {
-    const path = hexEdgePath(hex)
-    if (!path) { return "" }
-    return (
-      <g className={"tracking-mhd-e"}>
-        <path d={path} style={hexEdgeCoreStyle(hex) as object} />
-        <path d={path} style={hexEdgeDecorationStyle(hex) as object} />
-      </g>
-    )
-  }
-
-  const urban = () => {
-    const path = hexEdgePath(hex)
-    if (!path) { return "" }
-    return (
-      <g className={"tracking-mhd-e"}>
-        <path d={path} style={hexEdgeCoreStyle(hex) as object} />
-        <path d={path} style={hexEdgeDecorationStyle(hex) as object} />
       </g>
     )
   }
@@ -111,11 +104,10 @@ export default function MapHexDetail({
 
   return (
     <g className={"tracking-mhd-cp"}>
-      {urban()}
       {railroad()}
       {road()}
+      {hex.urban === "Town" ? urbanHexDetail(hex) : 0}
       {outline}
-      {border()}
       {victory()}
       {interactionOverly}
     </g>

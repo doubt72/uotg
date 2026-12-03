@@ -173,9 +173,36 @@ export default class Hex {
   get terrainEdges(): "all" | "none" | boolean[] {
     let all = true
     let none = true
+    const bordering: TerrainType[] = ["Marsh", "Sand", "Ocean", "Polder", "Lake"]
+    const borders: BorderType[] = ["River", "Major River", "Impassible", "Shore"]
+    const forest: TerrainType[] = ["Forest", "Light Woods", "Dense Forest"]
+    const wet: TerrainType[] = ["Ocean", "Lake", "Marsh", "Polder"]
+    const frozen: TerrainType[] = ["Tundra", "Glacier"]
+    const offmap: TerrainType[] = ["Offmap", "Offmap 1", "Offmap 2"]
+    if (offmap.includes(this.terrain.type)) { return "all" }
     const edges = this._map.hexNeighbors(this._mapCoord).map(h => {
-      let check = !h || h._terrain === this._terrain
-      if (this._terrain.type === "Water" && h?._terrain.type === "Water") {
+      let check = !h || h.terrain.type === this.terrain.type
+      if ((!h || forest.includes(h.terrain.type)) && forest.includes(this.terrain.type)) {
+        check = true
+      }
+      if ((!h || wet.includes(h.terrain.type)) && wet.includes(this.terrain.type)) {
+        check = true
+      }
+      if ((!h || frozen.includes(h.terrain.type)) && frozen.includes(this.terrain.type)) {
+        check = true
+      }
+      if (bordering.includes(this.terrain.type)) {
+        const dir = h ? this._map.relativeDirection(h.mapCoord, this.mapCoord) : undefined
+        if (h && dir && this.border && this.borderEdges.includes(normalDir(dir + 3)) &&
+            borders.includes(this.border)) {
+          check = true
+        }
+        if (h && dir && h.border && h.borderEdges.includes(normalDir(dir)) &&
+            borders.includes(h.border)) {
+          check = true
+        }
+      }
+      if (!h || offmap.includes(h.terrain.type)) {
         check = true
       }
       if (check) { none = false } else { all = false }
