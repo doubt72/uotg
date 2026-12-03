@@ -548,7 +548,7 @@ export default function DesignerMapTab({
           }) }
           : { selectionType.nameDirection }
         </div>
-        <div className="mt1em unselectable control-medium">
+        <div className="mt1em ml1em unselectable control-medium">
           <CaretLeftFill onClick={
             () => setSelectionType(s => {
               return { ...s, nameDistance: s.nameDistance > 0 ? s.nameDistance - 1 : 1 }

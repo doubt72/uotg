@@ -57,7 +57,7 @@ export default function MapHexPatterns({ map, rotated }: MapHexPatternProps) {
       { map?.baseTerrain === "Mud" ? <CamoPatternMud /> : "" }
       { map?.baseTerrain === "Snow" ? <CamoPatternSnow /> : "" }
       <pattern id="forest-pattern" x="0" y="0" patternUnits="userSpaceOnUse"
-               width="18" height="31.2" viewBox="0 0 2 3.46">
+               width="9" height="15.6" viewBox="0 0 2 3.46">
         <circle cx="0" cy="-0.866" r="0.8" style={forestStyle} />
         <circle cx="2" cy="-0.866" r="0.8" style={forestStyle} />
         <circle cx="1" cy="0.866" r="0.8" style={forestStyle} />
@@ -66,7 +66,7 @@ export default function MapHexPatterns({ map, rotated }: MapHexPatternProps) {
         <circle cx="1" cy="4.330" r="0.8" style={forestStyle} />
       </pattern>
       <pattern id="light-forest-pattern" x="0" y="0" patternUnits="userSpaceOnUse"
-               width="18" height="31.2" viewBox="0 0 2 3.46">
+               width="9" height="15.6" viewBox="0 0 2 3.46">
         <circle cx="0" cy="-0.866" r="0.4" style={forestStyle} />
         <circle cx="2" cy="-0.866" r="0.4" style={forestStyle} />
         <circle cx="1" cy="0.866" r="0.4" style={forestStyle} />
@@ -75,7 +75,7 @@ export default function MapHexPatterns({ map, rotated }: MapHexPatternProps) {
         <circle cx="1" cy="4.330" r="0.4" style={forestStyle} />
       </pattern>
       <pattern id="dense-forest-pattern" x="0" y="0" patternUnits="userSpaceOnUse"
-               width="18" height="31.2" viewBox="0 0 2 3.46">
+               width="9" height="15.6" viewBox="0 0 2 3.46">
         <rect width="2" height="3.46" opacity="0.333" style={forestStyle}/>
         <circle cx="0" cy="-0.866" r="0.8" style={forestStyle} />
         <circle cx="2" cy="-0.866" r="0.8" style={forestStyle} />
@@ -85,7 +85,7 @@ export default function MapHexPatterns({ map, rotated }: MapHexPatternProps) {
         <circle cx="1" cy="4.330" r="0.8" style={forestStyle} />
       </pattern>
       <pattern id="jungle-pattern" x="0" y="0" patternUnits="userSpaceOnUse"
-               width="20" height="35" viewBox="0 0 2 3.46">
+               width="10" height="17.5" viewBox="0 0 2 3.46">
         <rect width="2" height="3.46" opacity="0.333" style={{ fill: "#3B3" }}/>
         <circle cx="0" cy="-0.866" r="0.75" style={jungleStyle} />
         <circle cx="2" cy="-0.866" r="0.75" style={jungleStyle} />
@@ -101,7 +101,7 @@ export default function MapHexPatterns({ map, rotated }: MapHexPatternProps) {
       </pattern>
       <pattern id="sand-pattern" x="0" y="0" patternUnits="userSpaceOnUse"
                patternTransform={ rotated ? "rotate(90)" : "" }
-               width="30" height="30" viewBox="0 0 16 16">
+               width="20" height="20" viewBox="0 0 16 16">
         <rect width="16" height="16" opacity="0.7" style={{ fill: "#DD8" }}/>
         <circle cx="1" cy="1" r="0.8" style={darkStyle} />
         <circle cx="4" cy="1" r="0.8" style={darkStyle} />
@@ -112,7 +112,7 @@ export default function MapHexPatterns({ map, rotated }: MapHexPatternProps) {
       </pattern>
       <pattern id="rough-pattern" x="0" y="0" patternUnits="userSpaceOnUse"
                patternTransform={ rotated ? "rotate(90)" : "" }
-               width="30" height="30" viewBox="0 0 16 16">
+               width="20" height="20" viewBox="0 0 16 16">
         <path d={triangle(3, 3)} style={darkerStyle} />
         <path d={triangle(8, 3)} style={darkerStyle} />
         <path d={triangle(0, 11)} style={darkerStyle} />
@@ -121,14 +121,14 @@ export default function MapHexPatterns({ map, rotated }: MapHexPatternProps) {
       </pattern>
       <pattern id="marsh-pattern" x="0" y="0" patternUnits="userSpaceOnUse"
                patternTransform={ rotated ? "rotate(90)" : "" }
-               width="36" height="36" viewBox="0 0 10 10">
+               width="24" height="24" viewBox="0 0 10 10">
         <rect width="10" height="10" opacity="0.5" style={{ fill: "#DFF" }}/>
         <path d="M 1 9 L 5 9 M 3 9 L 1.5 7.5 M 3 9 L 4.5 7.5 M 3 9 L 3 7" style={marshStyle} />
         <path d="M 5 4 L 9 4 M 7 4 L 5.5 2.5 M 7 4 L 8.5 2.5 M 7 4 L 7 2" style={marshStyle} />
       </pattern>
       <pattern id="polder-pattern" x="0" y="0" patternUnits="userSpaceOnUse"
                patternTransform={ rotated ? "rotate(90)" : "" }
-               width="50" height="50" viewBox="0 0 16 16">
+               width="30" height="30" viewBox="0 0 16 16">
         <rect width="16" height="16" opacity="0.5" style={{ fill: "#DFF" }}/>
         <rect x="-4" y="-4" width="8" height="8" opacity="0.1"
               style={{ fill: "rgba(0,0,0,0)", strokeWidth: 0.5, stroke: "#00E" }}/>
@@ -145,7 +145,7 @@ export default function MapHexPatterns({ map, rotated }: MapHexPatternProps) {
       </pattern>
       <pattern id="bocage-pattern" x="0" y="0" patternUnits="userSpaceOnUse"
                patternTransform={ rotated ? "rotate(90)" : "" }
-               width="50" height="50" viewBox="0 0 16 16">
+               width="30" height="30" viewBox="0 0 16 16">
         <rect x="-4" y="-4" width="8" height="8" opacity="0.33"
               style={{ fill: "rgba(0,0,0,0)", strokeWidth: 0.5, stroke: "#070" }}/>
         <rect x="1" y="1" width="8" height="8" opacity="0.33"
@@ -161,7 +161,7 @@ export default function MapHexPatterns({ map, rotated }: MapHexPatternProps) {
       </pattern>
       <pattern id="tundra-pattern" x="0" y="0" patternUnits="userSpaceOnUse"
                patternTransform={ rotated ? "rotate(90)" : "" }
-               width="36" height="36" viewBox="0 0 16 16">
+               width="20" height="20" viewBox="0 0 16 16">
         <rect width="16" height="16" opacity="0.2" style={{ fill: "#FFF" }}/>
         <circle cx="1" cy="1" r="1" style={darkStyle} />
         <circle cx="4" cy="1" r="1" style={darkStyle} />
