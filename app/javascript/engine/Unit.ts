@@ -1,6 +1,4 @@
-import { Coordinate, NumberBoolean, UnitSize } from "../utilities/commonTypes";
-// import Game from "./Game";
-// import { fireHelpText, moraleHelpText, unitHelpText } from "./support/help";
+import { NumberBoolean, UnitSize } from "../utilities/commonTypes";
 
 // id: ID
 // c: faction, s: size, n: name, x: formation, i: icon
@@ -16,7 +14,8 @@ import { Coordinate, NumberBoolean, UnitSize } from "../utilities/commonTypes";
 
 export type UnitData = {
   id: string;
-  c: string, s: UnitSize, n: string, sn?: number, x: string, snx?: number, i: string,
+  c: string, s: UnitSize, n: string, sn?: number, x: string, xx: string,
+  i: string,
   q: number, h?: NumberBoolean,
   fp: number, sh?: number,
   r?: number, rfp?: number,
@@ -35,9 +34,9 @@ export default class Unit {
   name: string;
   icon: string;
   _formation: string;
+  _parentFormation: string;
 
   smallName: number;
-  _smallFormation: boolean;
 
   _quality: number;
   _armored: boolean;
@@ -75,7 +74,7 @@ export default class Unit {
     this.name = data.n
     this.smallName = data.sn ?? 0
     this._formation = data.x
-    this._smallFormation = !!data.snx
+    this._parentFormation = data.xx
     this.icon = data.i
     this._quality = data.q
     this._armored = !!data.h
@@ -108,7 +107,7 @@ export default class Unit {
 
   get formation(): string { return this._formation }
 
-  get smallFormation(): boolean { return this._smallFormation }
+  get parentFormation(): string { return this._parentFormation }
 
   get quality(): number { return this._quality }
 

@@ -1,5 +1,5 @@
 import React, { Dispatch, SetStateAction } from "react";
-import { countDesignVP, DesignStack, SelectionType, showHex } from "./DesignerMain";
+import { countDesignVP, DesignStack, MapSelectionType, showHex } from "./DesignerMain";
 import { BorderType, BridgeType, Coordinate, Elevation, MapDirection, NameAnchor, NameColor, NameSize, RoadType, TerrainType, UrbanType } from "../utilities/commonTypes";
 import { codeToName, normalDir } from "../utilities/utilities";
 import { CaretDownFill, CaretLeftFill, CaretRightFill, CaretUpFill } from "react-bootstrap-icons";
@@ -8,12 +8,12 @@ interface DesignerMapTabProps {
   designStack: DesignStack;
   resizeMapCallback: (loc: Coordinate) => void;
   shiftMapCallback: (dir: string) => void;
-  selectionType: SelectionType;
-  setSelectionType: Dispatch<SetStateAction<SelectionType>>;
+  mapSelection: MapSelectionType;
+  setMapSelection: Dispatch<SetStateAction<MapSelectionType>>;
 }
 
 export default function DesignerMapTab({
-  designStack, resizeMapCallback, shiftMapCallback, selectionType, setSelectionType
+  designStack, resizeMapCallback, shiftMapCallback, mapSelection: selectionType, setMapSelection: setSelectionType
 }: DesignerMapTabProps) {
   const data = designStack.data[designStack.index]
   const metadata = data.metadata

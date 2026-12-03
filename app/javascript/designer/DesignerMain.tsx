@@ -15,8 +15,7 @@ import Scenario, { ScenarioData } from "../engine/Scenario";
 import { HexData } from "../engine/Hex";
 import {
   BorderType, BridgeType, Coordinate, Elevation, ExtendedDirection, MapDirection, NameAnchor, NameColor,
-  NameSize,
-  Player, RoadType, TerrainType, UrbanType
+  NameSize, Player, RoadType, TerrainType, UnitSize, UrbanType
 } from "../utilities/commonTypes";
 import { MapData } from "../engine/Map";
 import { hexPath, roundedRectangle } from "../utilities/graphics";
@@ -78,7 +77,7 @@ export type DesignStack = {
   index: number,
 }
 
-export type SelectionType = {
+export type MapSelectionType = {
   set: "terrain" | "elevation" | "road" | "secondary" | "bridge" | "railroad" | "border" |
     "urban" | "vp" | "label" | "grab",
   terrain: TerrainType,
@@ -105,6 +104,34 @@ export type SelectionType = {
   ySize: number,
 }
 
+export type UnitSelectionType = {
+  action: "add"|  "delete" | "copy" | "update",
+  player: Player,
+  size: UnitSize,
+  icon: string,
+  name: string,
+  smallName: number,
+  formation: string,
+  parentFormation: string,
+  quality: number,
+  armored: boolean,
+  firepower: number,
+  shock: number,
+  range: number,
+  rangedFirepower: number,
+  movement: number,
+  transportMovement: number,
+  command: number,
+  commandRange: number,
+  aaFirepower: number,
+  aaRange: number,
+  engineer: boolean,
+  antitank: boolean,
+  recon: boolean,
+  supply: boolean,
+  supplyRange: number,
+}
+
 export default function DesignerMain() {
   const navigate = useNavigate();
   const location = useLocation();
@@ -124,12 +151,19 @@ export default function DesignerMain() {
   const [scenario, setScenario] = useState<Scenario>(new Scenario(defaultScenario()))
   const [hexCache, setHexCache] = useState<HexData[][]>([])
 
-  const [selectionType, setSelectionType] = useState<SelectionType>({
+  const [mapSelection, setMapSelection] = useState<MapSelectionType>({
     set: "terrain", terrain: "Open", elevation: 0, road: "Primary", roadDirs: [],
     secondRoad: "Secondary", secondRoadDirs: [], bridge: "Bridge", bridgeDirs: [], railroadDirs: [],
     border: "River", borderEdges: [], urban: "Town", urbanDirs: [], vpValue: 1,
     name: "", nameSize: "Large", nameColor: "Black", nameXOffset: 0, nameYOffset: 0,
     nameAnchor: "middle", xSize: 19, ySize: 14,
+  })
+  const [unitSelection, setUnitSelection] = useState<UnitSelectionType>({
+    action: "add", player: 1, size: "Battalion", icon: "", name: "", smallName: 0, formation: "",
+    parentFormation: "", quality: 5, armored: false, firepower: 5, shock: 0, range: 0,
+    rangedFirepower: 2, movement: 5, transportMovement: 10, command: 0, commandRange: 5,
+    aaFirepower: 0, aaRange: 3, engineer: false, antitank: false, recon: false, supply: false,
+    supplyRange: 10,
   })
   const [selectionHex, setSelectionHex] = useState<{ loc: Coordinate, n: number }>({
     loc: new Coordinate(0, 0), n: -1
@@ -245,17 +279,17 @@ export default function DesignerMain() {
     if (tab === 2) {
       const hexes = structuredClone(metadata.map_data.hexes)
       const hex = hexes[selectionHex.loc.y][selectionHex.loc.x]
-      if (selectionType.set === "terrain") {
+      if (mapSelection.set === "terrain") {
         delete hex.u
-        hex.t = selectionType.terrain
+        hex.t = mapSelection.terrain
         pushDesignStack(
           { ...data, metadata: { ...metadata, map_data: { ...metadata.map_data, hexes }}},
           setDesignStack
         )
-      } else if (selectionType.set === "elevation") {
-        if ((hex.h ?? 0) !== selectionType.elevation) {
-          if (selectionType.elevation !== 0) {
-            hex.h = selectionType.elevation
+      } else if (mapSelection.set === "elevation") {
+        if ((hex.h ?? 0) !== mapSelection.elevation) {
+          if (mapSelection.elevation !== 0) {
+            hex.h = mapSelection.elevation
           } else {
             delete hex.h
           }
@@ -264,9 +298,9 @@ export default function DesignerMain() {
           { ...data, metadata: { ...metadata, map_data: { ...metadata.map_data, hexes }}},
           setDesignStack
         )
-      } else if (selectionType.set === "road") {
-        if (selectionType.roadDirs.length > 0) {
-          hex.r = { t: selectionType.road, d: [...selectionType.roadDirs] }
+      } else if (mapSelection.set === "road") {
+        if (mapSelection.roadDirs.length > 0) {
+          hex.r = { t: mapSelection.road, d: [...mapSelection.roadDirs] }
         } else {
           delete hex.r
         }
@@ -274,9 +308,9 @@ export default function DesignerMain() {
           { ...data, metadata: { ...metadata, map_data: { ...metadata.map_data, hexes }}},
           setDesignStack
         )
-      } else if (selectionType.set === "secondary") {
-        if (selectionType.secondRoadDirs.length > 0) {
-          hex.sr = { t: selectionType.secondRoad, d: [...selectionType.secondRoadDirs] }
+      } else if (mapSelection.set === "secondary") {
+        if (mapSelection.secondRoadDirs.length > 0) {
+          hex.sr = { t: mapSelection.secondRoad, d: [...mapSelection.secondRoadDirs] }
         } else {
           delete hex.sr
         }
@@ -284,15 +318,15 @@ export default function DesignerMain() {
           { ...data, metadata: { ...metadata, map_data: { ...metadata.map_data, hexes }}},
           setDesignStack
         )
-      } else if (selectionType.set === "bridge") {
-        if (selectionType.bridgeDirs.length > 0) {
+      } else if (mapSelection.set === "bridge") {
+        if (mapSelection.bridgeDirs.length > 0) {
           if (hex.br) {
-            hex.br = hex.br.filter(br => !selectionType.bridgeDirs.includes(br.d))
+            hex.br = hex.br.filter(br => !mapSelection.bridgeDirs.includes(br.d))
           } else {
             hex.br = []
           }
-          for (const d of selectionType.bridgeDirs) {
-            hex.br.push({ t: selectionType.bridge, d })
+          for (const d of mapSelection.bridgeDirs) {
+            hex.br.push({ t: mapSelection.bridge, d })
           }
         } else {
           delete hex.br
@@ -301,9 +335,9 @@ export default function DesignerMain() {
           { ...data, metadata: { ...metadata, map_data: { ...metadata.map_data, hexes }}},
           setDesignStack
         )
-      } else if (selectionType.set === "railroad") {
-        if (selectionType.railroadDirs.length > 0) {
-          hex.rr = { d: [...selectionType.railroadDirs] }
+      } else if (mapSelection.set === "railroad") {
+        if (mapSelection.railroadDirs.length > 0) {
+          hex.rr = { d: [...mapSelection.railroadDirs] }
         } else {
           delete hex.rr
         }
@@ -311,9 +345,9 @@ export default function DesignerMain() {
           { ...data, metadata: { ...metadata, map_data: { ...metadata.map_data, hexes }}},
           setDesignStack
         )
-      } else if (selectionType.set === "border") {
-        if (selectionType.borderEdges.length > 0) {
-          hex.b = { t: selectionType.border, e: [...selectionType.borderEdges] }
+      } else if (mapSelection.set === "border") {
+        if (mapSelection.borderEdges.length > 0) {
+          hex.b = { t: mapSelection.border, e: [...mapSelection.borderEdges] }
         } else {
           delete hex.b
         }
@@ -321,10 +355,10 @@ export default function DesignerMain() {
           { ...data, metadata: { ...metadata, map_data: { ...metadata.map_data, hexes }}},
           setDesignStack
         )
-      } else if (selectionType.set === "urban") {
-        if (selectionType.urban !== "None") {
+      } else if (mapSelection.set === "urban") {
+        if (mapSelection.urban !== "None") {
           hex.t = "Open"
-          hex.u = { t: selectionType.urban, e: [...selectionType.urbanDirs] }
+          hex.u = { t: mapSelection.urban, e: [...mapSelection.urbanDirs] }
         } else {
           delete hex.u
         }
@@ -332,11 +366,11 @@ export default function DesignerMain() {
           { ...data, metadata: { ...metadata, map_data: { ...metadata.map_data, hexes }}},
           setDesignStack
         )
-      } else if (selectionType.set === "vp") {
+      } else if (mapSelection.set === "vp") {
         if (!hex.vp) {
-          hex.vp = [1, selectionType.vpValue]
+          hex.vp = [1, mapSelection.vpValue]
         } else if (hex.vp && hex.vp[0] === 1) {
-          hex.vp = [2, selectionType.vpValue]
+          hex.vp = [2, mapSelection.vpValue]
         } else {
           delete hex.vp
         }
@@ -344,43 +378,43 @@ export default function DesignerMain() {
           { ...data, metadata: { ...metadata, map_data: { ...metadata.map_data, hexes }}},
           setDesignStack
         )
-      } else if (selectionType.set === "label") {
-        if (selectionType.name === "") {
+      } else if (mapSelection.set === "label") {
+        if (mapSelection.name === "") {
           delete hex.n
         } else {
           hex.n = {
-            t: selectionType.name, s: selectionType.nameSize, c: selectionType.nameColor,
-            x: selectionType.nameXOffset / 20, y: selectionType.nameYOffset / 20,
-            a: selectionType.nameAnchor,
+            t: mapSelection.name, s: mapSelection.nameSize, c: mapSelection.nameColor,
+            x: mapSelection.nameXOffset / 20, y: mapSelection.nameYOffset / 20,
+            a: mapSelection.nameAnchor,
           }
         }
         pushDesignStack(
           { ...data, metadata: { ...metadata, map_data: { ...metadata.map_data, hexes }}},
           setDesignStack
         )
-      } else if (selectionType.set === "grab") {
-        selectionType.terrain = hex.t
-        selectionType.elevation = hex.h ?? 0
-        selectionType.road = hex.r?.t ?? "Primary"
-        selectionType.roadDirs = hex.r?.d ?? []
-        selectionType.secondRoad = hex.sr?.t ?? "Secondary"
-        selectionType.secondRoadDirs = hex.sr?.d ?? []
+      } else if (mapSelection.set === "grab") {
+        mapSelection.terrain = hex.t
+        mapSelection.elevation = hex.h ?? 0
+        mapSelection.road = hex.r?.t ?? "Primary"
+        mapSelection.roadDirs = hex.r?.d ?? []
+        mapSelection.secondRoad = hex.sr?.t ?? "Secondary"
+        mapSelection.secondRoadDirs = hex.sr?.d ?? []
         if (hex.br) {
-          selectionType.bridge = hex.br[0].t
-          selectionType.bridgeDirs = [hex.br[0].d]
+          mapSelection.bridge = hex.br[0].t
+          mapSelection.bridgeDirs = [hex.br[0].d]
         }
-        selectionType.railroadDirs = hex.rr?.d ?? []
-        selectionType.border = hex.b?.t ?? "River"
-        selectionType.borderEdges = hex.b?.e ?? []
-        selectionType.urban = hex.u?.t ?? "Town"
-        selectionType.urbanDirs = hex.u?.e ?? []
-        if (hex.vp) { selectionType.vpValue = hex.vp[1] }
-        selectionType.name = hex.n?.t ?? ""
-        selectionType.nameSize = hex.n?.s ?? "Large"
-        selectionType.nameColor = hex.n?.c ?? "Black"
-        selectionType.nameXOffset = Math.round((hex.n?.x ?? 0) * 20)
-        selectionType.nameYOffset = Math.round((hex.n?.y ?? 0) * 20)
-        selectionType.nameAnchor = hex.n?.a ?? "middle"
+        mapSelection.railroadDirs = hex.rr?.d ?? []
+        mapSelection.border = hex.b?.t ?? "River"
+        mapSelection.borderEdges = hex.b?.e ?? []
+        mapSelection.urban = hex.u?.t ?? "Town"
+        mapSelection.urbanDirs = hex.u?.e ?? []
+        if (hex.vp) { mapSelection.vpValue = hex.vp[1] }
+        mapSelection.name = hex.n?.t ?? ""
+        mapSelection.nameSize = hex.n?.s ?? "Large"
+        mapSelection.nameColor = hex.n?.c ?? "Black"
+        mapSelection.nameXOffset = Math.round((hex.n?.x ?? 0) * 20)
+        mapSelection.nameYOffset = Math.round((hex.n?.y ?? 0) * 20)
+        mapSelection.nameAnchor = hex.n?.a ?? "middle"
         setScenario(new Scenario(data))
       }
     } else if (tab === 3) {
@@ -392,7 +426,7 @@ export default function DesignerMain() {
     const data = designStack.data[designStack.index]
     const s = new Scenario(data)
     setScenario(s)
-    setSelectionType(s => {
+    setMapSelection(s => {
       const layout = data.metadata.map_data.layout
       return { ...s, mapSize: `${layout[0]}x${layout[1]}` }
     })
@@ -521,8 +555,8 @@ export default function DesignerMain() {
           <div className="designer-section" style={{ minHeight: window.innerHeight - 182 }}>
             { tab === 1 ? <DesignerDataTab designStack={designStack} setDesignStack={setDesignStack} /> : "" }
             { tab === 2 ? <DesignerMapTab designStack={designStack} resizeMapCallback={resizeMap}
-                                          shiftMapCallback={shiftMap} selectionType={selectionType}
-                                          setSelectionType={setSelectionType} /> : ""}
+                                          shiftMapCallback={shiftMap} mapSelection={mapSelection}
+                                          setMapSelection={setMapSelection} /> : ""}
             { tab === 3 ? <DesignerOrderOfBattleTab designStack={designStack}
                                                     setDesignStack={setDesignStack} /> : ""}
             { tab === 4 ? <DesignerFileTab resetCacheCallback={resetCache} designStack={designStack}
