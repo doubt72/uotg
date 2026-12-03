@@ -22,6 +22,9 @@ export function codeToName(code: string): string {
     { name: "Japanese", code: "jap" },
     { name: "Finnish", code: "fin" },
     { name: "Warsaw Pact", code: "wp" },
+
+    { name: "Blue Force", code: "blue" },
+    { name: "Red Force", code: "red" },
   ]
 
   for (const rec of lookup) {

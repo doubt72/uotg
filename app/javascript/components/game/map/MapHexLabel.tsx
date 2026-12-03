@@ -22,7 +22,6 @@ export default function MapHexLabel({
 }: MapHexLabelProps) {
 
   const name = () => {
-    console.log(`name ${hex.name}`)
     const layout = nameLayout(hex)
     if (!layout) { return "" }
     return (

@@ -904,3 +904,17 @@ File.open('un.svg', 'w') do |file|
 </svg>
 EOF
 end
+
+File.open('red.svg', 'w') do |file|
+  file.puts header
+  write_circle(50, 50, 40, file, true, "#FFF")
+  write_circle(50, 50, 30, file, true, "#B00")
+  file.puts footer
+end
+
+File.open('blue.svg', 'w') do |file|
+  file.puts header
+  write_circle(50, 50, 40, file, true, "#FFF")
+  write_circle(50, 50, 30, file, true, "#07B")
+  file.puts footer
+end

@@ -1,7 +1,4 @@
 Things To Do
-  - Pick hex
-  - Rename screenshot
-
   - Fix vite
   - Fix errors in SCSS
   - Fix scenarios_controller_spec when there are actual scenarios

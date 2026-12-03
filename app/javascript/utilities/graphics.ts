@@ -56,6 +56,7 @@ export function factionColorLookup(key: string): string {
     // com: "#E0D044", nk: "#E0D044", pak: "#E0D044", vie: "#E0D044",
     // arl: "#E0D044", syr: "#E0D044", egy: "#E0D044", jor: "#E0D044",
     // cze: "#BBF",
+    red: "#E0D044", blue: "#BBF",
   }[key] ?? "#777"
   return {
     ussr: "#DA7",
@@ -73,6 +74,7 @@ export function factionColorLookup(key: string): string {
     // arl: "#9DB", syr: "#9DB", jor: "#9DB", egy: "#9DB",
 
     // cze: "#FA9",
+    red: "#F9A", blue: "#ACF",
   }[key] ?? "#777"
 }
 
@@ -93,6 +95,7 @@ export function factionControlLookup(key: string): string {
     // arl: "#E0D044", syr: "#E0D044", egy: "#E0D044", jor: "#E0D044",
 
     // cze: "#BBF",
+    red: "#E0D044", blue: "#BBF",
   }[key] ?? "#777"
   return {
     ussr: "#DA7",
@@ -110,6 +113,7 @@ export function factionControlLookup(key: string): string {
     // arl: "#EEE", syr: "#EEE", jor: "#EEE", egy: "#EEE",
 
     // cze: "#EEE",
+    red: "#BBB", blue: "#BBB",
   }[key] ?? "#777"
 }
 

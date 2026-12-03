@@ -80,7 +80,7 @@ export type DesignStack = {
 
 export type SelectionType = {
   set: "terrain" | "elevation" | "road" | "secondary" | "bridge" | "railroad" | "border" |
-    "urban" | "vp" | "label",
+    "urban" | "vp" | "label" | "grab",
   terrain: TerrainType,
   elevation: Elevation,
   road: RoadType,
@@ -98,8 +98,8 @@ export type SelectionType = {
   name: string,
   nameSize: NameSize,
   nameColor: NameColor,
-  nameDirection: ExtendedDirection,
-  nameDistance: number,
+  nameXOffset: number,
+  nameYOffset: number,
   nameAnchor: NameAnchor,
   xSize: number,
   ySize: number,
@@ -128,7 +128,7 @@ export default function DesignerMain() {
     set: "terrain", terrain: "Open", elevation: 0, road: "Primary", roadDirs: [],
     secondRoad: "Secondary", secondRoadDirs: [], bridge: "Bridge", bridgeDirs: [], railroadDirs: [],
     border: "River", borderEdges: [], urban: "Town", urbanDirs: [], vpValue: 1,
-    name: "", nameSize: "Large", nameColor: "Black", nameDirection: 5.5, nameDistance: 10,
+    name: "", nameSize: "Large", nameColor: "Black", nameXOffset: 0, nameYOffset: 0,
     nameAnchor: "middle", xSize: 19, ySize: 14,
   })
   const [selectionHex, setSelectionHex] = useState<{ loc: Coordinate, n: number }>({
@@ -345,21 +345,43 @@ export default function DesignerMain() {
           setDesignStack
         )
       } else if (selectionType.set === "label") {
-        console.log(selectionType)
         if (selectionType.name === "") {
           delete hex.n
         } else {
           hex.n = {
             t: selectionType.name, s: selectionType.nameSize, c: selectionType.nameColor,
-            d: selectionType.nameDirection, x: selectionType.nameDistance / 20,
+            x: selectionType.nameXOffset / 20, y: selectionType.nameYOffset / 20,
             a: selectionType.nameAnchor,
           }
-          console.log(hex.n)
         }
         pushDesignStack(
           { ...data, metadata: { ...metadata, map_data: { ...metadata.map_data, hexes }}},
           setDesignStack
         )
+      } else if (selectionType.set === "grab") {
+        selectionType.terrain = hex.t
+        selectionType.elevation = hex.h ?? 0
+        selectionType.road = hex.r?.t ?? "Primary"
+        selectionType.roadDirs = hex.r?.d ?? []
+        selectionType.secondRoad = hex.sr?.t ?? "Secondary"
+        selectionType.secondRoadDirs = hex.sr?.d ?? []
+        if (hex.br) {
+          selectionType.bridge = hex.br[0].t
+          selectionType.bridgeDirs = [hex.br[0].d]
+        }
+        selectionType.railroadDirs = hex.rr?.d ?? []
+        selectionType.border = hex.b?.t ?? "River"
+        selectionType.borderEdges = hex.b?.e ?? []
+        selectionType.urban = hex.u?.t ?? "Town"
+        selectionType.urbanDirs = hex.u?.e ?? []
+        if (hex.vp) { selectionType.vpValue = hex.vp[1] }
+        selectionType.name = hex.n?.t ?? ""
+        selectionType.nameSize = hex.n?.s ?? "Large"
+        selectionType.nameColor = hex.n?.c ?? "Black"
+        selectionType.nameXOffset = Math.round((hex.n?.x ?? 0) * 20)
+        selectionType.nameYOffset = Math.round((hex.n?.y ?? 0) * 20)
+        selectionType.nameAnchor = hex.n?.a ?? "middle"
+        setScenario(new Scenario(data))
       }
     } else if (tab === 3) {
       // TODO: units
@@ -392,7 +414,7 @@ export default function DesignerMain() {
         hexLoader.push(<MapHex key={`${x}-${y}`} hex={hex} />)
         edgeDetailLoader.push(<MapHexEdgeDetail key={`${x}-${y}-e`} hex={hex} />)
         topDetailLoader.push(<MapHexTopDetail key={`${x}-${y}-t`} hex={hex} />)
-        labelLoader.push(<MapHexLabel key={`${x}-${y}-t`} hex={hex} scale={scale}
+        labelLoader.push(<MapHexLabel key={`${x}-${y}-l`} hex={hex} scale={scale}
                                                   maxX={width / scale} maxY={height / scale}
                                                   selectCallback={() => {}} showTerrain={false}
                                                   terrainCallback={() => {}}

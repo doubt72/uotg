@@ -162,7 +162,7 @@ export default function DesignerDataTab({ designStack, setDesignStack }: Designe
                     { ...data, player_one: target.value }, setDesignStack
                   )} >
             { [
-                "ussr", "usa", "nato",
+                "ussr", "usa", "nato", "blue",
               ].map(n => <option key={n} value={n}>{codeToName(n)}</option>) }
           </select>
         </div>
@@ -173,7 +173,7 @@ export default function DesignerDataTab({ designStack, setDesignStack }: Designe
                     { ...data, player_two: target.value }, setDesignStack
                   )} >
             { [
-                "ger", "wp",
+                "ger", "wp", "red",
               ].map(n => <option key={n} value={n}>{codeToName(n)}</option>) }
           </select>
         </div>

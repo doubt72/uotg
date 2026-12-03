@@ -47,6 +47,7 @@ export default function MapHexPatterns({ map, rotated }: MapHexPatternProps) {
   const nations = [
     "ussr",
     "ger",
+    "blue", "red",
   ]
 
   return (

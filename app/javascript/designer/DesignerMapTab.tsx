@@ -538,31 +538,42 @@ export default function DesignerMapTab({
             <option key={"e"} value={"end"}>end</option>
           </select>
         </div>
-        <div className="ml1em unselectable" style={{width: "70px"}}>
-          <label className="design-label">dir</label>
-          <br />
-          { showHex(selectionType.nameDirection, () => {
-            setSelectionType(s => {
-              return { ...s, nameDirection: normalDir(selectionType.nameDirection + 0.5) }
-            })
-          }) }
-          : { selectionType.nameDirection }
-        </div>
         <div className="mt1em ml1em unselectable control-medium">
           <CaretLeftFill onClick={
-            () => setSelectionType(s => {
-              return { ...s, nameDistance: s.nameDistance > 0 ? s.nameDistance - 1 : 1 }
-            })
+            () => setSelectionType(s => { return { ...s, nameXOffset: s.nameXOffset - 1 }})
           }/>
         </div>
-        <div className="mt1em unselectable control-medium" style={{width: "40px", textAlign: "right"}}>
-          {  (Math.round(selectionType.nameDistance * 5) / 100).toFixed(2) }
+        <div className="mt1em unselectable control-medium" style={{width: "70px", textAlign: "right"}}>
+          x {  (Math.round(selectionType.nameXOffset * 5) / 100).toFixed(2) }
         </div>
         <div className="mt1em unselectable control-medium">
           <CaretRightFill onClick={
-            () => setSelectionType(s => { return { ...s, nameDistance: s.nameDistance + 1 }})
+            () => setSelectionType(s => { return { ...s, nameXOffset: s.nameXOffset + 1 }})
           }/>
         </div>
+        <div className="mt1em ml1em unselectable control-medium">
+          <CaretLeftFill onClick={
+            () => setSelectionType(s => { return { ...s, nameYOffset: s.nameYOffset - 1 }})
+          }/>
+        </div>
+        <div className="mt1em unselectable control-medium" style={{width: "70px", textAlign: "right"}}>
+          y { (Math.round(selectionType.nameYOffset * 5) / 100).toFixed(2) }
+        </div>
+        <div className="mt1em unselectable control-medium">
+          <CaretRightFill onClick={
+            () => setSelectionType(s => { return { ...s, nameYOffset: s.nameYOffset + 1 }})
+          }/>
+        </div>
+      </div>
+      <div className={`designer-radio${ selectionType.set === "grab" ? " designer-selected" : ""}`} >
+        <input type="radio" className="mr05em"
+               name="select"
+               value="grab"
+               checked={ selectionType.set === "grab" }
+               onChange={() => setSelectionType(s =>
+                 { return { ...s, set: "grab" }}
+               )} />
+        <label className="design-label flex-fill">capture hex data</label>
       </div>
     </form>
   )

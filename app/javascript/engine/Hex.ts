@@ -36,8 +36,8 @@ export type HexData = {
     t: string,              //   text of name
     s: NameSize             //   size
     c: NameColor,           //   color
-    d: ExtendedDirection,   //   direction
-    x: number,              //   distance (1.0 = one side)
+    x: number,              //   x offset
+    y: number,              //   y offset
     a: NameAnchor           //   SVG text anchor
   } 
   offmap?: boolean,         // true if used for offmap displays
@@ -74,8 +74,8 @@ export default class Hex {
   _name?: string;
   _nameSize?: NameSize;
   _nameColor?: NameColor;
-  _nameDirection?: ExtendedDirection;
-  _nameDistance?: number;
+  _nameYOffset?: number;
+  _nameXOffset?: number;
   _nameAnchor?: NameAnchor;
 
   _offmap: boolean;
@@ -118,8 +118,8 @@ export default class Hex {
       this._name = data.n.t
       this._nameSize = data.n.s
       this._nameColor = data.n.c
-      this._nameDirection = data.n.d
-      this._nameDistance = data.n.x
+      this._nameXOffset = data.n.x
+      this._nameYOffset = data.n.y
       this._nameAnchor = data.n.a
     }
 
@@ -153,8 +153,8 @@ export default class Hex {
   get name(): string { return this._name ?? "" }
   get nameSize(): NameSize { return this._nameSize ?? "Small" }
   get nameColor(): NameColor { return this._nameColor ?? "Black" }
-  get nameDirection(): ExtendedDirection { return this._nameDirection ?? 1 }
-  get nameDistance(): number { return this._nameDistance ?? 0 }
+  get nameXOffset(): number { return this._nameXOffset ?? 0 }
+  get nameYOffset(): number { return this._nameYOffset ?? 0 }
   get nameAnchor(): NameAnchor { return this._nameAnchor ?? "start" }
 
   get mapCoord(): Coordinate { return this._mapCoord }

@@ -454,10 +454,8 @@ export function victoryLayout(hex: Hex): CircleLayout | false {
 
 export function nameLayout(hex: Hex): TextLayout | false {
   if (hex.name === "") { return false }
-  const x = hex.xOffset + hex.map.narrow * hex.nameDistance *
-    Math.cos((hex.nameDirection + 2) / 3 * Math.PI)
-  const y = hex.yOffset + hex.map.narrow * hex.nameDistance *
-    Math.sin((hex.nameDirection + 2) / 3 * Math.PI)
+  const x = hex.xOffset + hex.map.narrow * hex.nameXOffset
+  const y = hex.yOffset + hex.map.narrow * hex.nameYOffset
   return {
     value: hex.name, size: nameSize[hex.nameSize], style: {
       fill: nameColor[hex.nameColor],
