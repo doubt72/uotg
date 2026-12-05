@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+<path d="M 20 24 A 10,5 0 0,1 80,24 L 80 76 A 10,5 0 0,1 20,76 L 20 24" style="fill:#DDD;" />
+<path d="M 20 24 A 10,5 0 0,1 80,24 L 80 76 A 10,5 0 0,1 20,76 L 20 24" style="fill:rgba(0,0,0,0);stroke-width:5;stroke:#000;" />
+<path d="M 80 24 A 10,5 0 0,1 20,24" style="fill:rgba(0,0,0,0);stroke-width:5;stroke:#000;" />
+<path d="M 80 42 A 10,5 0 0,1 20,42" style="fill:rgba(0,0,0,0);stroke-width:5;stroke:#000;" />
+<path d="M 80 58 A 10,5 0 0,1 20,58" style="fill:rgba(0,0,0,0);stroke-width:5;stroke:#000;" />
+</svg>

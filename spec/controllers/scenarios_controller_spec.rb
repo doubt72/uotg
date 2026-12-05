@@ -327,6 +327,18 @@ RSpec.describe Api::V1::ScenariosController do
     end
   end
 
+  describe "test_units" do
+    it "returns units" do
+      get :test_units
+
+      expect(response.status).to be == 200
+      body = JSON.parse(response.body)
+      expect(body["ussr_initiative"]["i"]).to be == "ussr"
+      expect(body["turn_blue_red"]["v"]).to be == "blue"
+      expect(body["turn_blue_red"]["v2"]).to be == "red"
+    end
+  end
+
   describe "random" do
     it "gets a random scenario" do
       get :random, params: { status: "p*" }

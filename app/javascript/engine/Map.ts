@@ -2,7 +2,7 @@ import Game from "./Game";
 import { BaseTerrainType, Coordinate, MapDirection } from "../utilities/commonTypes";
 import Hex, { HexData } from "./Hex";
 import Counter from "./Counter";
-import { yMapOffset } from "../utilities/graphics";
+import { aridColor, desertColor, grassColor, mudColor, snowColor, yMapOffset } from "../utilities/graphics";
 import { neightborCoordinate } from "../utilities/utilities";
 import Unit from "./Unit";
 import Marker from "./Marker";
@@ -145,11 +145,11 @@ export default class Map {
 
   get baseTerrainColor(): string {
     return {
-      Grass: "#D0EED0",
-      Arid: "#E7E7CF",
-      Desert: "#EEB",
-      Snow: "#EEE",
-      Mud: "#DFD7C7",
+      Grass: grassColor(),
+      Arid: aridColor(),
+      Desert: desertColor(),
+      Snow: snowColor(),
+      Mud: mudColor(),
     }[this._baseTerrain]
   }
 

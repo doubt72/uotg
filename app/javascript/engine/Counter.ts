@@ -45,6 +45,8 @@ export default class Counter {
 
   get marker(): Marker { return this._target as Marker }
 
+  get target(): Unit | Marker { return this._target }
+
   get stackingIndex(): number { return this._stackingIndex }
 
   get hideShadow(): boolean { return this._hideShadow }

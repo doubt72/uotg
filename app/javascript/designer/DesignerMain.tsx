@@ -115,15 +115,15 @@ export type UnitSelectionType = {
   parentFormation: string,
   quality: number,
   armored: boolean,
-  firepower: number,
+  attack: number,
   shock: number,
   range: number,
-  rangedFirepower: number,
+  rangedAttack: number,
   movement: number,
   transportMovement: number,
   command: number,
   commandRange: number,
-  aaFirepower: number,
+  aaStrength: number,
   aaRange: number,
   engineer: boolean,
   antitank: boolean,
@@ -160,9 +160,9 @@ export default function DesignerMain() {
   })
   const [unitSelection, setUnitSelection] = useState<UnitSelectionType>({
     action: "add", player: 1, size: "Battalion", icon: "", name: "", smallName: 0, formation: "",
-    parentFormation: "", quality: 5, armored: false, firepower: 5, shock: 0, range: 0,
-    rangedFirepower: 2, movement: 5, transportMovement: 10, command: 0, commandRange: 5,
-    aaFirepower: 0, aaRange: 3, engineer: false, antitank: false, recon: false, supply: false,
+    parentFormation: "", quality: 5, armored: false, attack: 5, shock: 0, range: 0,
+    rangedAttack: 2, movement: 5, transportMovement: 10, command: 0, commandRange: 5,
+    aaStrength: 0, aaRange: 3, engineer: false, antitank: false, recon: false, supply: false,
     supplyRange: 10,
   })
   const [selectionHex, setSelectionHex] = useState<{ loc: Coordinate, n: number }>({

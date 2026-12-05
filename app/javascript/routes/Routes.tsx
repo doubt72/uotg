@@ -16,7 +16,6 @@ import DeleteAccount from '../components/user/DeleteAccount';
 import Announcements from "../components/Announcements";
 import Contact from "../components/Contact";
 // import NewGame from "../components/game/NewGame";
-// import DebugUnits from "../debug/DebugUnits";
 // import DebugMap from "../debug/DebugMap";
 // import GameDisplayPage from "../components/game/GameDisplayPage";
 // import DebugMarkers from "../debug/DebugMarkers";
@@ -28,6 +27,7 @@ import Contact from "../components/Contact";
 // import DebugUnitsPromo from "../debug/DebugUnitsPromo";
 // import GameReplayDisplay from "../components/game/GameReplayDisplay";
 import DebugIndex from "../debug/DebugIndex";
+import DebugUnits from "../debug/DebugUnits";
 
 import AdminIndex from "../admin/AdminIndex";
 import AdminGameStats from "../admin/AdminGameStats";
@@ -71,25 +71,10 @@ export default function Routes() {
         { path: "/designer", element: <DesignerMain /> },
 
         { path: "/debug/", element: <DebugIndex /> },
-        // { path: "/debug/markers", element: <DebugMarkers /> },
-        // { path: "/debug/markers/:nation", element: <DebugUnits /> },
-        // { path: "/debug/units/", element: <DebugUnits /> },
-        // { path: "/debug/units/:nation", element: <DebugUnits suppressMarkers={true} /> },
-        // { path: "/debug/units/promo", element: <DebugUnitsPromo /> },
-        // { path: "/debug/units/type", element: <DebugUnitsByType /> },
-        // { path: "/debug/units/type/:type", element: <DebugUnitsByType /> },
-        // { path: "/debug/units/ability/:ability", element: <DebugUnitsByType /> },
-        // { path: "/debug/units/year", element: <DebugUnitsByYear /> },
-        // { path: "/debug/units/year/:nation", element: <DebugUnitsByYear /> },
+        { path: "/debug/units/", element: <DebugUnits /> },
         // { path: "/debug/map/:id", element: <DebugMap /> },
-        // { path: "/debug/stats/units", element: <DebugUnitStats proto={false} /> },
-        // { path: "/debug/stats/units-p", element: <DebugUnitStats proto={true} /> },
-        // { path: "/debug/stats/units/:nation", element: <DebugUnitStats proto={false} /> },
-        // { path: "/debug/stats/units-p/:nation", element: <DebugUnitStats proto={true} /> },
         // { path: "/debug/stats/scenarios", element: <DebugScenarioStats proto={false} /> },
         // { path: "/debug/stats/scenarios-p", element: <DebugScenarioStats proto={true} /> },
-        // { path: "/debug/stats/scenarios/:nation", element: <DebugScenarioStats proto={false} /> },
-        // { path: "/debug/stats/scenarios-p/:nation", element: <DebugScenarioStats proto={true}/> },
 
         { path: "/admin/", element: <AdminIndex /> },
         { path: "/admin/users", element: <AdminUsers /> },

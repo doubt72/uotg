@@ -1,4 +1,5 @@
 import Map from "../engine/Map"
+import Marker from "../engine/Marker";
 import { Coordinate } from "./commonTypes"
 
 export type SVGPathArray = (string | number)[]
@@ -9,6 +10,7 @@ export type SVGStyle = {
   strokeLinecap?: string;
   strokeLinejoin?: string;
   strokeDasharray?: number[];
+  fontFamily?: string;
 }
 
 export type PathLayout = {
@@ -39,81 +41,85 @@ export type ActionButtonLayout = {
   size: number, tX: number, tY: number, action: string,
 }
 
+export type CounterLayout = {
+  name?: string, value?: number | string, x: number, y: number, size: number,
+  style?: SVGStyle, tStyle?: SVGStyle, path?: string, icon?: string,
+}
+
+export type MarkerLayout = {
+  path?: string, style?: SVGStyle, text: TextLayout,
+}
 
 export function factionColorLookup(key: string): string {
-  if (colorblind()) return {
-    ussr: "#BBF",
-    ger: "#E0D044",
-    // usa: "#BBF", uk: "#BBF", fra: "#BBF", frf: "#BBF", chi: "#BBF", alm: "#BBF",
-    // ita: "#E0D044", jap: "#E0D044", fin: "#E0D044", axm: "#E0D044", vcf: "#BBF",
-    // none: "white", fort: "white",
-    // sa: "#BBF", can: "#BBF", aus: "#BBF", nz: "#BBF", ind: "#BBF", bra: "#BBF",
-    // pol: "#BBF", bel: "#BBF", dut: "#BBF", nor: "#BBF", yug: "#BBF", gre: "#BBF",
-    // bul: "#E0D044", hun: "#E0D044", rom: "#E0D044", slv: "#E0D044", cro: "#E0D044",
-    // rsp: "#BBF", eth: "#BBF", bol: "#BBF", kuo: "#BBF",
-    // nsp: "#E0D044", chc: "#E0D044",  pva: "#E0D044", chb: "#E0D044", chg: "#E0D044", par: "#E0D044",
-    // sk: "#BBF", un: "#BBF", doi: "#BBF", isr: "#BBF",
-    // com: "#E0D044", nk: "#E0D044", pak: "#E0D044", vie: "#E0D044",
-    // arl: "#E0D044", syr: "#E0D044", egy: "#E0D044", jor: "#E0D044",
-    // cze: "#BBF",
-    red: "#E0D044", blue: "#BBF",
-  }[key] ?? "#777"
+  if (colorblind()) {
+    return {
+      ussr: "#BBF", usa: "#BBF", uk: "#BBF", fra: "#BBF", pol: "#BBF", chi: "#BBF",
+      ger: "#DD4", ita: "#DD4", jap: "#DD4", fin: "#DD4",
+      un: "#BBF", nato: "#BBF",
+      nk: "#DD4", chc: "#DD4", wp: "#DD4",
+      red: "#DD4", blue: "#BBF",
+    }[key] ?? "#777"
+  }
   return {
-    ussr: "#DA7",
-    ger: "#BBB",
-    // usa: "#BC7", uk: "#DC9", fra: "#BBF", frf: "#BBF", chi: "#ECF", alm: "#FA9",
-    // ita: "#9DC", jap: "#E0D044", fin: "#DDD", axm: "#8CD", vcf: "#BBF",
+    ussr: "#DA7", usa: "#BC7", uk: "#DC9", fra: "#BBF", pol: "#F99", chi: "#BBF",
+    ger: "#BBB", ita: "#9DC", jap: "#DD4", fin: "#BBF",
+    un: "#009EDB", nato: "#004990",
+    nk: "#ED1C27", chc: "#D00", wp: "#B00",
+    red: "#B00", blue: "#00B",
+    // frf: "#BBF",, alm: "#FA9",
+    // axm: "#8CD", vcf: "#BBF",
     // none: "white", fort: "white",
     // sa: "#DC9", can: "#DC9", aus: "#DC9", nz: "#DC9", ind: "#DC9", bra: "#BC7",
-    // pol: "#FA9", bel: "#FA9", dut: "#FA9", nor: "#FA9", yug: "#FA9", gre: "#FA9",
+    // bel: "#FA9", dut: "#FA9", nor: "#FA9", yug: "#FA9", gre: "#FA9",
     // bul: "#8CD", hun: "#8CD", rom: "#8CD", slv: "#8CD", cro: "#8CD",
     // rsp: "#DAD", eth: "#FA9", bol: "#FA9", kuo: "#ECF",
-    // nsp: "#FC5", chc: "#F9A", pva: "#F9A", chb: "#8CD", chg: "#8CD", par: "#8CD",
-    // sk: "#ACF", un: "#ACF", doi: "#FC9", isr: "#CCE",
-    // com: "#F9A", nk: "#F9A", pak: "#9DB", vie: "#F9A",
+    // nsp: "#FC5", chc: "#F9A", chb: "#8CD", chg: "#8CD", par: "#8CD",
+    // doi: "#FC9", isr: "#CCE",
+    // com: "#F9A", pak: "#9DB", vie: "#F9A",
     // arl: "#9DB", syr: "#9DB", jor: "#9DB", egy: "#9DB",
 
     // cze: "#FA9",
-    red: "#F9A", blue: "#ACF",
   }[key] ?? "#777"
 }
 
-export function factionControlLookup(key: string): string {
-  if (colorblind()) return {
-    ussr: "#BBF",
-    ger: "#E0D044",
-    // usa: "#BBF", uk: "#BBF", fra: "#BBF", frf: "#BBF", chi: "#BBF", alm: "#BBF",
-    // ita: "#E0D044", jap: "#E0D044", fin: "#E0D044", axm: "#E0D044", vcf: "#BBF",
-    // none: "white", fort: "white",
-    // sa: "#BBF", can: "#BBF", aus: "#BBF", nz: "#BBF", ind: "#BBF", bra: "#BBF",
-    // pol: "#BBF", bel: "#BBF", dut: "#BBF", nor: "#BBF", yug: "#BBF", gre: "#BBF",
-    // bul: "#E0D044", hun: "#E0D044", rom: "#E0D044", slv: "#E0D044", cro: "#E0D044",
-    // rsp: "#BBF", eth: "#BBF", bol: "#BBF", kuo: "#BBF",
-    // nsp: "#E0D044", chc: "#E0D044", pva: "#E0D044", chb: "#E0D044", chg: "#E0D044", par: "#E0D044",
-    // sk: "#BBF", un: "#BBF", doi: "#BBF", isr: "#BBF",
-    // com: "#E0D044", nk: "#E0D044", pak: "#E0D044", vie: "#E0D044",
-    // arl: "#E0D044", syr: "#E0D044", egy: "#E0D044", jor: "#E0D044",
-
-    // cze: "#BBF",
-    red: "#E0D044", blue: "#BBF",
-  }[key] ?? "#777"
+export function factionTextLookup(key: string): string {
+  if (colorblind()) { return "#000" }
   return {
-    ussr: "#DA7",
-    ger: "#BBB",
-    // usa: "#570", uk: "#DC9", fra: "#EEE", frf: "#FFF", chi: "#EEE", alm: "#FA9",
-    // ita: "#9DC", jap: "#FFF", fin: "#BBB", axm: "#8CD", vcf: "#FFF",
+    un: "#FFF", nato: "#FFF",
+    nk: "#FFF", chc: "#FFF", wp: "#FFF",
+    red: "#FFF", blue: "#FFF",
+  }[key] ?? "#000"
+}
+
+export function factionControlLookup(key: string): string {
+  if (colorblind()) {
+    return {
+      ussr: "#BBF", usa: "#BBF", uk: "#BBF", fra: "#BBF", pol: "#BBF", chi: "#BBF",
+      ger: "#DD4", ita: "#DD4", jap: "#DD4", fin: "#DD4",
+      un: "#BBF", nato: "#BBF",
+      nk: "#DD4", chc: "#DD4", wp: "#DD4",
+      red: "#DD4", blue: "#BBF",
+    }[key] ?? "#777"
+  }
+  return {
+    ussr: "#DA7", usa: "#570", uk: "#DC9", fra: "#EEE", pol: "#BBB", chi: "#F00",
+    ger: "#BBB", ita: "#9DC", jap: "#FFF", fin: "#77D",
+    un: "#009EDB", nato: "#004990",
+    nk: "#D00", chc: "#B00", wp: "#B00",
+    red: "#B00", blue: "#00B",
+    // frf: "#FFF", alm: "#FA9",
+    // axm: "#8CD", vcf: "#FFF",
     // none: "white", fort: "white",
     // sa: "#DC9", can: "#DC9", aus: "#DC9", nz: "#DC9", ind: "#DC9", bra: "#570",
-    // pol: "#CCC", bel: "#EEE", dut: "#EEE", nor: "#EEE", yug: "#CCC", gre: "#EEE",
+    // bel: "#EEE", dut: "#EEE", nor: "#EEE", yug: "#CCC", gre: "#EEE",
     // bul: "#BBB", hun: "#BBB", rom: "#BBB", slv: "#BBB", cro: "#BBB",
     // rsp: "#5D0080", eth: "#EEE", bol: "#EEE", kuo: "#EEE",
-    // nsp: "#FFC400", chc: "#B00", pva: "#B00", chb: "#EEE", chg: "#D00", par: "#EEE",
-    // sk: "#EEE", un: "#07B", doi: "#EEE", isr: "#FFF",
-    // com: "#EEE", nk: "#D00", pak: "#EEE", vie: "#EEE",
+    // nsp: "#FFC400", chc: "#B00", chb: "#EEE", chg: "#D00", par: "#EEE",
+    // doi: "#EEE", isr: "#FFF",
+    // com: "#EEE", pak: "#EEE", vie: "#EEE",
     // arl: "#EEE", syr: "#EEE", jor: "#EEE", egy: "#EEE",
 
     // cze: "#EEE",
-    red: "#BBB", blue: "#BBB",
   }[key] ?? "#777"
 }
 
@@ -126,7 +132,9 @@ export function colorBaseLookup(key: string): string {
   return {
     primary: "#40476D", secondary: "#D5C7BC", alert: "#BA3B46", highlight: "#1EA896",
 
-    counterRed: "#E00",
+    counterRed: "#E00", counterRedText: "#B00", counterYellow: "#FF7",
+  
+    grass: "#D0EED0", arid: "#E7E7CF", desert: "#EEB", snow: "#EEE", mud: "#DFD7C7",
 
     selectColor: "#E00", selectTargetColor: "#E70", selectSupportColor: "#0A0", selectLastColor: "#55E",
 
@@ -136,7 +144,7 @@ export function colorBaseLookup(key: string): string {
 
 export function colorLookup(key: string): string {
   const rc = {
-    counterRed: "#A0A",
+    counterRed: "#A0A", counterRedText: "#909", counterYellow: "#EE0",
 
     selectColor: "#E00", selectTargetColor: "#E0E", selectSupportColor: "#55E", selectLastColor: "#55E",
 
@@ -150,7 +158,15 @@ export function secondaryColor(): string { return colorLookup("secondary") }
 export function alertColor(): string { return colorLookup("alert") }
 export function highlightColor(): string { return colorLookup("highlight") }
 
+export function grassColor(): string { return colorLookup("grass") }
+export function aridColor(): string { return colorLookup("arid") }
+export function desertColor(): string { return colorLookup("desert") }
+export function mudColor(): string { return colorLookup("mud") }
+export function snowColor(): string { return colorLookup("snow") }
+
 export function counterRed(): string { return colorLookup("counterRed") }
+export function counterRedText(): string { return colorLookup("counterRed") }
+export function counterYellow(): string { return colorLookup("counterYellow") }
 
 export function failRed(): string { return colorLookup("failRed") }
 export function passBlue(): string { return colorLookup("passBlue") }
@@ -167,6 +183,31 @@ export const yellowHexColor = "rgba(255,255,0,0.15)"
 export const redHexColor = "rgba(255,0,0,0.15)"
 
 export const clearColor = "rgba(0,0,0,0)"
+
+export function weatherBackgrounds(marker: Marker, map?: Map): {
+  sky: string, skyText: string, ground: string, groundText: string
+} {
+  const skyColor: { [index: string]: string } = {
+    Clear: "#CCF", Rain: "#00B", Snow: "#DDD",
+  }
+  const skyTextColor: { [index: string]: string } = {
+    Clear: "#000", Rain: "#FFF", Snow: "#000",
+  }
+  let ground: string = marker.value2 as string
+  if (marker.value2 === "Dry") {
+    ground = map?.baseTerrain ?? "Grass"
+  }
+  const groundColor: { [index: string]: string } = {
+    Grass: "#8A8", Arid: "#CB9", Desert: "#CC8", Snow: "#DDD", Mud: "#975",
+  }
+  const groundTextColor: { [index: string]: string } = {
+    Grass: "#FFF", Arid: "#FFF", Desert: "#000", Snow: "#000",  Mud: "#FFF",
+  }
+  return {
+    sky: skyColor[marker.value as string], skyText: skyTextColor[marker.value as string],
+    ground: groundColor[ground], groundText: groundTextColor[ground]
+  }
+}
 
 export function iconSymbols(key: string): string {
   return {

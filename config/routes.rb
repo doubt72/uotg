@@ -38,9 +38,7 @@ Rails.application.routes.draw do
       end
       resources :scenarios, only: %i[index show] do
         collection do
-          get "allied_factions"
-          get "axis_factions"
-          get "all_units"
+          get "test_units"
           get "random"
         end
         member do

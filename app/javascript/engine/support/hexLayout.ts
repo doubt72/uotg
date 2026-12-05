@@ -441,11 +441,11 @@ export function cityStyle(hex: Hex): SVGStyle {
 
 export function victoryLayout(hex: Hex): CircleLayout | false {
   if (!hex.vp) { return false }
-  const x = hex.map.rotated ? hex.xCorner(6, 20) : hex.xCorner(5, 20)
-  const y = hex.map.rotated ? hex.yCorner(6, 20) : hex.yCorner(5, 20)
+  const x = hex.map.rotated ? hex.xCorner(6, 17.5) : hex.xCorner(5, 17.5)
+  const y = hex.map.rotated ? hex.yCorner(6, 17.5) : hex.yCorner(5, 17.5)
   return {
     x: x, y: y, r: 12, style: {
-      fill: `url(#nation-${
+      fill: `url(#faction-${
         hex.vp === 1 ? hex.map.scenario.playerOne : hex.map.scenario.playerTwo
       })`, strokeWidth: 1, stroke: "#000"
     },
@@ -458,7 +458,7 @@ export function nameLayout(hex: Hex): TextLayout | false {
   const y = hex.yOffset + hex.map.narrow * hex.nameYOffset
   return {
     value: hex.name, size: nameSize[hex.nameSize], style: {
-      fill: nameColor[hex.nameColor],
+      fill: nameColor[hex.nameColor], fontFamily: "\"Crimson Pro\", serif",
     }, anchor: hex.nameAnchor, x, y,
   }
 }
@@ -467,6 +467,7 @@ export function nameOutlineStyle(hex: Hex): SVGStyle {
   return {
     fill: "none", stroke: elevationStyles(hex)[hex.elevation || 0]["fill"],
     strokeWidth: 4, strokeLinecap: "butt", strokeLinejoin: "miter",
+    fontFamily: "\"Crimson Pro\", serif",
   }
 }
 

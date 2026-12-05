@@ -34,7 +34,7 @@ export default function MapHexPatterns({ map, rotated }: MapHexPatternProps) {
   }
 
   const nationalControlPattern = (nation: string) => {
-    const key = `nation-${nation}`
+    const key = `faction-${nation}`
     return (
       <pattern key={key} id={key} x="0" y="0" patternUnits="objectBoundingBox"
                width={1} height={1} viewBox="0 0 100 100">
@@ -45,8 +45,10 @@ export default function MapHexPatterns({ map, rotated }: MapHexPatternProps) {
   }
 
   const nations = [
-    "ussr",
-    "ger",
+    "ussr", "usa", "uk", "fra", "pol", "chi",
+    "ger", "ita", "jap", "fin",
+    "un", "nato",
+    "nk", "chc", "wp",
     "blue", "red",
   ]
 

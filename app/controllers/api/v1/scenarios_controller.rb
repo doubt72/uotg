@@ -25,6 +25,10 @@ module Api
         ), status: :ok
       end
 
+      def test_units
+        render json: Utility::Scenario::Units.lookup_data, status: :ok
+      end
+
       def stats
         render json: Utility::Scenario.stats(params[:id]), status: :ok
       end

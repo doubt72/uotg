@@ -9,15 +9,20 @@ export function counterPath(counter: Counter, xOffset: number = 0, yOffset: numb
 }
 
 export function counterColor(counter: Counter): string {
-  return factionColorLookup(counter.unit.faction)
+  if (counter.hasMarker) {
+    const marker = counter.marker
+    if (counter.marker.type === "Initiative") {
+      return factionColorLookup(marker.value as string)
+    } else if ("Turn" === marker.type) {
+      return "#DFDFDF"
+    }
+  }
+  if (counter.hasUnit) { return factionColorLookup(counter.unit.faction) }
+  return "#FFF"
 }
 
 export function counterStyle(counter: Counter): SVGStyle {
-  const color = counterColor(counter)
-  if (counter.hasMarker && counter.marker.type === "Turn") {
-    return { fill: "#DFDFDF" }
-  }
-  return { fill: color }
+  return { fill: counterColor(counter) }
 }
 
 export function counterOutlineStyle(counter: Counter, smoke: boolean = false): SVGStyle {
