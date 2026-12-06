@@ -106,14 +106,14 @@ export function moveLayout(counter: Counter): CounterLayout | false {
   let value = `${unit.movement}`
   const path = circlePath(new Coordinate(loc.x - 14.5, loc.y - 1), 2.5)
   if (unit.movement == 0) {
-    value = unit.airMobileMovement ? `${unit.airMobileMovement}` : "-"
+    value = unit.airmobileMovement ? `${unit.airmobileMovement}` : "-"
   }
   if (unit.organicTransport) {
     value += "*"
   } else if (unit.transportMovement) {
     value += "+"
   }
-  if (unit.airMobileMovement) {
+  if (unit.airmobileMovement) {
     color = counterColor
     fillColor = color
   }
@@ -133,9 +133,9 @@ export function extraMoveLayout(counter: Counter): CounterLayout | false {
   let textColor = clearColor
   let value = 0
   const path = circlePath(new Coordinate(loc.x - 20.5, loc.y), 2)
-  if (unit.organicTransport && unit.airMobileMovement) {
+  if (unit.organicTransport && unit.airmobileMovement) {
     textColor = counterColor
-    value = unit.airMobileMovement
+    value = unit.airmobileMovement
   }
   return {
     x: loc.x, y: loc.y + 5.1, size: 10, value: replaceZero(value), path,
@@ -212,8 +212,8 @@ export function powerLayout(counter: Counter): CounterLayout | false {
       fillColor = color
     }
   }
-  if (unit.airDefenseStrength > 0) {
-    range = unit.airDefenseStrength
+  if (unit.airDefenseAttack > 0) {
+    range = unit.airDefenseAttack
     path = circlePath(new Coordinate(loc.x - 8, loc.y), 2)
     color = counterColor
     textColor = color

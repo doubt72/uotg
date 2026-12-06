@@ -20,6 +20,7 @@ import {
 import { MapData } from "../engine/Map";
 import { hexPath, roundedRectangle } from "../utilities/graphics";
 import MapHexLabel from "../components/game/map/MapHexLabel";
+import { UnitIconType } from "../components/utilities/icons";
 
 export function defaultScenario(): ScenarioData {
   return structuredClone({
@@ -107,29 +108,44 @@ export type MapSelectionType = {
 export type UnitSelectionType = {
   action: "add"|  "delete" | "copy" | "update",
   player: Player,
-  size: UnitSize,
-  icon: string,
+
   name: string,
   smallName: number,
+  icon: UnitIconType,
+  size: UnitSize,
+
   formation: string,
   parentFormation: string,
-  quality: number,
+  topFormation: string,
+
+  strength: number,
   armored: boolean,
+  aircraft: boolean,
+
   attack: number,
   shock: number,
+
+  movement: number,
+  transportMovement: boolean,
+  airmobileMovement: number,
+  organicTransport: boolean,
+
   range: number,
   rangedAttack: number,
-  movement: number,
-  transportMovement: number,
+
+  aaAttack: number,
+  aaRange: number,
+
+  supply: boolean,
+  supplyRange: number,
+  airSupply: number,
+
   command: number,
   commandRange: number,
-  aaStrength: number,
-  aaRange: number,
+
   engineer: boolean,
   antitank: boolean,
   recon: boolean,
-  supply: boolean,
-  supplyRange: number,
 }
 
 export default function DesignerMain() {
@@ -159,11 +175,12 @@ export default function DesignerMain() {
     nameAnchor: "middle", xSize: 19, ySize: 14,
   })
   const [unitSelection, setUnitSelection] = useState<UnitSelectionType>({
-    action: "add", player: 1, size: "Battalion", icon: "", name: "", smallName: 0, formation: "",
-    parentFormation: "", quality: 5, armored: false, attack: 5, shock: 0, range: 0,
-    rangedAttack: 2, movement: 5, transportMovement: 10, command: 0, commandRange: 5,
-    aaStrength: 0, aaRange: 3, engineer: false, antitank: false, recon: false, supply: false,
-    supplyRange: 10,
+    action: "add", player: 1, name: "", smallName: 0, icon: "Infantry", size: "Battalion",
+    formation: "", parentFormation: "", topFormation: "", strength: 5, armored: false,
+    aircraft: false, attack: 5, shock: 0, movement: 4, transportMovement: true,
+    airmobileMovement: 0, organicTransport: false, range: 0, rangedAttack: 0,
+    aaRange: 0, aaAttack: 0, supply: false, supplyRange: 0, airSupply: 0,
+    command: 0, commandRange: 0, engineer: false, antitank: false, recon: false,
   })
   const [selectionHex, setSelectionHex] = useState<{ loc: Coordinate, n: number }>({
     loc: new Coordinate(0, 0), n: -1
