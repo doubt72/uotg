@@ -1,6 +1,8 @@
 Things To Do
-  - Writing primary roads over secondary roads should erase them
-  - Some sort of validation for secondary roads by themselves
+  - Map
+    - Writing primary roads over secondary roads should erase them
+    - Some sort of validation for secondary roads by themselves
+    - Curve Bridges
   - Fix vite
   - Fix errors in SCSS
   - Fix scenarios_controller_spec when there are actual scenarios
