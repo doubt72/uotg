@@ -7,7 +7,7 @@ import {
 import MapHexPatterns from "./MapHexPatterns";
 import { markerIconLayout, markerLayout, turnLayout } from "../../../engine/support/markerLayout";
 import {
-  attackLayout, capabilityLayout, extraMoveLayout, moveLayout, nameBackgroundPath, nameBackgroundStyle, nameLayout, powerLayout, rangeLayout, strengthLayout, unitIconElement
+  attackLayout, capabilityLayout, extraMoveLayout, moveLayout, nameBackgroundPath, nameBackgroundStyle, nameLayout, powerLayout, rangeLayout, strengthLayout, tempStatsLayout, unitIconElement
 } from "../../../engine/support/unitLayout";
 
 interface MapCounterProps {
@@ -87,6 +87,35 @@ export default function MapCounter({ counter, ovCallback, onClick, firingSmoke =
     if (layout) {
       return (
         <g>
+          <text x={layout.x} y={layout.y} fontSize={layout.size} textAnchor="middle"
+                style={layout.tStyle as object} fontFamily="'Google Sans Code', monospace">
+            {layout.value}
+          </text>
+        </g>
+      )
+    }
+  }
+
+  const movement = () => {
+    const layout = moveLayout(counter)
+    if (layout) {
+      return (
+        <g>
+          <path d={layout.path} style={layout.style as object} />
+          <text x={layout.x} y={layout.y} fontSize={layout.size} textAnchor="middle"
+                style={layout.tStyle as object} fontFamily="'Google Sans Code', monospace">
+            {layout.value}
+          </text>
+        </g>
+      )
+    }
+  }
+
+  const extraMove = () => {
+    const layout = extraMoveLayout(counter)
+    if (layout) {
+      return (
+        <g>
           <text x={layout.x} y={layout.y} fontSize={layout.size} textAnchor="start"
                 style={layout.tStyle as object} fontFamily="'Google Sans Code', monospace">
             {layout.value}
@@ -126,35 +155,6 @@ export default function MapCounter({ counter, ovCallback, onClick, firingSmoke =
     }
   }
 
-  const movement = () => {
-    const layout = moveLayout(counter)
-    if (layout) {
-      return (
-        <g>
-          <path d={layout.path} style={layout.style as object} />
-          <text x={layout.x} y={layout.y} fontSize={layout.size} textAnchor="end"
-                style={layout.tStyle as object} fontFamily="'Google Sans Code', monospace">
-            {layout.value}
-          </text>
-        </g>
-      )
-    }
-  }
-
-  const extraMove = () => {
-    const layout = extraMoveLayout(counter)
-    if (layout) {
-      return (
-        <g>
-          <text x={layout.x} y={layout.y} fontSize={layout.size} textAnchor="start"
-                style={layout.tStyle as object} fontFamily="'Google Sans Code', monospace">
-            {layout.value}
-          </text>
-        </g>
-      )
-    }
-  }
-
   const capability = () => {
     const layout = capabilityLayout(counter)
     if (layout) {
@@ -166,6 +166,23 @@ export default function MapCounter({ counter, ovCallback, onClick, firingSmoke =
           </text>
         </g>
       )
+    }
+  }
+
+  const tempStats = () => {
+    const layout = tempStatsLayout(counter)
+    if (layout) {
+      return layout.map((l, i) => {
+        return (
+          <g key={i} >
+            <path d={l.path} style={l.style as object} />
+            <text x={l.x} y={l.y} fontSize={l.size} textAnchor="middle"
+                  style={l.tStyle as object} fontFamily="'Google Sans Code', monospace">
+              {l.value}
+            </text>
+          </g>
+        )
+      })
     }
   }
 
@@ -257,6 +274,7 @@ export default function MapCounter({ counter, ovCallback, onClick, firingSmoke =
       {unitIcon()}
       {strength()}{attack()}{movement()}{extraMove()}
       {range()}{power()}{capability()}
+      {tempStats()}
       {marker()}{markerIcon()}{turnBadges()}
       {counterOutline}
       {overlay()}

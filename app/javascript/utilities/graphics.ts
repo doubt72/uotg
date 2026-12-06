@@ -132,7 +132,7 @@ export function colorBaseLookup(key: string): string {
   return {
     primary: "#40476D", secondary: "#D5C7BC", alert: "#BA3B46", highlight: "#1EA896",
 
-    counterRed: "#E00", counterRedText: "#B00", counterYellow: "#FF7",
+    counterRed: "#E00", counterRedText: "#B00", counterYellow: "#FF7", counterGreen: "#090",
   
     grass: "#D0EED0", arid: "#E7E7CF", desert: "#EEB", snow: "#EEE", mud: "#DFD7C7",
 
@@ -144,7 +144,7 @@ export function colorBaseLookup(key: string): string {
 
 export function colorLookup(key: string): string {
   const rc = {
-    counterRed: "#A0A", counterRedText: "#909", counterYellow: "#EE0",
+    counterRed: "#A0A", counterRedText: "#909", counterYellow: "#EE0", counterGreen: "#00A",
 
     selectColor: "#E00", selectTargetColor: "#E0E", selectSupportColor: "#55E", selectLastColor: "#55E",
 
@@ -166,6 +166,7 @@ export function snowColor(): string { return colorLookup("snow") }
 
 export function counterRed(): string { return colorLookup("counterRed") }
 export function counterRedText(): string { return colorLookup("counterRed") }
+export function counterGreen(): string { return colorLookup("counterGreen") }
 export function counterYellow(): string { return colorLookup("counterYellow") }
 
 export function failRed(): string { return colorLookup("failRed") }

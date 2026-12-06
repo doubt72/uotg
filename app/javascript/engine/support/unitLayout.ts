@@ -1,7 +1,7 @@
 import { iconSVG } from "../../components/utilities/icons"
 import { Coordinate } from "../../utilities/commonTypes"
 import {
-  circlePath, clearColor, CounterLayout, counterRed, counterRedText, hexPath, squarePath, SVGStyle
+  circlePath, clearColor, counterGreen, CounterLayout, counterRed, counterRedText, hexPath, squarePath, SVGStyle
 } from "../../utilities/graphics"
 import Counter from "../Counter"
 
@@ -76,7 +76,8 @@ export function strengthLayout(counter: Counter): CounterLayout | false {
 export function attackLayout(counter: Counter): CounterLayout | false {
   if (!counter.hasUnit) { return false }
   const unit = counter.unit
-  const loc = new Coordinate(counter.x + 17, counter.y + 65)
+  const x = unit.shock > 0 ? 5 : 0
+  const loc = new Coordinate(counter.x + x + 23, counter.y + 67)
   const color = clearColor
   const fillColor = clearColor
   const textColor = counter.unit.style.stroke as string
@@ -88,7 +89,7 @@ export function attackLayout(counter: Counter): CounterLayout | false {
     value = "-"
   }
   return {
-    x: loc.x, y: loc.y + 5.1, size: 14, value: replaceZero(value),
+    x: loc.x, y: loc.y + 5.1, size: 18, value: replaceZero(value),
     style: { fill: fillColor, strokeWidth: 1, stroke: color }, tStyle: { fill: textColor }
   }
 }
@@ -96,13 +97,14 @@ export function attackLayout(counter: Counter): CounterLayout | false {
 export function moveLayout(counter: Counter): CounterLayout | false {
   if (!counter.hasUnit) { return false }
   const unit = counter.unit
-  const loc = new Coordinate(counter.x + 63, counter.y + 65)
+  const x = unit.shock > 0 ? 5 : 0
+  const loc = new Coordinate(counter.x + x + 57, counter.y + 67)
   const counterColor = counter.unit.style.stroke as string
   let color = clearColor
   let fillColor = clearColor
   const textColor = unit.style.stroke as string
   let value = `${unit.movement}`
-  const path = circlePath(new Coordinate(loc.x - 20.5, loc.y), 2)
+  const path = circlePath(new Coordinate(loc.x - 14.5, loc.y - 1), 2.5)
   if (unit.movement == 0) {
     value = unit.airMobileMovement ? `${unit.airMobileMovement}` : "-"
   }
@@ -116,7 +118,7 @@ export function moveLayout(counter: Counter): CounterLayout | false {
     fillColor = color
   }
   return {
-    x: loc.x, y: loc.y + 5.1, size: 14, value: replaceZero(value), path,
+    x: loc.x, y: loc.y + 5.1, size: 18, value: replaceZero(value), path,
     style: { fill: fillColor, strokeWidth: 1, stroke: color }, tStyle: { fill: textColor }
   }
 }
@@ -124,7 +126,7 @@ export function moveLayout(counter: Counter): CounterLayout | false {
 export function extraMoveLayout(counter: Counter): CounterLayout | false {
   if (!counter.hasUnit) { return false }
   const unit = counter.unit
-  const loc = new Coordinate(counter.x + 64, counter.y + 58)
+  const loc = new Coordinate(counter.x + 63, counter.y + 54)
   const counterColor = unit.style.stroke as string
   const color = clearColor
   const fillColor = clearColor
@@ -136,7 +138,7 @@ export function extraMoveLayout(counter: Counter): CounterLayout | false {
     value = unit.airMobileMovement
   }
   return {
-    x: loc.x, y: loc.y + 5.1, size: 9, value: replaceZero(value), path,
+    x: loc.x, y: loc.y + 5.1, size: 10, value: replaceZero(value), path,
     style: { fill: fillColor, strokeWidth: 1, stroke: color }, tStyle: { fill: textColor }
   }
 }
@@ -276,4 +278,59 @@ export function capabilityLayout(counter: Counter): CounterLayout | false {
     x: loc.x, y: loc.y + y + 5.1, size, value: replaceZero(value), path,
     tStyle: { fill: textColor }, style: { fill: fillColor, strokeWidth: 1, stroke: color },
   }
+}
+
+export function tempStatsLayout(counter: Counter): CounterLayout[] | false {
+  if (!counter.hasUnit) { return false }
+  const rc: CounterLayout[] = []
+  const unit = counter.unit
+  const offset = 20
+  if (unit.commandBonus > 0) {
+    let y = 0
+    const loc = new Coordinate(counter.x + 11, counter.y + 23)
+    const path = circlePath(loc, 9)
+    let size = 14
+    if (unit.commandBonus > 9) {
+      size = 9
+      y = -2
+    }
+    rc.push({
+      x: loc.x, y: loc.y + 5.1, size, value: replaceZero(unit.commandBonus), path,
+      style: { fill: counterGreen(), strokeWidth: 1, stroke: "#FFF" }, tStyle: { fill: "#FFF" }
+    })
+  }
+  if (unit.spareSupply > 0) {
+    let x = 0
+    let y = 0
+    if (unit.commandBonus > 0) { x += offset }
+    const loc = new Coordinate(counter.x + 11 + x, counter.y + 23)
+    const path = circlePath(loc, 9)
+    let size = 14
+    if (unit.spareSupply > 9) {
+      size = 9
+      y = -2
+    }
+    rc.push({
+      x: loc.x, y: loc.y + y + 5.1, size, value: replaceZero(unit.spareSupply), path,
+      style: { fill: "#FFF", strokeWidth: 1, stroke: "#000" }, tStyle: { fill: "#000" }
+    })
+  }
+  if (unit.fatigue > 0) {
+    let x = 0
+    let y = 0
+    if (unit.commandBonus > 0) { x += offset }
+    if (unit.spareSupply > 0) { x += offset }
+    const loc = new Coordinate(counter.x + 11 + x, counter.y + 23)
+    const path = circlePath(loc, 9)
+    let size = 14
+    if (unit.fatigue > 9) {
+      size = 9
+      y = -2
+    }
+    rc.push({
+      x: loc.x, y: loc.y + y + 5.1, size, value: replaceZero(unit.fatigue), path,
+      style: { fill: counterRed(), strokeWidth: 1, stroke: "#FFF" }, tStyle: { fill: "#FFF" }
+    })
+  }
+  return rc
 }

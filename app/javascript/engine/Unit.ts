@@ -213,7 +213,7 @@ export default class Unit {
   get style(): SVGStyle {
     let fill = this.parentFormation === "25 Infantry" ? "#FF0" : clearColor
     fill = this.parentFormation === "1 Armored" ? "#AAA" : fill
-    if (factionTextLookup(this.faction) === "#FFF" && fill === "#FF0") { fill = "#F33" }
+    if (factionTextLookup(this.faction) === "#FFF" && fill === "#FF0") { fill = "#F44" }
     return { fill, stroke: factionTextLookup(this.faction) }
   }
 }

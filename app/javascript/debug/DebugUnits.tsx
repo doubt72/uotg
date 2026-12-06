@@ -16,9 +16,7 @@ export default function DebugUnits() {
 
   const svgContainer = (counter: Marker | Unit | undefined, key: number) => {
     if (!counter) { return <></> }
-    const fullKey = `${key}-${counter.isMarker ? "m" : "u"}-` +
-      `${counter.isMarker ? "m" : ((counter as Unit).isDisrupted ? "d" : "n")}`
-    return <CounterDisplay key={fullKey} target={counter} />
+    return <CounterDisplay key={key} target={counter} />
   }
 
   const makeUnit = (data: MarkerData | UnitData): Marker | Unit => {
@@ -39,10 +37,32 @@ export default function DebugUnits() {
     }
   }
 
+  const allUnits = () => {
+    const rc = []
+    const keys = Object.keys(markers)
+    for (let i = 0; i < keys.length; i++) {
+      const key = keys[i]
+      rc.push(svgContainer(makeUnit({ ...markers[key], id: key }), i))
+    }
+    for (let i = 0; i < keys.length; i++) {
+      const key = keys[i]
+      const data = markers[key]
+      if (data.mk) { continue }
+      const supply = i % 3
+      const bonus = i % 4 > 1 ? (i % 4) - 1 : 0
+      const fatigue = i % 5 * 3
+      const unit = makeBrokenUnit({ ...data, id: key }) as Unit
+      unit.addSpareSupply(supply)
+      unit.addCommandBonus(bonus)
+      unit.addFatigue(fatigue)
+      rc.push(svgContainer(unit, i + keys.length))
+    }
+    return rc
+  }
+
   return (
     <div className="p1em flex flex-wrap">
-      { Object.keys(markers).map((k, i) => svgContainer(makeUnit({ ...markers[k], id: k }), i)).
-          concat(Object.keys(markers).map((k, i) => svgContainer(makeBrokenUnit({ ...markers[k], id: k }), i))) }
+      { allUnits() }
     </div>
   )
 }

@@ -112,11 +112,11 @@ function mobile(unit: Unit, style: SVGStyle): React.JSX.Element | undefined {
 
 function aircraft(unit: Unit, style: SVGStyle): React.JSX.Element | undefined {
   if (unit.icon === "Fighter") {
-    return <path d="M 34 40 L 66 60 A 12 12 0 1 0 66 40 L 34 60 A 12 12 0 1 1 34 40 M 50 50 v 16"
+    return <path d="M 34 40 L 66 60 A 12 12 0 1 0 66 40 L 34 60 A 12 12 0 1 1 34 40 M 50 50 v 20"
                  style={style as object} />
   }
   if (unit.icon === "Att Helicopter") {
-    return <path d="M 20 36 L 80 64 L 80 36 L 20 64 Z M 50 50 v 16"
+    return <path d="M 20 36 L 80 64 L 80 36 L 20 64 Z M 50 50 v 20"
                  style={style as object} />
   }
 }

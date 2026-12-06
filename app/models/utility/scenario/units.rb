@@ -50,7 +50,7 @@ module Utility
             }
             lu[:"#{faction(index)}_mob"] = {
               f: faction(index), s: "Battalion", n: "1/56 Mobile", x: "56 Mobile",
-              xx: "23 Mobile", i: "Mobile", q: 6, fp: 8, mv: 5, mvt: 1, mvo: 1,
+              xx: "23 Mobile", i: "Mobile", q: 6, fp: 8, mv: 4, mvt: 1, mvo: 1,
             }
             index += 1
             lu[:"#{faction(index)}_am"] = {
@@ -113,11 +113,11 @@ module Utility
             }
             lu[:"#{faction(index)}_at"] = {
               f: faction(index), s: "Company", n: "77 Antitank", x: "225 infantry",
-              xx: "25 Infantry", i: "Antitank", q: 1, fp: 1, mv: 6, at: 1, sn: 3,
+              xx: "25 Infantry", i: "Antitank", q: 1, fp: 1, mv: 4, mvt: 1, at: 1,
             }
             lu[:"#{faction(index)}_aat"] = {
-              f: faction(index), s: "Company", n: "156 Tank Destroyer", x: "23 Armored", sh: 1,
-              xx: "1 Armored", i: "Armored Antitank", q: 1, fp: 1, mv: 6, at: 1, sn: 3,
+              f: faction(index), s: "Company", n: "156 Heavy", x: "23 Armored", sh: 1,
+              xx: "1 Armored", i: "Armored Antitank", q: 1, fp: 1, mv: 6, at: 1,
             }
           end
           lu
