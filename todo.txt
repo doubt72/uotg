@@ -1,4 +1,6 @@
 Things To Do
+  - Writing primary roads over secondary roads should erase them
+  - Some sort of validation for secondary roads by themselves
   - Fix vite
   - Fix errors in SCSS
   - Fix scenarios_controller_spec when there are actual scenarios
