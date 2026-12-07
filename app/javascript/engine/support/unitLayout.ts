@@ -282,55 +282,42 @@ export function capabilityLayout(counter: Counter): CounterLayout | false {
 
 export function tempStatsLayout(counter: Counter): CounterLayout[] | false {
   if (!counter.hasUnit) { return false }
-  const rc: CounterLayout[] = []
+  const badges: { value: number, color: string, fill: string }[] = []
   const unit = counter.unit
-  const offset = 20
   if (unit.commandBonus > 0) {
-    let y = 0
-    const loc = new Coordinate(counter.x + 11, counter.y + 23)
-    const path = circlePath(loc, 9)
-    let size = 14
-    if (unit.commandBonus > 9) {
-      size = 9
-      y = -2
-    }
-    rc.push({
-      x: loc.x, y: loc.y + 5.1, size, value: replaceZero(unit.commandBonus), path,
-      style: { fill: counterGreen(), strokeWidth: 1, stroke: "#FFF" }, tStyle: { fill: "#FFF" }
-    })
+    badges.push({ value: unit.commandBonus, color: "#FFF", fill: counterGreen() })
   }
   if (unit.spareSupply > 0) {
-    let x = 0
-    let y = 0
-    if (unit.commandBonus > 0) { x += offset }
-    const loc = new Coordinate(counter.x + 11 + x, counter.y + 23)
-    const path = circlePath(loc, 9)
-    let size = 14
-    if (unit.spareSupply > 9) {
-      size = 9
-      y = -2
-    }
-    rc.push({
-      x: loc.x, y: loc.y + y + 5.1, size, value: replaceZero(unit.spareSupply), path,
-      style: { fill: "#FFF", strokeWidth: 1, stroke: "#000" }, tStyle: { fill: "#000" }
-    })
+    badges.push({ value: unit.spareSupply, color: "#000", fill: "#FFF" })
   }
   if (unit.fatigue > 0) {
-    let x = 0
-    let y = 0
-    if (unit.commandBonus > 0) { x += offset }
-    if (unit.spareSupply > 0) { x += offset }
-    const loc = new Coordinate(counter.x + 11 + x, counter.y + 23)
-    const path = circlePath(loc, 9)
-    let size = 14
-    if (unit.fatigue > 9) {
-      size = 9
-      y = -2
-    }
-    rc.push({
-      x: loc.x, y: loc.y + y + 5.1, size, value: replaceZero(unit.fatigue), path,
-      style: { fill: counterRed(), strokeWidth: 1, stroke: "#FFF" }, tStyle: { fill: "#FFF" }
-    })
+    badges.push({ value: unit.fatigue, color: "#FFF", fill: counterRed() })
   }
-  return rc
+  if (badges.length === 0) { return false }
+  return badges.map((b, i) => {
+    let x = 40
+    let y = 40
+    let width = 24
+    let size = 42
+    if (badges.length === 2) {
+      size = 28
+      width = 16
+      x = x - width
+    }
+    let loc = new Coordinate(x + i * (width+1)*2 - 1, y)
+    if (badges.length === 3) {
+      size = 28
+      width = 16
+      x = -Math.sin(2*i/3 * Math.PI) * (width/Math.sin(2/3 * Math.PI)+1) + 40
+      y = -Math.cos(2*i/3 * Math.PI) * (width/Math.sin(2/3 * Math.PI)+1) + 40
+      loc = new Coordinate(x, y)
+    }
+    if (b.value > 9) { size = size / 14 * 9 }
+    const path = circlePath(loc, width)
+    return {
+      x: loc.x, y: loc.y + size/14*5.1, size, value: replaceZero(b.value), path,
+      style: { fill: b.fill, strokeWidth:4/(badges.length + 1), stroke: b.color},
+      tStyle: { fill: b.color }
+    }
+  })
 }

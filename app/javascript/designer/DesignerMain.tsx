@@ -27,7 +27,9 @@ export function defaultScenario(): ScenarioData {
     id: "000", name: "blank scenario", status: "p", version: "0.1",
     player_one: "ussr", player_two: "ger", metadata: {
       author: "nobody", date: [1900, 1, 1], location: "nowhere", turns: 5,
-      first_action: 1, allied_units: { 0: [] }, axis_units: { 0: [] },
+      first_action: 1, units: [{ 0: [] }, {  0: [] }],
+      transport: [{ pool: 0, range: 10 }, { pool: 0, range: 10 }],
+      player_one_formations: [], player_two_formations: [],
       description: ["no description yet"], map_data: {
         layout: [19, 14], base_terrain: "Grass",
         hexes: [...Array(14)].map(() => [...Array(19)].map(() => { return { t: "Open" } })),

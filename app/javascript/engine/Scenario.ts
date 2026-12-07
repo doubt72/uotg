@@ -5,25 +5,39 @@ import Map, { MapData } from "./Map";
 import Unit, { UnitData } from "./Unit";
 
 type ScenarioBaseData = {
-  id: string;
-  name: string;
-  status: string;
-  version: string;
-  player_one: string;
-  player_two: string;
+  id: string,
+  name: string,
+  status: string,
+  version: string,
+  player_one: string,
+  player_two: string,
+}
+
+export type FormationInfoType = {
+  name: string,
+  color: string,
+  parent?: FormationInfoType,
+  children: FormationInfoType[],
+}
+
+export type TransportPoolType = {
+  pool: number,
+  range: number,
 }
 
 export type ScenarioData = ScenarioBaseData & {
   metadata: {
-    author: string;
-    description: string[];
-    date: [number, number, number];
-    location: string;
-    turns: number;
-    first_action: Player;
-    allied_units: { [index: number]: Unit[] };
-    axis_units: { [index: number]: Unit[] };
-    map_data: MapData;
+    author: string,
+    description: string[],
+    date: [number, number, number],
+    location: string,
+    turns: number,
+    first_action: Player,
+    units: { [index: number]: Unit[] }[],
+    transport: TransportPoolType[],
+    player_one_formations: FormationInfoType[],
+    player_two_formations: FormationInfoType[],
+    map_data: MapData,
   }
 }
 
@@ -39,15 +53,26 @@ export default class Scenario {
   code: string;
   name: string;
   author: string;
+
   status: string;
   version: string;
+
   playerOne: string;
   playerTwo: string;
+
   date: [number, number, number];
   location: string;
   description: string[];
+
   turns: number;
   firstAction: Player;
+
+  playerOneTransport: TransportPoolType;
+  playerTwoTransport: TransportPoolType;
+
+  playerOneFormations: FormationInfoType[];
+  playerTwoFormations: FormationInfoType[];
+
   map: Map;
 
   constructor(data: ScenarioData, game?: Game) {
@@ -56,6 +81,7 @@ export default class Scenario {
     this.code = data.id
     this.name = data.name
     this.author = data.metadata.author
+
     this.status = data.status ?? "p"
     this.version = data.version
 
@@ -68,6 +94,13 @@ export default class Scenario {
 
     this.turns = data.metadata.turns
     this.firstAction = data.metadata.first_action
+
+    this.playerOneTransport = data.metadata.transport[0] ?? { pool: 0, range: 0 }
+    this.playerTwoTransport = data.metadata.transport[1] ?? { pool: 0, range: 0 }
+
+    this.playerOneFormations = data.metadata.player_one_formations ?? []
+    this.playerTwoFormations = data.metadata.player_two_formations ?? []
+
     if (game) {
       game._initiative = 0
     }
