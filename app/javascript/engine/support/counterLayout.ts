@@ -34,13 +34,13 @@ export function counterOutlineStyle(counter: Counter, smoke: boolean = false): S
     return { fill: color, stroke: "black", strokeWidth: 1.5 }
   }
   if (counter.unit.selected) {
-    return { fill: color, stroke: smoke ? "white" : selectColor(), strokeWidth: 4 }
+    return { fill: color, stroke: smoke ? "white" : selectColor(), strokeWidth: 5 }
   } else if (counter.unit.selectedTarget) {
-    return { fill: color, stroke: selectTargetColor(), strokeWidth: 4 }
+    return { fill: color, stroke: selectTargetColor(), strokeWidth: 5 }
   } else if (counter.unit.selectedSupport) {
-    return { fill: color, stroke: selectSupportColor(), strokeWidth: 4 }
+    return { fill: color, stroke: selectSupportColor(), strokeWidth: 5 }
   } else if (counter.unit.selectedLast) {
-    return { fill: color, stroke: selectLastColor(), strokeWidth: 4 }
+    return { fill: color, stroke: selectLastColor(), strokeWidth: 5 }
   } else {
     return { fill: color, stroke: "black", strokeWidth: 1.5 }
   }

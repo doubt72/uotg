@@ -51,15 +51,6 @@ export type MarkerLayout = {
 }
 
 export function factionColorLookup(key: string): string {
-  if (colorblind()) {
-    return {
-      ussr: "#BBF", usa: "#BBF", uk: "#BBF", fra: "#BBF", pol: "#BBF", chi: "#BBF",
-      ger: "#DD4", ita: "#DD4", jap: "#DD4", fin: "#DD4",
-      un: "#BBF", nato: "#BBF",
-      nk: "#DD4", chc: "#DD4", wp: "#DD4",
-      red: "#DD4", blue: "#BBF",
-    }[key] ?? "#777"
-  }
   return {
     ussr: "#DA7", usa: "#BC7", uk: "#DC9", fra: "#BBF", pol: "#F99", chi: "#BBF",
     ger: "#BBB", ita: "#9DC", jap: "#DD4", fin: "#BBF",
@@ -83,7 +74,6 @@ export function factionColorLookup(key: string): string {
 }
 
 export function factionTextLookup(key: string): string {
-  if (colorblind()) { return "#000" }
   return {
     un: "#FFF", nato: "#FFF",
     nk: "#FFF", chc: "#FFF", wp: "#FFF",
@@ -99,6 +89,7 @@ export function factionControlLookup(key: string): string {
       un: "#BBF", nato: "#BBF",
       nk: "#DD4", chc: "#DD4", wp: "#DD4",
       red: "#DD4", blue: "#BBF",
+      player_one: "#BBF", player_two: "#DD4",
     }[key] ?? "#777"
   }
   return {
@@ -107,19 +98,6 @@ export function factionControlLookup(key: string): string {
     un: "#009EDB", nato: "#004990",
     nk: "#D00", chc: "#B00", wp: "#B00",
     red: "#B00", blue: "#00B",
-    // frf: "#FFF", alm: "#FA9",
-    // axm: "#8CD", vcf: "#FFF",
-    // none: "white", fort: "white",
-    // sa: "#DC9", can: "#DC9", aus: "#DC9", nz: "#DC9", ind: "#DC9", bra: "#570",
-    // bel: "#EEE", dut: "#EEE", nor: "#EEE", yug: "#CCC", gre: "#EEE",
-    // bul: "#BBB", hun: "#BBB", rom: "#BBB", slv: "#BBB", cro: "#BBB",
-    // rsp: "#5D0080", eth: "#EEE", bol: "#EEE", kuo: "#EEE",
-    // nsp: "#FFC400", chc: "#B00", chb: "#EEE", chg: "#D00", par: "#EEE",
-    // doi: "#EEE", isr: "#FFF",
-    // com: "#EEE", pak: "#EEE", vie: "#EEE",
-    // arl: "#EEE", syr: "#EEE", jor: "#EEE", egy: "#EEE",
-
-    // cze: "#EEE",
   }[key] ?? "#777"
 }
 
@@ -136,7 +114,7 @@ export function colorBaseLookup(key: string): string {
   
     grass: "#D0EED0", arid: "#E7E7CF", desert: "#EEB", snow: "#EEE", mud: "#DFD7C7",
 
-    selectColor: "#E00", selectTargetColor: "#E70", selectSupportColor: "#0A0", selectLastColor: "#55E",
+    selectColor: "#F00", selectTargetColor: "#FF0", selectSupportColor: "#0C0", selectLastColor: "#55F",
 
     failRed: "#A00", passBlue: "#00A", passGreen: "#070",
   }[key] ?? "#777"
@@ -146,7 +124,7 @@ export function colorLookup(key: string): string {
   const rc = {
     counterRed: "#A0A", counterRedText: "#909", counterYellow: "#EE0", counterGreen: "#00A",
 
-    selectColor: "#E00", selectTargetColor: "#E0E", selectSupportColor: "#55E", selectLastColor: "#55E",
+    selectColor: "#F00", selectTargetColor: "#F0F", selectSupportColor: "#55F", selectLastColor: "#55F",
 
     failRed: "#E00", passBlue: "#00A", passGreen: "#A0A",
   }[key]

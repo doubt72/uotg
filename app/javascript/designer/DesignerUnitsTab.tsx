@@ -6,6 +6,7 @@ import Scenario from "../engine/Scenario";
 import { CaretLeftFill, CaretRightFill } from "react-bootstrap-icons";
 import { UnitIconType } from "../components/utilities/icons";
 import { Player, UnitSize } from "../utilities/commonTypes";
+import { UnitDeploy } from "../engine/Map";
 
 function scenarioFormations(scenario: Scenario, player: Player): string[] {
   const rc: string[] = []
@@ -546,7 +547,7 @@ export default function DesignerUnitsTab({
                       ...s, update: s.update + 1, data: {
                         id: "sample", n: "airmobile", i: "Airmobile", s: "Battalion",
                         f: unitSelection.player === 1 ? scenario.playerOne : scenario.playerTwo,
-                        x: s.data.x, q: 7, fp: 7, mv: 4, mvt: 1, mvo: 1, mva: 10,
+                        x: s.data.x, q: 7, fp: 7, mv: 4, mvt: 1, mvo: 1, mva: 16,
                       }
                     }
                   })
@@ -772,7 +773,7 @@ export default function DesignerUnitsTab({
                       ...s, update: s.update + 1, data: {
                         id: "sample", n: "att heli", i: "Att Helicopter", s: "Battalion",
                         f: unitSelection.player === 1 ? scenario.playerOne : scenario.playerTwo,
-                        x: s.data.x, q: 0, ac: 1, fp: 0, mv: 12, r: 10, rfp: 2,
+                        x: s.data.x, q: 0, ac: 1, fp: 0, mv: 16, r: 12, rfp: 2,
                       }
                     }
                   })
@@ -796,7 +797,7 @@ export default function DesignerUnitsTab({
                       ...s, update: s.update + 1, data: {
                         id: "sample", n: "supply", i: "Supply", s: "Battalion",
                         f: unitSelection.player === 1 ? scenario.playerOne : scenario.playerTwo,
-                        x: s.data.x, q: 0, fp: 0, mv: 0, r: 10, sup: 1,
+                        x: s.data.x, q: 0, fp: 0, mv: 0, r: 12, sup: 1,
                       }
                     }
                   })
@@ -808,7 +809,7 @@ export default function DesignerUnitsTab({
                       ...s, update: s.update + 1, data: {
                         id: "sample", n: "air supply", i: "Air Supply", s: "Battalion",
                         f: unitSelection.player === 1 ? scenario.playerOne : scenario.playerTwo,
-                        x: s.data.x, q: 0, ac: 1, fp: 0, mv: 0, r: 10, sup: 1, supa: 2
+                        x: s.data.x, q: 0, ac: 1, fp: 0, mv: 0, r: 12, sup: 1, supa: 2
                       }
                     }
                   })
@@ -827,6 +828,27 @@ export default function DesignerUnitsTab({
                     }
                   })
                 }}>hq</div>
+        </div>
+        <div className="mb05em mt05em flex">
+          all units
+        </div>
+        <div className="mb05em mt05em flex">
+          <div className="design-button" style={{
+                  width: "100px", textAlign: "center"
+                }}
+                onClick={() => {
+                  pushDesignStack(
+                    {
+                      ...data, metadata: {
+                        ...metadata, map_data: {
+                          ...metadata.map_data, units: []
+                        }
+                      }
+                    }, setDesignStack)
+                  setUnitSelection(s => {
+                    return { ...s, update: s.update + 1 }
+                  })
+                }}>clear</div>
         </div>
         <div className="mb05em mt05em flex">
           <div>
@@ -856,14 +878,15 @@ export default function DesignerUnitsTab({
                           width: "32px", textAlign: "center"
                         }}
                         onClick={() => {
+                          const id = c.unit.id
+                          const units = structuredClone(metadata.map_data.units.filter(u =>
+                            u.unit.id !== c.unit.id
+                          ))
                           pushDesignStack(
                             {
                               ...data, metadata: {
                                 ...metadata, map_data: {
-                                  ...metadata.map_data, units: [
-                                    ...metadata.map_data.units.slice(0, i),
-                                    ...metadata.map_data.units.slice(i + 1),
-                                  ]
+                                  ...metadata.map_data, units
                                 }
                               }
                             }, setDesignStack)
@@ -877,10 +900,11 @@ export default function DesignerUnitsTab({
                           width: "32px", textAlign: "center"
                         }}
                         onClick={() => {
-                          const u = metadata.map_data.units[i].unit
+                          const player1 = c.unit.f === data.player_one
                           setUnitSelection(s => {
                             return {
-                              ...s, data: { ...u, id: "sample" }, update: s.update + 1,
+                              ...s, data: {...c.unit, id: "sample" }, update: s.update + 1,
+                              player: player1 ? 1 : 2,
                             }
                           })
                         }}>C</div>
@@ -890,19 +914,23 @@ export default function DesignerUnitsTab({
                           width: "32px", textAlign: "center"
                         }}
                         onClick={() => {
-                          const u = metadata.map_data.units[i]
+                          const units: UnitDeploy[] = []
+                          for (const u of metadata.map_data.units) {
+                            if (u.unit.id === c.unit.id) {
+                              units.push({
+                                x: u.x, y: u.y, turn: u.turn, unit: {
+                                  ...unitSelection.data, id: u.unit.id,
+                                }
+                              })
+                            } else {
+                              units.push(u)
+                            }
+                          }
                           pushDesignStack(
                             {
                               ...data, metadata: {
                                 ...metadata, map_data: {
-                                  ...metadata.map_data, units: [
-                                    ...metadata.map_data.units.slice(0, i),
-                                    {
-                                      x: u.x, y: u.y, turn: u.turn,
-                                      unit: { ...unitSelection.data, id: u.unit.id },
-                                    },
-                                    ...metadata.map_data.units.slice(i + 1),
-                                  ]
+                                  ...metadata.map_data, units,
                                 }
                               }
                             }, setDesignStack)
