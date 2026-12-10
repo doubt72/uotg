@@ -17,7 +17,7 @@ export function counterColor(counter: Counter): string {
       return "#DFDFDF"
     }
   }
-  if (counter.hasUnit) { return factionColorLookup(counter.unit.faction) }
+  if (counter.hasUnit) { return counter.unit.counterStyle.fill as string }
   return "#FFF"
 }
 

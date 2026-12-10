@@ -1,11 +1,12 @@
 import { UnitIconType } from "../components/utilities/icons";
 import { NumberBoolean, UnitSize } from "../utilities/commonTypes";
-import { clearColor, factionTextLookup, SVGStyle } from "../utilities/graphics";
+import { factionColorLookup, factionTextLookup, SVGStyle } from "../utilities/graphics";
+import { FormationInfoType } from "./Scenario";
 
 // id: ID,
 // n: name, sn: smallname, i: icon, s: unit formation size,
 // f: faction/side, x: formation, xx: parent formation, xxx: top formation,
-// q: quality/strength, h: hard (armored), a: aircraft,
+// q: quality/strength, h: hard (armored), ac: aircraft,
 // fp: attack, sh: shock,
 // mv: move, mvt: can be transported, mva: airmobile, mvo: transport organic,
 // r: range, rfp: ranged attack,
@@ -17,14 +18,13 @@ import { clearColor, factionTextLookup, SVGStyle } from "../utilities/graphics";
 export type UnitData = {
   id: string,
   n: string, sn?: number, i: UnitIconType, s: UnitSize,
-  f: string, x: string, xx: string, xxx?: string,
-  q: number, h?: NumberBoolean, a?: NumberBoolean,
+  f: string, x: string,
+  q: number, h?: NumberBoolean, ac?: NumberBoolean,
   fp: number, sh?: number,
-  mv: number, mvt?: NumberBoolean, mva?: number, mvo?: NumberBoolean
-  r?: number, rfp?: number,
-  aa?: number, aar?: number,
-  sup?: NumberBoolean, supr?: number, supa?: number,
-  hq?: number, hqr?: number,
+  mv: number, mvt?: NumberBoolean, mva?: number, mvo?: NumberBoolean,
+  mvv?: NumberBoolean,
+  r?: number,
+  rfp?: number, aa?: number, sup?: NumberBoolean, supa?: number, hq?: number,
   eng?: NumberBoolean, at?: NumberBoolean, rec?: NumberBoolean,
   mk?: 0, // debugging only
 }
@@ -38,9 +38,8 @@ export default class Unit {
   size: UnitSize;
 
   faction: string;
-  _formation: string;       // typically brigade/ no coordination cost
-  _parentFormation: string; // typically division (same icon color) / no coordination cost
-  _topFormation: string;    // typically corps/army (same background color) / minimum coordination cost
+  _formationName: string;
+  _formation?: FormationInfoType;
 
   _strength: number;
   _armored: boolean;
@@ -53,23 +52,18 @@ export default class Unit {
   _transportMovement: boolean;
   _airmobileMovement: number;
   _organicTransport: boolean;
+  _vehicleMovement: boolean;
 
   _range: number;
   _rangedAttack: number;
-
   _airDefenseAttack: number;
-  _airDefenseRange: number;
-
-  _supplyCapable: boolean;
-  _supplyRange: number;
-  _airSupply: number;
-
-  _command: number;
-  _commandRange: number;
 
   _engineerCapable: boolean;
   _antitankCapable: boolean;
   _reconCapable: boolean;
+  _supplyCapable: boolean;
+  _airSupply: number;
+  _command: number;
 
   _disrupted: boolean = false;
   _spareSupply: number = 0;
@@ -92,13 +86,11 @@ export default class Unit {
     this.size = data.s
 
     this.faction = data.f
-    this._formation = data.x
-    this._parentFormation = data.xx
-    this._topFormation = data.xxx ?? ""
+    this._formationName = data.x
 
     this._strength = data.q
     this._armored = !!data.h
-    this._aircraft = !!data.a
+    this._aircraft = !!data.ac
 
     this._attack = data.fp
     this._shock = data.sh ?? 0
@@ -107,23 +99,18 @@ export default class Unit {
     this._transportMovement = !!data.mvt
     this._airmobileMovement = data.mva ?? 0
     this._organicTransport = !!data.mvo
+    this._vehicleMovement = !!data.mvv
 
     this._range = data.r ?? 0
     this._rangedAttack = data.rfp ?? 0
-
     this._airDefenseAttack = data.aa ?? 0
-    this._airDefenseRange = data.aar ?? 0
-
-    this._command = data.hq ?? 0
-    this._commandRange = data.hqr ?? 0
-
-    this._supplyCapable = !!data.sup
-    this._supplyRange = data.supr ?? 0
-    this._airSupply = data.supa ?? 0
 
     this._engineerCapable = !!data.eng
     this._antitankCapable = !!data.at
     this._reconCapable = !!data.rec
+    this._supplyCapable = !!data.sup
+    this._airSupply = data.supa ?? 0
+    this._command = data.hq ?? 0
 
     this._rawData = data
   }
@@ -134,9 +121,18 @@ export default class Unit {
 
   get isMarker(): boolean { return false }
 
-  get formation(): string { return this._formation }
-  get parentFormation(): string { return this._parentFormation }
-  get topFormation(): string { return this._topFormation }
+  get formationName(): string { return this._formationName }
+  setFormation(forms: FormationInfoType[]) {
+    for (const t of forms) {
+      for (const p of t.children) {
+        for (const f of p.children) {
+          if (f.name === this._formationName) {
+            this._formation = f
+          }
+        }
+      }
+    }
+  }
 
   get strength(): number { return this._strength }
   get armored(): boolean { return this._armored }
@@ -149,19 +145,17 @@ export default class Unit {
   get transportMovement(): boolean { return this._transportMovement }
   get organicTransport(): boolean { return this._organicTransport }
   get airmobileMovement(): number { return this._airmobileMovement }
+  get vehicleMovement(): boolean { return this._vehicleMovement }
 
   get range(): number { return this._range }
   get rangedAttack(): number { return this._rangedAttack }
 
   get airDefenseAttack(): number { return this._airDefenseAttack }
-  get airDefenseRange(): number { return this._airDefenseRange }
 
   get supplyCapable(): boolean { return this._supplyCapable }
-  get supplyRange(): number { return this._supplyRange }
   get airSupply(): number { return this._airSupply }
 
   get command(): number { return this._command }
-  get commandRange(): number { return this._commandRange }
 
   get engineerCapable(): boolean { return this._engineerCapable }
   get antitankCapable(): boolean { return this._antitankCapable }
@@ -226,10 +220,19 @@ export default class Unit {
     return 80
   }
 
-  get style(): SVGStyle {
-    let fill = this.parentFormation === "25 Infantry" ? "#FF0" : clearColor
-    fill = this.parentFormation === "1 Armored" ? "#AAA" : fill
-    if (factionTextLookup(this.faction) === "#FFF" && fill === "#FF0") { fill = "#F44" }
-    return { fill, stroke: factionTextLookup(this.faction) }
+  get counterStyle(): SVGStyle {
+    const fill = this._formation?.color ?? this._formation?.parent?.color ??
+      this._formation?.parent?.parent?.color ?? factionColorLookup(this.faction) ?? "#000"
+    const stroke = this._formation?.stroke ?? this._formation?.parent?.stroke ??
+      this._formation?.parent?.parent?.stroke ?? factionTextLookup(this.faction) ?? "#FFF"
+    return { fill, stroke }
+  }
+
+  get iconStyle(): SVGStyle {
+    const fill = this._formation?.iconColor ?? this._formation?.parent?.iconColor ??
+      this._formation?.parent?.parent?.iconColor ?? this.counterStyle.fill
+    const stroke = this._formation?.iconStroke ?? this._formation?.parent?.iconStroke ??
+      this._formation?.parent?.parent?.iconStroke ?? this.counterStyle.stroke
+    return { fill, stroke }
   }
 }

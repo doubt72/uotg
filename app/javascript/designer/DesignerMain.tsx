@@ -15,12 +15,13 @@ import Scenario, { ScenarioData } from "../engine/Scenario";
 import { HexData } from "../engine/Hex";
 import {
   BorderType, BridgeType, Coordinate, Elevation, ExtendedDirection, MapDirection, NameAnchor, NameColor,
-  NameSize, Player, RoadType, TerrainType, UnitSize, UrbanType
+  NameSize, Player, RoadType, TerrainType, UrbanType
 } from "../utilities/commonTypes";
 import { MapData } from "../engine/Map";
 import { hexPath, roundedRectangle } from "../utilities/graphics";
 import MapHexLabel from "../components/game/map/MapHexLabel";
-import { UnitIconType } from "../components/utilities/icons";
+import { UnitData } from "../engine/Unit";
+import DesignerUnitsTab from "./DesignerUnitsTab";
 
 export function defaultScenario(): ScenarioData {
   return structuredClone({
@@ -108,46 +109,10 @@ export type MapSelectionType = {
 }
 
 export type UnitSelectionType = {
-  action: "add"|  "delete" | "copy" | "update",
+  set: "add" | "delete" | "copy" | "update",
   player: Player,
-
-  name: string,
-  smallName: number,
-  icon: UnitIconType,
-  size: UnitSize,
-
-  formation: string,
-  parentFormation: string,
-  topFormation: string,
-
-  strength: number,
-  armored: boolean,
-  aircraft: boolean,
-
-  attack: number,
-  shock: number,
-
-  movement: number,
-  transportMovement: boolean,
-  airmobileMovement: number,
-  organicTransport: boolean,
-
-  range: number,
-  rangedAttack: number,
-
-  aaAttack: number,
-  aaRange: number,
-
-  supply: boolean,
-  supplyRange: number,
-  airSupply: number,
-
-  command: number,
-  commandRange: number,
-
-  engineer: boolean,
-  antitank: boolean,
-  recon: boolean,
+  data: UnitData,
+  update: number,
 }
 
 export default function DesignerMain() {
@@ -177,12 +142,10 @@ export default function DesignerMain() {
     nameAnchor: "middle", xSize: 19, ySize: 14,
   })
   const [unitSelection, setUnitSelection] = useState<UnitSelectionType>({
-    action: "add", player: 1, name: "", smallName: 0, icon: "Infantry", size: "Battalion",
-    formation: "", parentFormation: "", topFormation: "", strength: 5, armored: false,
-    aircraft: false, attack: 5, shock: 0, movement: 4, transportMovement: true,
-    airmobileMovement: 0, organicTransport: false, range: 0, rangedAttack: 0,
-    aaRange: 0, aaAttack: 0, supply: false, supplyRange: 0, airSupply: 0,
-    command: 0, commandRange: 0, engineer: false, antitank: false, recon: false,
+    set: "add", player: 1, update: 1, data: {
+      id: "sample", n: "infantry", i: "Infantry", s: "Battalion", f: "ussr", x: "",
+      q: 5, fp: 5, mv: 4,
+    },
   })
   const [selectionHex, setSelectionHex] = useState<{ loc: Coordinate, n: number }>({
     loc: new Coordinate(0, 0), n: -1
@@ -436,7 +399,7 @@ export default function DesignerMain() {
         mapSelection.nameAnchor = hex.n?.a ?? "middle"
         setScenario(new Scenario(data))
       }
-    } else if (tab === 3) {
+    } else if (tab === 4) {
       // TODO: units
     }
   }, [selectionHex])
@@ -568,6 +531,12 @@ export default function DesignerMain() {
                    `bold main-page-list-tab ` +
                    `main-page-list-tab-${tab === 4 ? "" : "un" }selected`
                  }>
+              Units
+            </div>
+            <div onClick={() => setTab(5)} className={
+                   `bold main-page-list-tab ` +
+                   `main-page-list-tab-${tab === 5 ? "" : "un" }selected`
+                 }>
               File
             </div>
           </div>
@@ -578,7 +547,9 @@ export default function DesignerMain() {
                                           setMapSelection={setMapSelection} /> : ""}
             { tab === 3 ? <DesignerOrderOfBattleTab designStack={designStack}
                                                     setDesignStack={setDesignStack} /> : ""}
-            { tab === 4 ? <DesignerFileTab resetCacheCallback={resetCache} designStack={designStack}
+            { tab === 4 ? <DesignerUnitsTab unitSelection={unitSelection} setUnitSelection={setUnitSelection}
+                                            scenario={scenario} /> : ""}
+            { tab === 5 ? <DesignerFileTab resetCacheCallback={resetCache} designStack={designStack}
                                            setDesignStack={setDesignStack}
                                            setScale={setScale} setTab={setTab}/> : "" }
           </div>

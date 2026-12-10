@@ -1,15 +1,18 @@
 import React, { Dispatch, SetStateAction } from "react";
 import { countDesignVP, DesignStack, MapSelectionType, showHex } from "./DesignerMain";
-import { BorderType, BridgeType, Coordinate, Elevation, MapDirection, NameAnchor, NameColor, NameSize, RoadType, TerrainType, UrbanType } from "../utilities/commonTypes";
-import { codeToName, normalDir } from "../utilities/utilities";
+import {
+  BorderType, BridgeType, Coordinate, Elevation, MapDirection, NameAnchor, NameColor, NameSize,
+  RoadType, TerrainType, UrbanType,
+} from "../utilities/commonTypes";
+import { codeToName } from "../utilities/utilities";
 import { CaretDownFill, CaretLeftFill, CaretRightFill, CaretUpFill } from "react-bootstrap-icons";
 
 interface DesignerMapTabProps {
-  designStack: DesignStack;
-  resizeMapCallback: (loc: Coordinate) => void;
-  shiftMapCallback: (dir: string) => void;
-  mapSelection: MapSelectionType;
-  setMapSelection: Dispatch<SetStateAction<MapSelectionType>>;
+  designStack: DesignStack,
+  resizeMapCallback: (loc: Coordinate) => void,
+  shiftMapCallback: (dir: string) => void,
+  mapSelection: MapSelectionType,
+  setMapSelection: Dispatch<SetStateAction<MapSelectionType>>,
 }
 
 export default function DesignerMapTab({
@@ -82,8 +85,8 @@ export default function DesignerMapTab({
           </select>
         </div>
       </div>
-      <div className={`designer-radio-all${ selectionType.set === "vp" ? " designer-selected" : ""}`} >
-        <div className="flex-fill">shift map</div>
+      <div className="flex mb1em">
+        <div className="mr1em mt025em">shift map:</div>
         <div className="unselectable control-medium">
           <CaretLeftFill onClick={() => shiftMapCallback("left") }/>
         </div>

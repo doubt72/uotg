@@ -1,8 +1,9 @@
-import React, { useEffect, useState } from "react";
+import React, { Children, useEffect, useState } from "react";
 import { getAPI } from "../utilities/network";
 import CounterDisplay from "../components/game/CounterDisplay";
 import Marker, { MarkerData } from "../engine/Marker";
 import Unit, { UnitData } from "../engine/Unit";
+import { FormationInfoType } from "../engine/Scenario";
 
 
 export default function DebugUnits() {
@@ -38,11 +39,26 @@ export default function DebugUnits() {
   }
 
   const allUnits = () => {
+    const top: FormationInfoType = { name: "US Army", children: [] }
+    const div: FormationInfoType = { name: "Division", parent: top, children: [] }
+    top.children.push(div)
+    div.children.push({
+      name: "225 Infantry", parent: div, children: [], iconColor: "#D00", iconStroke: "#FFF",
+    })
+    div.children.push({
+      name: "23 Armored", parent: div, children: [], iconColor: "#000", iconStroke: "#FFF",
+    })
     const rc = []
     const keys = Object.keys(markers)
     for (let i = 0; i < keys.length; i++) {
       const key = keys[i]
-      rc.push(svgContainer(makeUnit({ ...markers[key], id: key }), i))
+      const data = markers[key]
+      const counter = makeUnit({ ...data, id: key })
+      if (!data.mk) {
+        const unit = counter as Unit
+        unit.setFormation([top])
+      }
+      rc.push(svgContainer(counter, i))
     }
     for (let i = 0; i < keys.length; i++) {
       const key = keys[i]

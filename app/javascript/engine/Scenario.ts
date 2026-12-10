@@ -15,7 +15,10 @@ type ScenarioBaseData = {
 
 export type FormationInfoType = {
   name: string,
-  color: string,
+  color?: string,
+  stroke?: string,
+  iconColor?: string,
+  iconStroke?: string,
   parent?: FormationInfoType,
   children: FormationInfoType[],
 }
@@ -98,8 +101,22 @@ export default class Scenario {
     this.playerOneTransport = data.metadata.transport[0] ?? { pool: 0, range: 0 }
     this.playerTwoTransport = data.metadata.transport[1] ?? { pool: 0, range: 0 }
 
-    this.playerOneFormations = data.metadata.player_one_formations ?? []
-    this.playerTwoFormations = data.metadata.player_two_formations ?? []
+    this.playerOneFormations = structuredClone(data.metadata.player_one_formations ?? [])
+    this.playerTwoFormations = structuredClone(data.metadata.player_two_formations ?? [])
+
+    // We need to rebuild parents; they can't be represented properly in JSON
+    for (const t of this.playerOneFormations) {
+      for (const p of t.children) {
+        p.parent = t
+        for (const f of p.children) { f.parent = p }
+      }
+    }
+    for (const t of this.playerTwoFormations) {
+      for (const p of t.children) {
+        p.parent = t
+        for (const f of p.children) { f.parent = p }
+      }
+    }
 
     if (game) {
       game._initiative = 0

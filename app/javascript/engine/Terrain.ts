@@ -1,5 +1,4 @@
-import { BorderAttributes, BorderType, MapDirection, TerrainAttributes, TerrainType } from "../utilities/commonTypes";
-import { normalDir } from "../utilities/utilities";
+import { BorderAttributes, BorderType, TerrainAttributes, TerrainType } from "../utilities/commonTypes";
 import Hex from "./Hex"
 
 export const buildingCover = 3
@@ -16,37 +15,37 @@ export default class Terrain {
   // los = BLOCKS los
   get baseAttr(): TerrainAttributes {
     return {
-      "Open": { move: 1, hardMove: 1, supplyMove: 1, shock: 1, defensible: 0 },
-      "Forest": { move: 2, hardMove: 3, supplyMove: 3, shock: 0.5, defensible: 1 },
-      "Light Woods": { move: 1, hardMove: 2, supplyMove: 2, shock: 0.667, defensible: 0 },
-      "Dense Forest": { move: 3, hardMove: 0, supplyMove: 3, shock: 0, defensible: 2 },
-      "Marsh": { move: 3, hardMove: 0, supplyMove: 3, shock: 0, defensible: 0 },
-      "Sand": { move: 2, hardMove: 2, supplyMove: 2, shock: 1, defensible: 0 },
-      "Ocean": { move: 0, hardMove: 0, supplyMove: 0, shock: 0, defensible: 0 },
-      "Lake": { move: 0, hardMove: 0, supplyMove: 0, shock: 0, defensible: 0 },
-      "Jungle": { move: 3, hardMove: 0, supplyMove: 3, shock: 0, defensible: 2 },
-      "Bocage": { move: 3, hardMove: 3, supplyMove: 3, shock: 0, defensible: 2 },
-      "Rough": { move: 2, hardMove: 3, supplyMove: 3, shock: 0.5, defensible: 1 },
-      "Tundra": { move: 2, hardMove: 2, supplyMove: 2, shock: 1, defensible: 0 },
-      "Glacier": { move: 0, hardMove: 0, supplyMove: 0, shock: 0, defensible: 0 },
-      "Polder": { move: 3, hardMove: 0, supplyMove: 3, shock: 0, defensible: 0 },
-      "Offmap": { move: 0, hardMove: 0, supplyMove: 0, shock: 0, defensible: 0 },
-      "Offmap 1": { move: 0, hardMove: 0, supplyMove: 1, shock: 0, defensible: 0 },
-      "Offmap 2": { move: 0, hardMove: 0, supplyMove: 1, shock: 0, defensible: 0 },
+      "Open": { move: 1, vehicle: 1, supplyMove: 1, shock: 1, defensible: 0 },
+      "Forest": { move: 2, vehicle: 3, supplyMove: 3, shock: 0.5, defensible: 1 },
+      "Light Woods": { move: 1, vehicle: 2, supplyMove: 2, shock: 0.667, defensible: 0 },
+      "Dense Forest": { move: 3, vehicle: 0, supplyMove: 3, shock: 0, defensible: 2 },
+      "Marsh": { move: 3, vehicle: 0, supplyMove: 3, shock: 0, defensible: 0 },
+      "Sand": { move: 2, vehicle: 2, supplyMove: 2, shock: 1, defensible: 0 },
+      "Ocean": { move: 0, vehicle: 0, supplyMove: 0, shock: 0, defensible: 0 },
+      "Lake": { move: 0, vehicle: 0, supplyMove: 0, shock: 0, defensible: 0 },
+      "Jungle": { move: 3, vehicle: 0, supplyMove: 3, shock: 0, defensible: 2 },
+      "Bocage": { move: 3, vehicle: 3, supplyMove: 3, shock: 0, defensible: 2 },
+      "Rough": { move: 2, vehicle: 3, supplyMove: 3, shock: 0.5, defensible: 1 },
+      "Tundra": { move: 2, vehicle: 2, supplyMove: 2, shock: 1, defensible: 0 },
+      "Glacier": { move: 0, vehicle: 0, supplyMove: 0, shock: 0, defensible: 0 },
+      "Polder": { move: 3, vehicle: 0, supplyMove: 3, shock: 0, defensible: 0 },
+      "Offmap": { move: 0, vehicle: 0, supplyMove: 0, shock: 0, defensible: 0 },
+      "Offmap 1": { move: 0, vehicle: 0, supplyMove: 1, shock: 0, defensible: 0 },
+      "Offmap 2": { move: 0, vehicle: 0, supplyMove: 1, shock: 0, defensible: 0 },
     }[this._hex._baseTerrain]
   }
 
   get borderAttr(): BorderAttributes {
     if (!this._hex.border) {
-      return { move: 1, hardMove: 1, supplyMove: 1, shock: 1, attack: 1, bridge: 0 }
+      return { move: 1, vehicle: 1, supplyMove: 1, shock: 1, attack: 1, bridge: 0 }
     }
     return {
-      "River": { move: 2, hardMove: 2, supplyMove: 0, shock: 0, attack: 0.5, bridge: 1 },
-      "Major River": { move: 0, hardMove: 0, supplyMove: 0, shock: 0, attack: 0, bridge: 3 },
-      "Shore": { move: 0, hardMove: 0, supplyMove: 0, shock: 0, attack: 0, bridge: 0 },
-      "Steep": { move: 2, hardMove: 2, supplyMove: 2, shock: 0.5, attack: 0.5, bridge: 0 },
-      "Escarpment": { move: 0, hardMove: 0, supplyMove: 0, shock: 0, attack: 0, bridge: 0 },
-      "Impassible": { move: 0, hardMove: 0, supplyMove: 0, shock: 0, attack: 0, bridge: 0 },
+      "River": { move: 2, vehicle: 2, supplyMove: 0, shock: 0, attack: 0.5, bridge: 1 },
+      "Major River": { move: 0, vehicle: 0, supplyMove: 0, shock: 0, attack: 0, bridge: 3 },
+      "Shore": { move: 0, vehicle: 0, supplyMove: 0, shock: 0, attack: 0, bridge: 0 },
+      "Steep": { move: 2, vehicle: 2, supplyMove: 2, shock: 0.5, attack: 0.5, bridge: 0 },
+      "Escarpment": { move: 0, vehicle: 0, supplyMove: 0, shock: 0, attack: 0, bridge: 0 },
+      "Impassible": { move: 0, vehicle: 0, supplyMove: 0, shock: 0, attack: 0, bridge: 0 },
     }[this._hex.border as BorderType]
   }
 
@@ -64,8 +63,8 @@ export default class Terrain {
     return rc
   }
 
-  get hardMove(): number | false {
-    let rc = this.baseAttr.hardMove
+  get vehicle(): number | false {
+    let rc = this.baseAttr.vehicle
     if (rc === 0) { return false }
     if (this._hex.urban === "Town") {
       rc += 1

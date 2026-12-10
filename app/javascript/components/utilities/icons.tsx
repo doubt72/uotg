@@ -4,9 +4,10 @@ import { Coordinate } from "../../utilities/commonTypes";
 import Unit from "../../engine/Unit";
 
 export type UnitIconType = "Infantry" | "Mechanized" | "Airborne" | "Armored" | "Airmobile" |
-  "Mobile" | "Artillery" | "SP Artillery" | "Att Helicopter" | "Fighter" | "Headquarters" |
+  "Mobile" | "Artillery" | "Armored Artillery" | "Att Helicopter" | "Fighter" | "Headquarters" |
   "Engineer" | "Armored Engineer" | "Antiair" | "Armored Antiair" | "Antitank" |
-  "Armored Antitank" | "Supply" | "Air Supply" | "Recon" | "Armored Recon" | "Cavalry"
+  "Armored Antitank" | "Supply" | "Air Supply" | "Recon" | "Armored Recon" | "Cavalry" |
+  "Mobile Artillery" | "Mobile Antiair" | "Mobile Antitank"
 
 export function iconSVG(
   unit: Unit, style: SVGStyle, loc: Coordinate, size: number
@@ -43,13 +44,15 @@ function unitSize(unit: Unit, style: SVGStyle): React.JSX.Element {
     path = "M 44 19 l 12 -14 m -12 0 l 12 14"
   } else if (unit.size === "Battalion") {
     path = "M 45 19 v -14 m 10 0 v 14"
+  } else if (unit.size === "Regiment") {
+    path = "M 40 19 v -14 m 10 0 v 14 m 10 0 v -14"
   }
   return <path d={path} style={style as object} />
 }
 
 function armored(unit: Unit, style: SVGStyle): React.JSX.Element | undefined {
   if ([
-      "Mechanized", "Armored", "SP Artillery", "Armored Antiair", "Armored Antitank",
+      "Mechanized", "Armored", "Armored Artillery", "Armored Antiair", "Armored Antitank",
       "Armored Recon", "Armored Engineer"
     ].includes(unit.icon)) {
     return <path d="M 34 34 h 32 A 16 16 1 0 1 66 66 h -32 A 16 16 1 0 1 34 34"
@@ -72,26 +75,26 @@ function cavalry(unit: Unit, style: SVGStyle): React.JSX.Element | undefined {
 }
 
 function artillery(unit: Unit, style: SVGStyle): React.JSX.Element | undefined {
-  if (["Artillery", "SP Artillery"].includes(unit.icon)) {
+  if (["Artillery", "Armored Artillery", "Mobile Artillery"].includes(unit.icon)) {
     return <circle cx="50" cy="50" r="6" style={style as object} />
   }
 }
 
 function antitank(unit: Unit, style: SVGStyle): React.JSX.Element | undefined {
-  if (["Antitank", "Armored Antitank"].includes(unit.icon)) {
+  if (["Antitank", "Armored Antitank", "Mobile Antitank"].includes(unit.icon)) {
     return <path d="M 2 78 L 50 22 L 98 78" style={style as object} />
   }
 }
 
 function antiair(unit: Unit, style: SVGStyle): React.JSX.Element | undefined {
-  if (["Antiair", "Armored Antiair"].includes(unit.icon)) {
+  if (["Antiair", "Armored Antiair", "Mobile Antiair"].includes(unit.icon)) {
     return <path d="M 2 78 L 50 22 L 98 78 M 26 50 L 74 50" style={style as object} />
   }
 }
 
 function airborne(unit: Unit, style: SVGStyle): React.JSX.Element | undefined {
   if (unit.icon === "Airborne") {
-    return <path d="M 25 76 A 25 66 1 0 1 50 76 A 25 66 1 0 1 75 76" style={style as object} />
+    return <path d="M 25 74 A 25 66 1 0 1 50 74 A 25 66 1 0 1 75 74" style={style as object} />
   }
   if (unit.icon === "Airmobile") {
     return <path d="M 32 22 L 50 38 L 68 22" style={style as object} />
@@ -99,7 +102,7 @@ function airborne(unit: Unit, style: SVGStyle): React.JSX.Element | undefined {
 }
 
 function mobile(unit: Unit, style: SVGStyle): React.JSX.Element | undefined {
-  if (unit.icon === "Mobile") {
+  if (["Mobile", "Mobile Artillery", "Mobile Antiair", "Mobile Antitank", "Recon"].includes(unit.icon)) {
     return (
       <g>
         <circle cx="34" cy="70" r="6" style={style as object} />

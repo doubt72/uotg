@@ -7,7 +7,7 @@ import {
 import MapHexPatterns from "./MapHexPatterns";
 import { markerIconLayout, markerLayout, turnLayout } from "../../../engine/support/markerLayout";
 import {
-  attackLayout, capabilityLayout, extraMoveLayout, moveLayout, nameBackgroundPath, nameBackgroundStyle, nameLayout, powerLayout, rangeLayout, strengthLayout, tempStatsLayout, unitIconElement
+  attackLayout, capabilityLayout, extraMoveLayout, extraPowerLayout, moveLayout, nameBackgroundPath, nameBackgroundStyle, nameLayout, powerLayout, rangeLayout, strengthLayout, tempStatsLayout, unitIconElement
 } from "../../../engine/support/unitLayout";
 
 interface MapCounterProps {
@@ -116,7 +116,8 @@ export default function MapCounter({ counter, ovCallback, onClick, firingSmoke =
     if (layout) {
       return (
         <g>
-          <text x={layout.x} y={layout.y} fontSize={layout.size} textAnchor="start"
+          <path d={layout.path} style={layout.style as object} />
+          <text x={layout.x} y={layout.y} fontSize={layout.size} textAnchor="middle"
                 style={layout.tStyle as object} fontFamily="'Google Sans Code', monospace">
             {layout.value}
           </text>
@@ -150,6 +151,17 @@ export default function MapCounter({ counter, ovCallback, onClick, firingSmoke =
                 style={layout.tStyle as object} fontFamily="'Google Sans Code', monospace">
             {layout.value}
           </text>
+        </g>
+      )
+    }
+  }
+
+  const extraPower = () => {
+    const layout = extraPowerLayout(counter)
+    if (layout) {
+      return (
+        <g>
+          <path d={layout.path} style={layout.style as object} />
         </g>
       )
     }
@@ -273,7 +285,7 @@ export default function MapCounter({ counter, ovCallback, onClick, firingSmoke =
       {nameBackground()}{name()}
       {unitIcon()}
       {strength()}{attack()}{movement()}{extraMove()}
-      {range()}{power()}{capability()}
+      {range()}{power()}{extraPower()}{capability()}
       {tempStats()}
       {marker()}{markerIcon()}{turnBadges()}
       {counterOutline}

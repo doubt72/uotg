@@ -17,7 +17,7 @@ export class Coordinate {
 
 export type HexOpenType = number | true | false | "Red" | "Yellow" | "Green" | "All" | "Enemy"
 
-export type UnitSize = "Brigade" | "Division" | "Battalion" | "Company"
+export type UnitSize = "Division" | "Brigade" | "Regiment" | "Battalion" | "Company"
 
 export type MarkerType = "Initiative" | "Turn" | "Weather" | "Command Bonus" | "Spare Supply" |
   "Fatigue" | "Conditions"
@@ -47,7 +47,7 @@ export type NameAnchor = "start" | "middle" | "end"
 
 export type TerrainAttributes = {
   move: number,
-  hardMove: number,
+  vehicle: number,
   supplyMove: number,
   shock: number,
   defensible: number,
@@ -55,7 +55,7 @@ export type TerrainAttributes = {
 
 export type BorderAttributes = {
   move: number,
-  hardMove: number,
+  vehicle: number,
   supplyMove: number,
   shock: number,
   attack: number,

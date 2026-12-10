@@ -5,8 +5,8 @@ import { codeToName } from "../utilities/utilities";
 import { DesignStack, pushDesignStack } from "./DesignerMain";
 
 interface DesignerDataTabProps {
-  designStack: DesignStack;
-  setDesignStack: Dispatch<SetStateAction<DesignStack>>;
+  designStack: DesignStack,
+  setDesignStack: Dispatch<SetStateAction<DesignStack>>,
 }
 
 export default function DesignerDataTab({ designStack, setDesignStack }: DesignerDataTabProps) {
