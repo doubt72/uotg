@@ -1,11 +1,11 @@
 import {
-  BorderType, BridgeType, Coordinate, Elevation, ExtendedDirection, MapDirection, NameAnchor, NameColor, NameSize, Player,
-  RoadType, TerrainType, UrbanType
+  BorderType, BridgeType, Coordinate, Elevation, ExtendedDirection, MapDirection, NameAnchor,
+  NameColor, NameSize, Player, RoadType, TerrainType, UrbanType
 } from "../utilities/commonTypes"
 import Map from "./Map"
 import { baseHexCoords } from "../utilities/graphics";
 import { coordinateToLabel, normalDir } from "../utilities/utilities";
-import Terrain from "./Terrain";
+import Terrain, { offmapTerrainTypes } from "./Terrain";
 
 export type HexData = {
   t: TerrainType,          // terrain
@@ -230,7 +230,7 @@ export default class Hex {
     const forest: TerrainType[] = ["Forest", "Light Woods", "Dense Forest"]
     const wet: TerrainType[] = ["Ocean", "Lake", "Marsh", "Polder"]
     const frozen: TerrainType[] = ["Tundra", "Glacier"]
-    const offmap: TerrainType[] = ["Offmap", "Offmap 1", "Offmap 2"]
+    const offmap: TerrainType[] = offmapTerrainTypes
     if (offmap.includes(this.terrain.type)) { return "all" }
     const edges = this._map.hexNeighbors(this._mapCoord).map(h => {
       let check = !h || h.terrain.type === this.terrain.type

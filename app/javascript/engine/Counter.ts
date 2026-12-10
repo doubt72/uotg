@@ -8,7 +8,7 @@ export default class Counter {
   _hex?: Coordinate;
   _map?: Map;
   _onMap: boolean;
-  _absolute: boolean = true;
+  _absolute: boolean = false;
 
   _stackingIndex: number = 0;
   _hideShadow: boolean = false;

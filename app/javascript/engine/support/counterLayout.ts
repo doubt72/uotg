@@ -28,10 +28,10 @@ export function counterStyle(counter: Counter): SVGStyle {
 export function counterOutlineStyle(counter: Counter, smoke: boolean = false): SVGStyle {
   const color = clearColor
   if (counter.hasMarker && counter.marker.type === "Turn") {
-    return { fill: color, stroke: "black", strokeWidth: 1 }
+    return { fill: color, stroke: "black", strokeWidth: 1.5 }
   }
   if (counter.hasMarker) {
-    return { fill: color, stroke: "black", strokeWidth: 1 }
+    return { fill: color, stroke: "black", strokeWidth: 1.5 }
   }
   if (counter.unit.selected) {
     return { fill: color, stroke: smoke ? "white" : selectColor(), strokeWidth: 4 }
@@ -42,7 +42,7 @@ export function counterOutlineStyle(counter: Counter, smoke: boolean = false): S
   } else if (counter.unit.selectedLast) {
     return { fill: color, stroke: selectLastColor(), strokeWidth: 4 }
   } else {
-    return { fill: color, stroke: "black", strokeWidth: 1 }
+    return { fill: color, stroke: "black", strokeWidth: 1.5 }
   }
 }
 

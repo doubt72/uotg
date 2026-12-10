@@ -450,6 +450,8 @@ export default function DesignerMapTab({
             <option key={"t"} value={"Town"}>town</option>
             <option key={"c"} value={"City"}>city</option>
             <option key={"mc"} value={"Major City"}>major city</option>
+            <option key={"af"} value={"Airfield"}>airfield</option>
+            <option key={"ap"} value={"Airport"}>airport</option>
             <option key={"n"} value={"None"}>none</option>
           </select>
         </div>

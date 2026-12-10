@@ -1,6 +1,10 @@
 Things To Do
   - Map
-    - Airport Terrain
+    - copy should copy player
+    - hide units, clear units
+    - Filter editing/loading
+    - Update counter after loading scenarios
+    - Update counter after adding OOB
     - Writing primary roads over secondary roads should erase them
     - Some sort of validation for secondary roads by themselves
     - Curve Bridges

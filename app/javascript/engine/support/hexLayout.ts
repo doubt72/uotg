@@ -432,10 +432,55 @@ export function cityPath(hex: Hex): string {
   return rc.join(" ")
 }
 
+export function airPath(hex: Hex): string {
+  let rc: (string | number)[] = ["M"]
+  const dir: MapDirection = hex.urbanEdges[0] ?? 1
+  const inset = 0.1 * hex.map.narrow
+  const inset2 = 0.3 * hex.map.narrow
+  const inset3 = 0.2 * hex.map.narrow
+  const offset = 0.17 * hex.map.narrow
+  if (hex.urban === "Airfield") {
+    rc.push(hex.xEdge(dir, inset))
+    rc.push(hex.yEdge(dir, inset))
+    rc.push("L")
+    rc.push(hex.xEdge(normalDir(dir + 3), inset))
+    rc.push(hex.yEdge(normalDir(dir + 3), inset))
+    rc.push("M")
+    rc.push(hex.xEdge(normalDir(dir + 1), inset))
+    rc.push(hex.yEdge(normalDir(dir + 1), inset))
+    rc.push("L")
+    rc.push(hex.xEdge(normalDir(dir + 4), inset2))
+    rc.push(hex.yEdge(normalDir(dir + 4), inset2))
+  } else {
+    rc.push(hex.xCornerOffset(normalDir(dir - 1), offset, 1, inset))
+    rc.push(hex.yCornerOffset(normalDir(dir - 1), offset, 1, inset))
+    rc.push("L")
+    rc.push(hex.xCornerOffset(normalDir(dir + 3), offset, -1, inset))
+    rc.push(hex.yCornerOffset(normalDir(dir + 3), offset, -1, inset))
+    rc.push("M")
+    rc.push(hex.xCornerOffset(dir, offset, -1, inset))
+    rc.push(hex.yCornerOffset(dir, offset, -1, inset))
+    rc.push("L")
+    rc.push(hex.xCornerOffset(normalDir(dir + 2), offset, 1, inset))
+    rc.push(hex.yCornerOffset(normalDir(dir + 2), offset, 1, inset))
+    rc.push("M")
+    rc.push(hex.xCornerOffset(dir, inset, 1, inset))
+    rc.push(hex.yCornerOffset(dir, inset, 1, inset))
+    rc.push("L")
+    rc.push(hex.xEdge(normalDir(dir + 4), inset3))
+    rc.push(hex.yEdge(normalDir(dir + 4), inset3))
+  }
+  return rc.join(" ")
+}
+
+export function airStyle(hex: Hex): SVGStyle {
+  return { stroke: "#777", strokeWidth: 5, fill: clearColor }
+}
+
 export function cityStyle(hex: Hex): SVGStyle {
   return {
     stroke: "#000", strokeWidth: 2,
-    fill: `url(#${ hex.urban === "City" ? "city" : "major-city" }-pattern)`
+    fill: `url(#${ hex.urban === "City" ? "city" : "major-city" }-pattern)`,
   }
 }
 

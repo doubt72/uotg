@@ -2,7 +2,6 @@ import { Player } from "../utilities/commonTypes";
 import { getFormattedDate } from "../utilities/utilities";
 import Game from "./Game"
 import Map, { MapData } from "./Map";
-import Unit, { UnitData } from "./Unit";
 
 type ScenarioBaseData = {
   id: string,
@@ -36,7 +35,6 @@ export type ScenarioData = ScenarioBaseData & {
     location: string,
     turns: number,
     first_action: Player,
-    units: { [index: number]: Unit[] }[],
     transport: TransportPoolType[],
     player_one_formations: FormationInfoType[],
     player_two_formations: FormationInfoType[],
@@ -123,10 +121,6 @@ export default class Scenario {
     }
 
     this.map = new Map(data.metadata.map_data, this, game)
-  }
-
-  setUnits({ metadata }: ScenarioData, game?: Game) {
-    // TODO: handle this later after we define unit data
   }
 
   get displayDate(): string {

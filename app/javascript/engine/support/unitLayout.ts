@@ -12,7 +12,7 @@ export function replaceZero(text: string | number): string {
 export function nameBackgroundPath(counter: Counter): string {
   const x = counter.x
   const y = counter.y
-  const corner = 4
+  const corner = 7
   const height = 18
   return [
     "M", x+corner, y,
@@ -53,7 +53,7 @@ export function unitIconElement(counter: Counter): React.JSX.Element | false {
   if (!counter.hasUnit || !counter.marker.icon) { return false }
   const unit = counter.unit
 
-  return iconSVG(unit, unit.iconStyle, new Coordinate(21, 21), 38)
+  return iconSVG(unit, unit.iconStyle, new Coordinate(counter.x + 21, counter.y + 21), 38)
 }
 
 export function strengthLayout(counter: Counter): CounterLayout | false {
@@ -70,7 +70,7 @@ export function strengthLayout(counter: Counter): CounterLayout | false {
   const path = circlePath(loc, 7.5)
   return {
     x: loc.x, y: loc.y + 5.1, size: 14, value: replaceZero(unit.strength), path,
-    style: { fill: fillColor, strokeWidth: 1, stroke: color }, tStyle: { fill: textColor }
+    style: { fill: fillColor, strokeWidth: 1.33, stroke: color }, tStyle: { fill: textColor }
   }
 }
 
@@ -91,7 +91,7 @@ export function attackLayout(counter: Counter): CounterLayout | false {
   }
   return {
     x: loc.x, y: loc.y + 5.1, size: 18, value: replaceZero(value),
-    style: { fill: fillColor, strokeWidth: 1, stroke: color }, tStyle: { fill: textColor }
+    style: { fill: fillColor, strokeWidth: 1.33, stroke: color }, tStyle: { fill: textColor }
   }
 }
 
@@ -123,7 +123,7 @@ export function moveLayout(counter: Counter): CounterLayout | false {
   }
   return {
     x: loc.x, y: loc.y + 5.1, size: 18, value: replaceZero(value), path,
-    style: { fill: fillColor, strokeWidth: 1, stroke: color }, tStyle: { fill: textColor }
+    style: { fill: fillColor, strokeWidth: 1.33, stroke: color }, tStyle: { fill: textColor }
   }
 }
 
@@ -145,7 +145,7 @@ export function extraMoveLayout(counter: Counter): CounterLayout | false {
   }
   return {
     x: loc.x, y: loc.y + 5.1, size: 10, value: replaceZero(value), path,
-    style: { fill: fillColor, strokeWidth: 1, stroke: color }, tStyle: { fill: textColor }
+    style: { fill: fillColor, strokeWidth: 1.33, stroke: color }, tStyle: { fill: textColor }
   }
 }
 
@@ -178,7 +178,7 @@ export function rangeLayout(counter: Counter): CounterLayout | false {
   const path = hexPath(loc, 8.5, true)
   return {
     x: loc.x, y: loc.y + y + 5.1, size, value: replaceZero(value), path,
-    tStyle: { fill: textColor }, style: { fill: fillColor, strokeWidth: 1, stroke: color },
+    tStyle: { fill: textColor }, style: { fill: fillColor, strokeWidth: 1.33, stroke: color },
   }
 }
 
@@ -234,7 +234,7 @@ export function powerLayout(counter: Counter): CounterLayout | false {
   }
   return {
     x: loc.x, y: loc.y + y + 5.1, size, value: replaceZero(value), path,
-    tStyle: { fill: textColor }, style: { fill: fillColor, strokeWidth: 1, stroke: color },
+    tStyle: { fill: textColor }, style: { fill: fillColor, strokeWidth: 1.33, stroke: color },
   }
 }
 
@@ -254,7 +254,7 @@ export function extraPowerLayout(counter: Counter): CounterLayout | false {
   }
   return {
     x: loc.x, y: loc.y + y + 5.1, size, value: "", path,
-    tStyle: { fill: clearColor }, style: { fill: fillColor, strokeWidth: 1, stroke: color },
+    tStyle: { fill: clearColor }, style: { fill: fillColor, strokeWidth: 1.33, stroke: color },
   }
 }
 
@@ -286,7 +286,7 @@ export function capabilityLayout(counter: Counter): CounterLayout | false {
   }
   return {
     x: loc.x, y: loc.y + y + 5.1, size, value: replaceZero(value), path,
-    tStyle: { fill: textColor }, style: { fill: fillColor, strokeWidth: 1, stroke: color },
+    tStyle: { fill: textColor }, style: { fill: fillColor, strokeWidth: 1.33, stroke: color },
   }
 }
 

@@ -1,5 +1,5 @@
 import React, { Dispatch, SetStateAction, useEffect, useState } from "react";
-import { DesignStack, UnitSelectionType } from "./DesignerMain";
+import { DesignStack, pushDesignStack, UnitSelectionType } from "./DesignerMain";
 import CounterDisplay from "../components/game/CounterDisplay";
 import Unit from "../engine/Unit";
 import Scenario from "../engine/Scenario";
@@ -24,11 +24,16 @@ interface DesignerUnitsProps {
   scenario: Scenario,
   unitSelection: UnitSelectionType,
   setUnitSelection: Dispatch<SetStateAction<UnitSelectionType>>,
+  designStack: DesignStack,
+  setDesignStack: Dispatch<SetStateAction<DesignStack>>,
 }
 
 export default function DesignerUnitsTab({
-  scenario, unitSelection, setUnitSelection,
+  scenario, unitSelection, setUnitSelection, designStack, setDesignStack,
 }: DesignerUnitsProps) {
+  const data = designStack.data[designStack.index]
+  const metadata = data.metadata
+
   const [counter, setCounter] = useState<React.JSX.Element | undefined>()
 
   useEffect(() => {
@@ -42,8 +47,8 @@ export default function DesignerUnitsTab({
   return (
     <div>
       <form>
-        <div className="mb05em">
-          unit actions
+        <div className="ml1em mt1em pl1em mb1em">
+          { counter }
         </div>
         <div className="flex mb05em">
           <div>
@@ -66,51 +71,6 @@ export default function DesignerUnitsTab({
                   )} />
             <label className="design-label flex-fill mr1em">player 2</label>
           </div>
-        </div>
-        <div className="flex">
-          <div>
-            <input type="radio" className="mr05em"
-                  name="select"
-                  value="add"
-                  checked={ unitSelection.set === "add" }
-                  onChange={() => setUnitSelection(s =>
-                    { return { ...s, set: "add" }}
-                  )} />
-            <label className="design-label flex-fill mr1em">add</label>
-          </div>
-          <div>
-            <input type="radio" className="mr05em"
-                  name="select"
-                  value="delete"
-                  checked={ unitSelection.set === "delete" }
-                  onChange={() => setUnitSelection(s =>
-                    { return { ...s, set: "delete" }}
-                  )} />
-            <label className="design-label flex-fill mr1em">delete</label>
-          </div>
-          <div>
-            <input type="radio" className="mr05em"
-                  name="select"
-                  value="copy"
-                  checked={ unitSelection.set === "copy" }
-                  onChange={() => setUnitSelection(s =>
-                    { return { ...s, set: "copy" }}
-                  )} />
-            <label className="design-label flex-fill mr1em">copy</label>
-          </div>
-          <div>
-            <input type="radio" className="mr05em"
-                  name="select"
-                  value="update"
-                  checked={ unitSelection.set === "update" }
-                  onChange={() => setUnitSelection(s =>
-                    { return { ...s, set: "update" }}
-                  )} />
-            <label className="design-label flex-fill mr1em">update</label>
-          </div>
-        </div>
-        <div className="ml1em mt1em pl1em mb1em">
-          { counter }
         </div>
         <div className="mb05em flex">
           <div className="" style={{width: "150px"}}>
@@ -746,7 +706,7 @@ export default function DesignerUnitsTab({
                   setUnitSelection(s => {
                     return {
                       ...s, update: s.update + 1, data: {
-                        id: "sample", n: "sp ary", i: "Armored Artillery", s: "Battalion",
+                        id: "sample", n: "sp art", i: "Armored Artillery", s: "Battalion",
                         f: unitSelection.player === 1 ? scenario.playerOne : scenario.playerTwo,
                         x: s.data.x, q: 1, h: 1, fp: 1, mv: 5, mvv: 1, r: 5, rfp: 2,
                       }
@@ -868,6 +828,105 @@ export default function DesignerUnitsTab({
                   })
                 }}>hq</div>
         </div>
+        <div className="mb05em mt05em flex">
+          <div>
+            Units in play
+          </div>
+          <div className="flex ml05em">
+            <input type="checkbox" className="mr05em"
+                  name="unit-supply"
+                  checked={ unitSelection.filter }
+                  onChange={(target) => setUnitSelection(s => {
+                    return {
+                      ...s, update: s.update + 1, filter: target.target.checked,
+                    }
+                  })} />
+            <label className="design-label flex-fill">filter</label>
+          </div>
+        </div>
+        <table>
+          { metadata.map_data.units.filter(c => 
+            !unitSelection.filter || (c.unit.x === unitSelection.data.x &&
+              c.unit.f === (unitSelection.player === 1 ? data.player_one : data.player_two))
+          ).map((c, i) => {
+            return (
+              <tr>
+                <td>
+                  <div className="design-button" style={{
+                          width: "32px", textAlign: "center"
+                        }}
+                        onClick={() => {
+                          pushDesignStack(
+                            {
+                              ...data, metadata: {
+                                ...metadata, map_data: {
+                                  ...metadata.map_data, units: [
+                                    ...metadata.map_data.units.slice(0, i),
+                                    ...metadata.map_data.units.slice(i + 1),
+                                  ]
+                                }
+                              }
+                            }, setDesignStack)
+                          setUnitSelection(s => {
+                            return { ...s, update: s.update + 1 }
+                          })
+                        }}>-</div>
+                </td>
+                <td>
+                  <div className="design-button" style={{
+                          width: "32px", textAlign: "center"
+                        }}
+                        onClick={() => {
+                          const u = metadata.map_data.units[i].unit
+                          setUnitSelection(s => {
+                            return {
+                              ...s, data: { ...u, id: "sample" }, update: s.update + 1,
+                            }
+                          })
+                        }}>C</div>
+                </td>
+                <td>
+                  <div className="design-button" style={{
+                          width: "32px", textAlign: "center"
+                        }}
+                        onClick={() => {
+                          const u = metadata.map_data.units[i]
+                          pushDesignStack(
+                            {
+                              ...data, metadata: {
+                                ...metadata, map_data: {
+                                  ...metadata.map_data, units: [
+                                    ...metadata.map_data.units.slice(0, i),
+                                    {
+                                      x: u.x, y: u.y, turn: u.turn,
+                                      unit: { ...unitSelection.data, id: u.unit.id },
+                                    },
+                                    ...metadata.map_data.units.slice(i + 1),
+                                  ]
+                                }
+                              }
+                            }, setDesignStack)
+                          setUnitSelection(s => {
+                            return { ...s, update: s.update + 1 }
+                          })
+                        }}>U</div>
+                </td>
+                <td className="pr1em">
+                  { c.x },{ c.y }
+                </td>
+                <td className="pr1em">
+                  { c.unit.f }
+                </td>
+                <td>
+                  { c.unit.n }
+                </td>
+                <td>
+                  - { c.unit.x }
+                </td>
+              </tr>
+            )
+          }) }
+        </table>
       </form>
     </div>
   )

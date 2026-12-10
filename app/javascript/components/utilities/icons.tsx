@@ -12,7 +12,7 @@ export type UnitIconType = "Infantry" | "Mechanized" | "Airborne" | "Armored" | 
 export function iconSVG(
   unit: Unit, style: SVGStyle, loc: Coordinate, size: number
 ): React.JSX.Element {
-  const stroke = 1.333 * 80 / size
+  const stroke = 1.67 * 80 / size
   const outlineStyle = { ...style, strokeWidth: stroke }
   const innserStyle = { ...style, fill: clearColor, strokeWidth: stroke }
   const fillStyle = { ...style, fill: style.stroke, strokeWidth: stroke }
@@ -37,15 +37,15 @@ export function iconSVG(
 }
 
 function unitSize(unit: Unit, style: SVGStyle): React.JSX.Element {
-  let path = "M 50 19 v -14"
+  let path = "M 50 21 v -20"
   if (unit.size === "Division") {
-    path = "M 36 19 l 12 -14 m -12 0 l 12 14 M 54 20 l 12 -14 m -12 0 l 12 14"
+    path = "M 30 21 l 18 -20 m -18 0 l 18 20 M 54 21 l 18 -20 m -18 0 l 18 20"
   } else if (unit.size === "Brigade") {
-    path = "M 44 19 l 12 -14 m -12 0 l 12 14"
+    path = "M 41 21 l 18 -20 m -18 0 l 18 20"
   } else if (unit.size === "Battalion") {
-    path = "M 45 19 v -14 m 10 0 v 14"
+    path = "M 44 21 v -20 m 12 0 v 20"
   } else if (unit.size === "Regiment") {
-    path = "M 40 19 v -14 m 10 0 v 14 m 10 0 v -14"
+    path = "M 38 21 v -20 m 12 0 v 20 m 12 0 v -20"
   }
   return <path d={path} style={style as object} />
 }

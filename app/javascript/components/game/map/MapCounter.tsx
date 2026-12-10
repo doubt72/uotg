@@ -9,6 +9,7 @@ import { markerIconLayout, markerLayout, turnLayout } from "../../../engine/supp
 import {
   attackLayout, capabilityLayout, extraMoveLayout, extraPowerLayout, moveLayout, nameBackgroundPath, nameBackgroundStyle, nameLayout, powerLayout, rangeLayout, strengthLayout, tempStatsLayout, unitIconElement
 } from "../../../engine/support/unitLayout";
+import { count } from "node:console";
 
 interface MapCounterProps {
   counter: Counter;
@@ -16,9 +17,12 @@ interface MapCounterProps {
   ovCallback: Function;
   onClick?: () => void;
   firingSmoke?: boolean;
+  large: boolean;
 }
 
-export default function MapCounter({ counter, ovCallback, onClick, firingSmoke = false }: MapCounterProps) {
+export default function MapCounter({
+  counter, ovCallback, onClick, firingSmoke = false, large
+}: MapCounterProps) {
   const [mouseInside, setMouseInside] = useState<boolean>(false)
 
   const counterBack = (
@@ -279,7 +283,9 @@ export default function MapCounter({ counter, ovCallback, onClick, firingSmoke =
   }, [mouseInside])
 
   return (
-    <g className={"tracking-mc-cp"} >
+    <g className={"tracking-mc-cp"}
+       transform={large ? undefined :
+         `translate(${counter.x+40}, ${counter.y+40}) scale(0.75) translate(-${counter.x+40}, -${counter.y+40})`} >
       {shadow()}
       {counterBack}
       {nameBackground()}{name()}

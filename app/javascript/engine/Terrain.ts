@@ -3,6 +3,8 @@ import Hex from "./Hex"
 
 export const buildingCover = 3
 
+export const offmapTerrainTypes: TerrainType[] = ["Offmap", "Offmap 1", "Offmap 2"]
+
 export default class Terrain {
   _hex: Hex;
 

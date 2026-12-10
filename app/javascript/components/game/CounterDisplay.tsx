@@ -10,12 +10,12 @@ interface CounterDisplayProps {
 }
 
 export default function CounterDisplay({ target, large }: CounterDisplayProps) {
-  const size = large ? 120 : 80
+  const size = large ? 132 : 88
 
   return (
     <div style={{padding: "2px"}} >
-      <svg height={size} width={size} viewBox="-4 -1 85 85">
-        <MapCounter counter={new Counter(undefined, target)} ovCallback={() => {}} />
+      <svg height={size} width={size} viewBox="-4 -4 88 88">
+        <MapCounter counter={new Counter(undefined, target, undefined, true)} ovCallback={() => {}} large={true} />
       </svg>
     </div>
   )

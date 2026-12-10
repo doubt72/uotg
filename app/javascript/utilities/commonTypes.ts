@@ -37,7 +37,7 @@ export type BridgeType = "Bridge" | "Blown" | "Repair 1" | "Repair 2" | "Repair 
 
 export type BorderType = "River" | "Major River" | "Shore" | "Steep" | "Escarpment" | "Impassible"
 
-export type UrbanType = "Town" | "City" | "Major City"
+export type UrbanType = "Town" | "City" | "Major City" | "Airfield" | "Airport"
 
 export type NameColor = "Black" | "White" | "Red" | "Blue" | "Green"
 

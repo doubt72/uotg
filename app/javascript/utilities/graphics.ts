@@ -230,7 +230,7 @@ export function yCorner(map: Map, y: number, i: number): number {
 }
 
 export function baseCounterPath(x: number, y: number): string {
-  return roundedRectangle(x, y, 80, 80, 4)
+  return roundedRectangle(x, y, 80, 80, 7)
 }
 
 export function baseHexCoords(map: Map, loc: Coordinate): string {

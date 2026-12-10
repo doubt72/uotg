@@ -28,12 +28,12 @@ export function defaultScenario(): ScenarioData {
     id: "000", name: "blank scenario", status: "p", version: "0.1",
     player_one: "ussr", player_two: "ger", metadata: {
       author: "nobody", date: [1900, 1, 1], location: "nowhere", turns: 5,
-      first_action: 1, units: [{ 0: [] }, {  0: [] }],
-      transport: [{ pool: 0, range: 10 }, { pool: 0, range: 10 }],
+      first_action: 1, transport: [{ pool: 0, range: 10 }, { pool: 0, range: 10 }],
       player_one_formations: [], player_two_formations: [],
       description: ["no description yet"], map_data: {
         layout: [19, 14], base_terrain: "Grass",
         hexes: [...Array(14)].map(() => [...Array(19)].map(() => { return { t: "Open" } })),
+        units: [],
       }
     }
   })
@@ -109,10 +109,11 @@ export type MapSelectionType = {
 }
 
 export type UnitSelectionType = {
-  set: "add" | "delete" | "copy" | "update",
+  turn: number,
   player: Player,
   data: UnitData,
   update: number,
+  filter: boolean,
 }
 
 export default function DesignerMain() {
@@ -142,7 +143,7 @@ export default function DesignerMain() {
     nameAnchor: "middle", xSize: 19, ySize: 14,
   })
   const [unitSelection, setUnitSelection] = useState<UnitSelectionType>({
-    set: "add", player: 1, update: 1, data: {
+    turn: 0, player: 1, update: 1, filter: false, data: {
       id: "sample", n: "infantry", i: "Infantry", s: "Battalion", f: "ussr", x: "",
       q: 5, fp: 5, mv: 4,
     },
@@ -400,7 +401,31 @@ export default function DesignerMain() {
         setScenario(new Scenario(data))
       }
     } else if (tab === 4) {
-      // TODO: units
+      const data = designStack.data[designStack.index]
+      const units = structuredClone(metadata.map_data.units)
+      const x = selectionHex.loc.x
+      const y = selectionHex.loc.y
+      const len = scenario.map.countersAt(new Coordinate(x, y)).length
+      units.push({
+        x, y, turn: unitSelection.turn,
+        unit: { ...unitSelection.data, id: `unit-${x}-${y}-${len}` },
+      })
+      const newUnits = units.sort((a, b) => {
+        const faction = a.unit.f.localeCompare(b.unit.f)
+        if (faction) { return faction }
+        const form = a.unit.x.localeCompare(b.unit.x)
+        if (form) { return form }
+        const name = a.unit.n.localeCompare(b.unit.n)
+        if (name) { return name }
+        const y = a.y - b.y
+        if (y) { return y }
+        return a.x - b.x
+      })
+      pushDesignStack({
+        ...data, metadata: { ...metadata, map_data: {
+          ...metadata.map_data, units: newUnits,
+        }}
+      }, setDesignStack)
     }
   }, [selectionHex])
 
@@ -444,7 +469,7 @@ export default function DesignerMain() {
     setHexDisplayTopDetail(topDetailLoader)
     setHexDisplayLabel(labelLoader)
     setUnitDisplay(map.counters.map((counter, i) => {
-      return <MapCounter key={i} counter={counter} ovCallback={() => {}} />
+      return <MapCounter key={i} counter={counter} ovCallback={() => {}} large={false} />
     }))
     setOverlayDisplay(overlayLoader)
   }, [scenario, scale])
@@ -548,6 +573,7 @@ export default function DesignerMain() {
             { tab === 3 ? <DesignerOrderOfBattleTab designStack={designStack}
                                                     setDesignStack={setDesignStack} /> : ""}
             { tab === 4 ? <DesignerUnitsTab unitSelection={unitSelection} setUnitSelection={setUnitSelection}
+                                            designStack={designStack} setDesignStack={setDesignStack}
                                             scenario={scenario} /> : ""}
             { tab === 5 ? <DesignerFileTab resetCacheCallback={resetCache} designStack={designStack}
                                            setDesignStack={setDesignStack}

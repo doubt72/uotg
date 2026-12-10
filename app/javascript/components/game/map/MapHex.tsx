@@ -4,6 +4,7 @@ import {
   hexElevationContinuous, hexElevation, hexBackground, hexTerrainPattern, hexTerrain,
   hexTerrainContinuous,
 } from "../../../engine/support/hexLayout";
+import { offmapTerrainTypes } from "../../../engine/Terrain";
 
 interface MapHexProps {
   hex: Hex;
@@ -42,6 +43,15 @@ export default function MapHex({ hex }: MapHexProps) {
     }
   }
 
+  const offmapOverlay = () => {
+    const terrainStyle = hexTerrainPattern(hex)
+    if (terrainStyle) {
+      if (hex.backgroundTerrain && offmapTerrainTypes.includes(hex.terrain.type)) {
+        return <polygon opacity={0.6} points={hex.hexCoords} style={{ fill: hex.map.baseTerrainColor }} />
+      }
+    }
+  }
+
   const label = (
     <text x={hex.labelX} y={hex.labelY} style={{
           fill: "rgba(0,0,0,0.33)", textAnchor: "middle", fontFamily: "'Courier Prime', monospace", fontSize: "15px" }}
@@ -54,7 +64,7 @@ export default function MapHex({ hex }: MapHexProps) {
     <g className={"tracking-mh-cp"}>
       {background}
       {elevation()}
-      {terrainPattern()}
+      {terrainPattern()}{offmapOverlay()}
       {label}
     </g>
   )

@@ -1,10 +1,10 @@
 import Game from "./Game";
-import { BaseTerrainType, Coordinate, MapDirection } from "../utilities/commonTypes";
+import { BaseTerrainType, Coordinate, MapDirection, Player } from "../utilities/commonTypes";
 import Hex, { HexData } from "./Hex";
 import Counter from "./Counter";
 import { aridColor, desertColor, grassColor, mudColor, snowColor, yMapOffset } from "../utilities/graphics";
 import { neightborCoordinate } from "../utilities/utilities";
-import Unit from "./Unit";
+import Unit, { UnitData } from "./Unit";
 import Marker from "./Marker";
 import { countersFromUnits } from "../utilities/mapUtilities";
 import BaseAction from "./actions/BaseAction";
@@ -16,9 +16,15 @@ export type MapCounterData = {
   loc: Coordinate, u: Marker | Unit, i?: number
 }
 
+export type UnitDeploy = {
+  turn: number, x: number, y: number,
+  unit: UnitData,
+}
+
 export type MapData = {
   layout: MapLayout;
   hexes: HexData[][];
+  units: UnitDeploy[],
   base_terrain: BaseTerrainType;
   start_terrain?: BaseTerrainType;
 }
@@ -66,6 +72,8 @@ export default class Map {
 
     this._baseTerrain = data.base_terrain || "Grass"
     this._currentTerrain = data.start_terrain || this._baseTerrain
+
+    this.loadUnits(0)
   }
 
   loadConfig(data: MapLayout) {
@@ -77,6 +85,17 @@ export default class Map {
     this._hexes = data.map((row: HexData[], y: number) => {
       return row.map((hex: HexData, x: number) => new Hex(new Coordinate(x, y), hex, this))
     })
+  }
+
+  loadUnits(turn: number) {
+    for (const u of this.scenario.rawData.metadata.map_data.units) {
+      if (u.turn !== turn) { continue }
+      const unit = new Unit(u.unit)
+      const form = unit.faction === this.scenario.playerOne ? this.scenario.playerOneFormations :
+        this.scenario.playerTwoFormations
+      unit.setFormation(form)
+      this._units[u.y][u.x].push(unit)
+    }
   }
 
   get scenario(): Scenario { return this._scenario }

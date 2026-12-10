@@ -1,10 +1,11 @@
 import React from "react";
 import Hex from "../../../engine/Hex";
 import {
-  bridgePath, cityPath, cityStyle, noBridgePath, noBridgeStyle, railroadOutlineStyle, railroadPath,
-  railroadtieStyle, railroadTrackStyle, roadEdgeStyle, roadOutlineStyle, roadPath, roadStyle,
-  secondRoadEdgeStyle, secondRoadOutlineStyle, secondRoadPath, secondRoadStyle, townLayout,
-  victoryLayout
+  airPath, airStyle, bridgePath, cityPath, cityStyle, noBridgePath,
+  noBridgeStyle, railroadOutlineStyle, railroadPath, railroadtieStyle,
+  railroadTrackStyle, roadEdgeStyle, roadOutlineStyle, roadPath, roadStyle,
+  secondRoadEdgeStyle, secondRoadOutlineStyle, secondRoadPath,
+  secondRoadStyle, townLayout, victoryLayout,
 } from "../../../engine/support/hexLayout";
 import { clearColor } from "../../../utilities/graphics";
 
@@ -15,6 +16,13 @@ export function urbanHexDetail(hex: Hex) {
     return (
       <g className={"tracking-mhd-ut"} >
         <circle cx={layout.x} cy={layout.y} r={layout.r} style={layout.style as object} />
+      </g>
+    )
+  } else if (["Airfield", "Airport"].includes(hex.urban)) {
+    const path = airPath(hex)
+    return (
+      <g className={"tracking-mhd-city"} >
+        <path d={path} style={airStyle(hex) as object} />
       </g>
     )
   } else {
