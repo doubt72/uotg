@@ -57,10 +57,10 @@ export default function DebugUnits() {
       if (!data.mk) {
         const unit = counter as Unit
         unit.setFormation([top])
-        const select = i % 7 === 1
-        const target = i % 7 === 2
-        const support = i % 7 === 3
-        const last = i % 7 === 4
+        const select = i % 5 === 0
+        const support = i % 5 === 1
+        const target = i % 5 === 2
+        const last = i % 5 === 3
         if (select) { unit.select() }
         if (target) { unit.selectTarget() }
         if (support) { unit.selectSupport() }

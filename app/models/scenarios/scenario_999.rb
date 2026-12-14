@@ -4,50 +4,47 @@ module Scenarios
   class Scenario999 < Base
     ID = "999"
     NAME = "Template"
-    PLAYER_ONE = "uk"
-    PLAYER_TWO = "ussr"
     STATUS = "p"
     VERSION = "0.1"
+    PLAYER_ONE = "ussr"
+    PLAYER_TWO = "ger"
 
     DATE = [1941, 6, 15].freeze
     LAYOUT = [15, 11].freeze
 
-    PLAYER_ONE_UNITS = {
-      "0": [],
-    }.freeze
-
-    PLAYER_TWO_UNITS = {
-      "0": [],
-    }.freeze
-
     class << self
       def generate
         {
-          turns: 6,
-          first_action: 2,
-          date:,
-          location: "Somewhere",
           author: "The Establishment",
           description:,
+          date:,
+          location: "Somewhere",
+          turns: 6,
+          first_action: 2,
+          transport: [{ pool: 0, range: 12 }, { pool: 0, range: 12 }],
+          player_one_formations: [],
+          player_two_formations: [],
           map_data:,
-          player_one_units:,
-          player_two_units:,
         }
       end
 
       def description
         [
           "Something something something",
-        ]
+        ].freeze
       end
 
       def map_data
         {
-          environment: {},
-          hexes:,
           layout:,
-          victory_hexes: [],
+          hexes:,
+          units:,
+          base_terrain: "Grass",
         }
+      end
+
+      def units
+        []
       end
 
       def hexes

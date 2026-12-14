@@ -9,3 +9,15 @@ Things To Do
   - Fix errors in SCSS
   - Fix scenarios_controller_spec when there are actual scenarios
   - Fix coverage threshold when there are actual scenarios
+
+Next thing:
+  - New game screen
+  - Game screen
+  - Supply view
+  - Game controls + actions
+    - Move
+    - Transport
+    - Air transport
+    - Attacks
+      - Support
+      - Air defense

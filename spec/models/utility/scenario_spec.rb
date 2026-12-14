@@ -10,17 +10,20 @@ RSpec.describe Utility::Scenario do
       class Scenarios::Scenario0TT < Scenarios::Base # rubocop:disable Style/ClassAndModuleChildren
         ID = "0TT"
         NAME = "Test"
-        PLAYER_ONE = "us"
-        PLAYER_TWO = "ussr"
-        DATE = [1941, 6, 15].freeze
-        LAYOUT = [15, 23, "x"].freeze
-        PLAYER_ONE_UNITS = {}.freeze
-        PLAYER_TWO_UNITS = {}.freeze
         STATUS = "p"
+        VERSION = "0.1"
+        PLAYER_ONE = "ussr"
+        PLAYER_TWO = "ger"
+        DATE = [1941, 6, 15].freeze
+        LAYOUT = [15, 23].freeze
 
         class << self
           def generate
             {}
+          end
+
+          def units
+            []
           end
         end
       end
@@ -179,7 +182,7 @@ RSpec.describe Utility::Scenario do
 
       # If any of these change, scenario MUST to be updated with a new version,
       # then update test with new version/checksum
-      expect(Utility::Scenario.checksum("000")).to be == "1.0-f0784f61306cfaeeb9f385e53a8307ee"
+      expect(Utility::Scenario.checksum("000")).to be == "0.1p-12c7f4496c8ec046412d46235eefe645"
     end
   end
 end

@@ -15,10 +15,7 @@ module Utility
         scenarios = scenarios.map { |k| ::Scenarios.const_get(k).index_record }
         filter(scenarios, options)
         sort(scenarios, options["sort"], options["sort_dir"]).map do |s|
-          s.except(
-            :string, :date, :layout, :allied_units, :axis_units,
-            :init_allied_units, :init_axis_units
-          )
+          s.except(:string, :date, :layout, :units)
         end
       end
 
@@ -28,28 +25,6 @@ module Utility
 
         rand = Random.new
         scenario_by_id(all[rand.rand(all.length)][:id])
-      end
-
-      def nations_by_key(side, code)
-        faction = if side == "allies"
-                    Utility::Scenario::Definitions::AVAILABLE_ALLIED_FACTIONS
-                  else
-                    Utility::Scenario::Definitions::AVAILABLE_AXIS_FACTIONS
-                  end
-        faction.find { |x| x[:code] == code }[:nations]
-      end
-
-      def all_units(scenario)
-        units = scenario[:allied_units].map { |t| t[1] }.flatten(1) +
-                scenario[:axis_units].map { |t| t[1] }.flatten(1)
-
-        units.map { |u| u[:list] }.flatten(1) +
-          scenario[:init_allied_units].map { |t| t[:data] } +
-          scenario[:init_axis_units].map { |t| t[:data] }
-      end
-
-      def processed_units(scenario)
-        ::Scenarios::Base.convert_units(all_units(scenario))
       end
 
       def scenario_by_id(id)

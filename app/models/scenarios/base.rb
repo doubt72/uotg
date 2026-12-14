@@ -18,11 +18,10 @@ module Scenarios
           player_two: self::PLAYER_TWO,
           date: self::DATE,
           layout: self::LAYOUT,
-          player_one_units: self::PLAYER_ONE_UNITS,
-          player_two_units: self::PLAYER_TWO_UNITS,
+          units: units,
         }
       rescue NameError
-        { id: name, name: "", string: "", player_one: [], player_two: [] }
+        { id: self::ID, name: "", string: "", player_one: "", player_two: "" }
       end
 
       def full_record
@@ -30,8 +29,7 @@ module Scenarios
         record.delete(:string)
         record.delete(:date)
         record.delete(:layout)
-        record.delete(:player_one_units)
-        record.delete(:player_two_units)
+        record.delete(:units)
         record.merge({ metadata: generate })
       end
 
@@ -43,12 +41,8 @@ module Scenarios
         self::LAYOUT
       end
 
-      def player_one_units
-        self::PLAYER_ONE_UNITS
-      end
-
-      def player_two_units
-        self::PLAYER_TWO_UNITS
+      def units
+        self::UNITS
       end
     end
   end

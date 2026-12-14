@@ -9,7 +9,7 @@ module Api
         options = {}
         params.each_pair do |key, value|
           options[key] = value if %w[
-            string allies axis status theater type size sort sort_dir
+            string status size sort sort_dir
           ].include? key
         end
         render json: Rating.all_averages(
@@ -52,10 +52,7 @@ module Api
         {
           data: data[(page * page_size)..((page_size * (page + 1)) - 1)]
             .push(::Scenarios.const_get("Scenario000")
-            .index_record.except(
-              :string, :date, :layout, :allied_units, :axis_units,
-              :init_allied_units, :init_axis_units
-            )),
+            .index_record.except(:string, :date, :layout, :units)),
           page:, more: count > page_size * (page + 1),
         }
       end

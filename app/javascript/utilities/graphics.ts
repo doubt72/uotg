@@ -114,7 +114,7 @@ export function colorBaseLookup(key: string): string {
   
     grass: "#D0EED0", arid: "#E7E7CF", desert: "#EEB", snow: "#EEE", mud: "#DFD7C7",
 
-    selectColor: "#F00", selectTargetColor: "#FF0", selectSupportColor: "#0C0", selectLastColor: "#55F",
+    selectColor: "#000", selectTargetColor: "#F00", selectSupportColor: "#777", selectLastColor: "#55F",
 
     failRed: "#A00", passBlue: "#00A", passGreen: "#070",
   }[key] ?? "#777"
