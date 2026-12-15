@@ -161,8 +161,7 @@ export default function DesignerMain() {
   const [unitDisplay, setUnitDisplay] = useState<React.JSX.Element[]>([])
   const [overlayDisplay, setOverlayDisplay] = useState<React.JSX.Element[]>([])
 
-  // const [scale, setScale] = useState<number>(0.45)
-  const [scale, setScale] = useState<number>(1)
+  const [scale, setScale] = useState<number>(0.5875)
   const [width, setWidth] = useState<number>(1)
   const [height, setHeight] = useState<number>(1)
 

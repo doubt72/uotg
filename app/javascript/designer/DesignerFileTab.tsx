@@ -40,7 +40,7 @@ export default function DesignerFileTab({
     getAPI(url, {
       ok: response => {
         response.json().then(json => {
-          setScale(0.45)
+          setScale(0.5875)
           setDesignStack({ data: [json], index: 0 })
           resetCacheCallback()
         })
@@ -64,7 +64,7 @@ export default function DesignerFileTab({
   }
 
   const clearScenario = () => {
-    setScale(0.45)
+    setScale(0.5875)
     setDesignStack({ data: [defaultScenario()], index: 0 })
   }
 
