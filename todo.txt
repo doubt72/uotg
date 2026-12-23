@@ -1,7 +1,7 @@
 Things To Do
   - Map
-    - Update counter formation after loading scenarios
-    - Update counter formation after adding OOB
+    + Update counter formation after loading scenarios
+    + Update counter formation after adding OOB
     - Writing primary roads over secondary roads should erase them
     - Some sort of validation for secondary roads by themselves
     - Curve Bridges

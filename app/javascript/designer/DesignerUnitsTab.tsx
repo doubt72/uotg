@@ -867,93 +867,95 @@ export default function DesignerUnitsTab({
           </div>
         </div>
         <table>
-          { metadata.map_data.units.filter(c => 
-            !unitSelection.filter || (c.unit.x === unitSelection.data.x &&
-              c.unit.f === (unitSelection.player === 1 ? data.player_one : data.player_two))
-          ).map((c, i) => {
-            return (
-              <tr>
-                <td>
-                  <div className="design-button" style={{
-                          width: "32px", textAlign: "center"
-                        }}
-                        onClick={() => {
-                          const id = c.unit.id
-                          const units = structuredClone(metadata.map_data.units.filter(u =>
-                            u.unit.id !== c.unit.id
-                          ))
-                          pushDesignStack(
-                            {
-                              ...data, metadata: {
-                                ...metadata, map_data: {
-                                  ...metadata.map_data, units
+          <tbody>
+            { metadata.map_data.units.filter(c =>
+              !unitSelection.filter || (c.unit.x === unitSelection.data.x &&
+                c.unit.f === (unitSelection.player === 1 ? data.player_one : data.player_two))
+            ).map((c, i) => {
+              return (
+                <tr key={i}>
+                  <td>
+                    <div className="design-button" style={{
+                            width: "32px", textAlign: "center"
+                          }}
+                          onClick={() => {
+                            const id = c.unit.id
+                            const units = structuredClone(metadata.map_data.units.filter(u =>
+                              u.unit.id !== c.unit.id
+                            ))
+                            pushDesignStack(
+                              {
+                                ...data, metadata: {
+                                  ...metadata, map_data: {
+                                    ...metadata.map_data, units
+                                  }
                                 }
+                              }, setDesignStack)
+                            setUnitSelection(s => {
+                              return { ...s, update: s.update + 1 }
+                            })
+                          }}>-</div>
+                  </td>
+                  <td>
+                    <div className="design-button" style={{
+                            width: "32px", textAlign: "center"
+                          }}
+                          onClick={() => {
+                            const player1 = c.unit.f === data.player_one
+                            setUnitSelection(s => {
+                              return {
+                                ...s, data: {...c.unit, id: "sample" }, update: s.update + 1,
+                                player: player1 ? 1 : 2,
                               }
-                            }, setDesignStack)
-                          setUnitSelection(s => {
-                            return { ...s, update: s.update + 1 }
-                          })
-                        }}>-</div>
-                </td>
-                <td>
-                  <div className="design-button" style={{
-                          width: "32px", textAlign: "center"
-                        }}
-                        onClick={() => {
-                          const player1 = c.unit.f === data.player_one
-                          setUnitSelection(s => {
-                            return {
-                              ...s, data: {...c.unit, id: "sample" }, update: s.update + 1,
-                              player: player1 ? 1 : 2,
-                            }
-                          })
-                        }}>C</div>
-                </td>
-                <td>
-                  <div className="design-button" style={{
-                          width: "32px", textAlign: "center"
-                        }}
-                        onClick={() => {
-                          const units: UnitDeploy[] = []
-                          for (const u of metadata.map_data.units) {
-                            if (u.unit.id === c.unit.id) {
-                              units.push({
-                                x: u.x, y: u.y, turn: u.turn, unit: {
-                                  ...unitSelection.data, id: u.unit.id,
-                                }
-                              })
-                            } else {
-                              units.push(u)
-                            }
-                          }
-                          pushDesignStack(
-                            {
-                              ...data, metadata: {
-                                ...metadata, map_data: {
-                                  ...metadata.map_data, units,
-                                }
+                            })
+                          }}>C</div>
+                  </td>
+                  <td>
+                    <div className="design-button" style={{
+                            width: "32px", textAlign: "center"
+                          }}
+                          onClick={() => {
+                            const units: UnitDeploy[] = []
+                            for (const u of metadata.map_data.units) {
+                              if (u.unit.id === c.unit.id) {
+                                units.push({
+                                  x: u.x, y: u.y, turn: u.turn, unit: {
+                                    ...unitSelection.data, id: u.unit.id,
+                                  }
+                                })
+                              } else {
+                                units.push(u)
                               }
-                            }, setDesignStack)
-                          setUnitSelection(s => {
-                            return { ...s, update: s.update + 1 }
-                          })
-                        }}>U</div>
-                </td>
-                <td className="pr1em">
-                  { c.x },{ c.y }
-                </td>
-                <td className="pr1em">
-                  { c.unit.f }
-                </td>
-                <td>
-                  { c.unit.n }
-                </td>
-                <td>
-                  - { c.unit.x }
-                </td>
-              </tr>
-            )
-          }) }
+                            }
+                            pushDesignStack(
+                              {
+                                ...data, metadata: {
+                                  ...metadata, map_data: {
+                                    ...metadata.map_data, units,
+                                  }
+                                }
+                              }, setDesignStack)
+                            setUnitSelection(s => {
+                              return { ...s, update: s.update + 1 }
+                            })
+                          }}>U</div>
+                  </td>
+                  <td className="pr1em">
+                    { c.x },{ c.y }
+                  </td>
+                  <td className="pr1em">
+                    { c.unit.f }
+                  </td>
+                  <td>
+                    { c.unit.n }
+                  </td>
+                  <td>
+                    - { c.unit.x }
+                  </td>
+                </tr>
+              )
+            }) }
+          </tbody>
         </table>
       </form>
     </div>

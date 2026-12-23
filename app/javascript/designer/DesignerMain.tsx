@@ -441,6 +441,19 @@ export default function DesignerMain() {
   }, [designStack.index, designStack.data[0]])
 
   useEffect(() => {
+    const formation = unitSelection.player === 1 ? scenario.playerOneFormations :
+      scenario.playerTwoFormations
+    if (formation.length > 0 && formation[0].children.length > 0 &&
+        formation[0].children[0].children.length > 0) {
+      setUnitSelection(s => {
+        if (s.data.x !== "") { return s }
+        const name = formation[0].children[0].children[0].name
+        return { ...s, update: s.update + 1, data: { ...s.data, x: name } }
+      })
+    }
+  }, [scenario])
+
+  useEffect(() => {
     if (!scenario) { return }
     const hexLoader: React.JSX.Element[] = []
     const edgeDetailLoader: React.JSX.Element[] = []

@@ -33,6 +33,7 @@ export default function DesignerFileTab({
   const loadScenario = (id: string) => {
     if (id === "") {
       setDesignStack({ data: [defaultScenario()], index: 0 })
+      setScale(0.5875)
       resetCacheCallback()
       return
     }
@@ -66,6 +67,7 @@ export default function DesignerFileTab({
   const clearScenario = () => {
     setScale(0.5875)
     setDesignStack({ data: [defaultScenario()], index: 0 })
+    resetCacheCallback()
   }
 
   return (
@@ -101,6 +103,7 @@ export default function DesignerFileTab({
                 try {
                   const jsonData = JSON.parse(e.target?.result as string);
                   setDesignStack({ data: [jsonData], index: 0 })
+                  setScale(0.5875)
                   resetCacheCallback()
                 } catch (err) {
                   console.error('Invalid JSON:', err);
