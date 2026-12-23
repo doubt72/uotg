@@ -116,6 +116,9 @@ export default function About() {
             </p>
             <p>But I'm working on a new game!</p>
           </div>
+          <div className="human-logo">
+            <img src="/assets/human-80.png" alt="Human Made" />
+          </div>
           {/* <p>
             [{" "}
             <a className="regular" href="/announcements">
@@ -126,6 +129,9 @@ export default function About() {
           <p>
             Server version <span className="red">{serverVersion}&#x3B1;</span>: currently a work in
             progress and probably always will be.
+          </p>
+          <p>
+            Made by humans for humans.
           </p>
           <div className="flex mt2em">
             <div className="flex-fill"></div>
