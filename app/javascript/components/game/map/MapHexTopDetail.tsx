@@ -65,11 +65,11 @@ export default function MapHexTopDetail({ hex }: MapHexTopDetailProps) {
   }
     
   const bridge = () => {
-    return hex.bridge.map(b => {
+    return hex.bridge.map((b, i) => {
       const path = bridgePath(hex, b.dir)
       const noPath = noBridgePath(hex, b.dir)
       return path ? (
-        <g className={"tracking-mhd-br2"} >
+        <g key={i} className={"tracking-mhd-br2"} >
           { noPath ? <path d={noPath} style={noBridgeStyle(hex, b.dir) as Object} /> : "" }
         </g>
       ) : ""

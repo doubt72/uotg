@@ -23,10 +23,10 @@ export default function MapHexEdgeDetail({ hex }: MapHexEdgeDetailProps) {
   }
   
   const bridge = () => {
-    return hex.bridge.map(b => {
+    return hex.bridge.map((b, i) => {
       const path = bridgePath(hex, b.dir)
       return path ? (
-        <g className={"tracking-mhd-br"} >
+        <g key={i} className={"tracking-mhd-br"} >
           <path d={path} style={bridgeOutlineStyle(hex) as object} />
           <path d={path} style={bridgeStyle(hex, b.dir) as object} />
           <path d={path} style={bridgeCenterStyle(hex, b.dir) as object} />

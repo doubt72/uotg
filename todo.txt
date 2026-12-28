@@ -1,10 +1,8 @@
 Things To Do
   - Map
-    + Update counter formation after loading scenarios
-    + Update counter formation after adding OOB
-    - Writing primary roads over secondary roads should erase them
-    - Some sort of validation for secondary roads by themselves
-    - Curve Bridges
+    + Writing primary roads over secondary roads should erase them
+    + Some sort of validation for secondary roads by themselves
+    + Curve Bridges
   - Fix vite
   - Fix errors in SCSS
   - Fix scenarios_controller_spec when there are actual scenarios

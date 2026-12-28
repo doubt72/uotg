@@ -24,6 +24,7 @@ import { UnitData } from "../engine/Unit";
 import DesignerUnitsTab from "./DesignerUnitsTab";
 
 export function defaultScenario(): ScenarioData {
+  const hexData: HexData[][] = [...Array(14)].map(() => [...Array(19)].map(() => { return { t: "Open" } }))
   return structuredClone({
     id: "000", name: "blank scenario", status: "p", version: "0.1",
     player_one: "ussr", player_two: "ger", metadata: {
@@ -31,9 +32,7 @@ export function defaultScenario(): ScenarioData {
       first_action: 1, transport: [{ pool: 0, range: 12 }, { pool: 0, range: 12 }],
       player_one_formations: [], player_two_formations: [],
       description: ["no description yet"], map_data: {
-        layout: [19, 14], base_terrain: "Grass",
-        hexes: [...Array(14)].map(() => [...Array(19)].map(() => { return { t: "Open" } })),
-        units: [],
+        layout: [19, 14], base_terrain: "Grass", hexes: hexData, units: [],
       }
     }
   })
@@ -462,8 +461,19 @@ export default function DesignerMain() {
     const overlayLoader: React.JSX.Element[] = []
     const map = scenario.map
     if (map.showCoords) { map.toggleShowCoords() }
+    console.log("validating roads")
     map.hexes.forEach((row, y) => {
       row.forEach((hex, x) => {
+        if (hex.secondRoad && !hex.road) {
+          console.log(`seconary road without road in ${x},${y}`)
+        }
+        const dirs = hex.secondRoadDirs.filter(s => hex.roadDirs.includes(s))
+        if (dirs.length > 0) {
+          console.log(`primary/secondary road overlap in ${x},${y}: ${dirs[0]}`)
+        }
+        if (hex.road && hex.secondRoad === hex.road) {
+          console.log(`primary/secondary road same type in ${x},${y}`)
+        }
         hexLoader.push(<MapHex key={`${x}-${y}`} hex={hex} />)
         edgeDetailLoader.push(<MapHexEdgeDetail key={`${x}-${y}-e`} hex={hex} />)
         topDetailLoader.push(<MapHexTopDetail key={`${x}-${y}-t`} hex={hex} />)

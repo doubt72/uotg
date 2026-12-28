@@ -279,9 +279,68 @@ const roadEdgeStyles: { [index: string]: SVGStyle } = {
 export function bridgePath(hex: Hex, dir: MapDirection): string | false {
   const bridge = hex.bridge.filter(b => b.dir === dir)[0]
   if (!bridge) { return false}
+  let x0 = hex.xEdge(dir, 16)
+  let y0 = hex.yEdge(dir, 16)
+  let r0 = 1000
+  let curve0 = "0 0 1"
+  const x1 = hex.xEdge(dir)
+  const y1 = hex.yEdge(dir)
+  let x2 = hex.xEdge(dir, -16)
+  let y2 = hex.yEdge(dir, -16)
+  let r2 = 1000
+  let curve2 = "0 0 1"
+  const dir0 = hex.roadDirs.concat(hex.secondRoadDirs).filter(d => d !== dir)
+  if (dir0.length === 1) {
+    if (dir0[0] === normalDir(dir + 1)) {
+      x0 = hex.xCornerOffset(dir, 13, -1, 16)
+      y0 = hex.yCornerOffset(dir, 13, -1, 16)
+      r0 = 25
+    } else if (dir0[0] === normalDir(dir + 2)) {
+      x0 = hex.xCornerOffset(dir, 14, -1, 16)
+      y0 = hex.yCornerOffset(dir, 14, -1, 16)
+      r0 = 50
+    } else if (dir0[0] === normalDir(dir - 1)) {
+      x0 = hex.xCornerOffset(normalDir(dir - 1), 13, 1, 16)
+      y0 = hex.yCornerOffset(normalDir(dir - 1), 13, 1, 16)
+      r0 = 25
+      curve0 = "0 0 0"
+    } else if (dir0[0] === normalDir(dir - 2)) {
+      x0 = hex.xCornerOffset(normalDir(dir - 1), 14, 1, 16)
+      y0 = hex.yCornerOffset(normalDir(dir - 1), 14, 1, 16)
+      r0 = 50
+      curve0 = "0 0 0"
+    }
+  }
+  const nHex = hex.map.neighborAt(hex.mapCoord, dir)
+  if (nHex) {
+    const odir = normalDir(dir + 3)
+    const dir2 = nHex.roadDirs.concat(nHex.secondRoadDirs).filter(d => d !== odir)
+    if (dir2.length === 1) {
+      if (dir2[0] === normalDir(odir + 1)) {
+        x2 = nHex.xCornerOffset(odir, 13, -1, 16)
+        y2 = nHex.yCornerOffset(odir, 13, -1, 16)
+        r2 = 25
+        curve2 = "0 0 0"
+      } else if (dir2[0] === normalDir(odir + 2)) {
+        x2 = nHex.xCornerOffset(odir, 14, -1, 16)
+        y2 = nHex.yCornerOffset(odir, 14, -1, 16)
+        r2 = 50
+        curve2 = "0 0 0"
+      } else if (dir2[0] === normalDir(odir - 1)) {
+        x2 = nHex.xCornerOffset(normalDir(odir - 1), 13, 1, 16)
+        y2 = nHex.yCornerOffset(normalDir(odir - 1), 13, 1, 16)
+        r2 = 25
+      } else if (dir2[0] === normalDir(odir - 2)) {
+        x2 = nHex.xCornerOffset(normalDir(odir - 1), 14, 1, 16)
+        y2 = nHex.yCornerOffset(normalDir(odir - 1), 14, 1, 16)
+        r2 = 50
+      }
+    }
+  }
   return [
-    "M", hex.xEdge(dir, 16), hex.yEdge(dir, 16),
-    "L", hex.xEdge(dir, -16), hex.yEdge(dir, -16),
+    "M", x0, y0,
+    "A", r0, r0, curve0, x1, y1,
+    "A", r2, r2, curve2, x2, y2,
   ].join(" ")
 }
 
